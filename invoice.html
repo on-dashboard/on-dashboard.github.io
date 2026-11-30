@@ -69,6 +69,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font
 .nav a{font-size:13.5px;color:var(--ink-2);text-decoration:none;padding:8px 14px;border-bottom:3px solid transparent;font-weight:500}
 .nav a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--teal)}
 .kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 14px}
 .kpi{background:var(--panel);border:1px solid var(--panel-line);border-top:3px solid var(--teal);border-radius:3px;padding:10px 13px 11px;display:flex;flex-direction:column;gap:1px;min-width:0}
 .kpi.k-bad{border-top-color:var(--bad)} .kpi.k-off{border-top-color:var(--off)}
 .kpi .l{font-size:11.5px;color:var(--ink-3);font-weight:500}
@@ -139,8 +140,7 @@ tr.paid-today td:first-child{box-shadow:inset 4px 0 0 #e0a100}
 var ASOF="2026-11-12";
 /* 고객 커뮤니케이션 메모 (Ibeth Caviedes, On Energy) */
 var INVCOMM=[
- ["2026-11-06","Aux Panelboard (Prototype) 잔금 $17,381 (3rd $14,707 + 4th $2,674) 입금 — 11/12 확인","입금 완료"],
- ["2026-11-13","LOC · NREA DC Cabinet Milestone 1~5 $659,135.70 입금 확인 · 6·7($354,919.22, 10/31 청구)은 기한 11/30","입금 완료"],
+ ["2026-11-30","2항차 104면(AB9 40 · AB10 40 · C1 17 · Coffee 7) FAT 60%는 신규 PO 단가로 청구 (출고분 × 단가 × 60%)","청구 예정"],
  ["2026-11-12","3rd Milestone 인보이스 송부 요청 → 현행 PO 금액 기준으로 발행, 변경 PO 수령 후 별도 인보이스","합의"],
  ["2026-11-12","별도 인보이스 = 단가 차액의 90% (Milestone 1~3: 5%+25%+60%)","합의"],
  ["2026-11-12","LOC(NREA DC Cabinet) 1st 인보이스 지급이 11/13 처리될 예정이라고 확인","입금 예정 11/13"],
@@ -168,16 +168,19 @@ var INVMS=[
  ["503-1912-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 396100, "2026-09-21", "2026-10-22", "2026-10-16", ""],
  ["503-1912-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 1980500, "2026-09-21", "2026-10-22", "2026-10-16", ""],
  ["503-1912-10", "3rd Milestone", "50 면 · 1항차", 0.6, 50, 1398000, "2026-11-12", "2026-12-13", "", ""],
- ["503-1912-10", "3rd Milestone", "120 면 · 잔여", 0.6, 120, 3355200, "", "", "", ""],
+ ["503-1912-10", "3rd Milestone", "40 면 · 2항차", 0.6, 40, 1301160, "", "", "", "신규 PO 단가 $54,215 × 40 × 60% (기존 기준 $1,118,400 · 차액 +$182,760)"],
+ ["503-1912-10", "3rd Milestone", "80 면 · 잔여", 0.6, 80, 2236800, "", "", "", "기존 단가 기준 금액 · 청구 시 신규 단가 적용"],
  ["503-1912-10", "4th Milestone", "Delivery Completion", 0.1, 0, 792200, "", "", "", ""],
  ["503-2032-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 396100, "2026-09-21", "2026-10-22", "2026-10-23", ""],
  ["503-2032-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 1980500, "2026-09-21", "2026-10-22", "2026-10-23", ""],
  ["503-2032-10", "3rd Milestone", "50 면 · 1항차", 0.6, 50, 1398000, "2026-11-12", "2026-12-13", "", ""],
- ["503-2032-10", "3rd Milestone", "120 면 · 잔여", 0.6, 120, 3355200, "", "", "", ""],
+ ["503-2032-10", "3rd Milestone", "40 면 · 2항차", 0.6, 40, 1301160, "", "", "", "신규 PO 단가 $54,215 × 40 × 60% (기존 기준 $1,118,400 · 차액 +$182,760)"],
+ ["503-2032-10", "3rd Milestone", "80 면 · 잔여", 0.6, 80, 2236800, "", "", "", "기존 단가 기준 금액 · 청구 시 신규 단가 적용"],
  ["503-2032-10", "4th Milestone", "Delivery Completion", 0.1, 0, 792200, "", "", "", ""],
  ["503-2021-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 263290, "2026-09-21", "2026-10-22", "2026-10-16", ""],
  ["503-2021-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 1316450, "2026-09-21", "2026-10-22", "2026-10-16", ""],
- ["503-2021-10", "3rd Milestone", "Ready for Delivery (Successful Completion of FAT)", 0.6, 0, 3159480, "", "", "", ""],
+ ["503-2021-10", "3rd Milestone", "17 면 · 2항차", 0.6, 17, 544180.2, "", "", "", "신규 PO 단가 $53,351 × 17 × 60% (기존 기준 $475,320 · 차액 +$68,860.20)"],
+ ["503-2021-10", "3rd Milestone", "96 면 · 잔여", 0.6, 96, 2684160, "", "", "", "기존 단가 기준 금액 · 청구 시 신규 단가 적용"],
  ["503-2021-10", "4th Milestone", "Delivery Completion", 0.1, 0, 526580, "", "", "", ""],
  ["503-2033-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 235330, "2026-09-21", "2026-10-22", "2026-10-16", ""],
  ["503-2033-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 1176650, "2026-09-21", "2026-10-22", "2026-10-16", ""],
@@ -197,7 +200,7 @@ var INVMS=[
  ["503-1811-UL001", "1st Milestone", "Upon DC Cabinet Design Package (UL Korea) Submission", 1, 0, 26940, "2026-02-12", "2026-03-14", "2026-04-27", ""],
  ["503-2113-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 16310, "2026-09-21", "2026-10-21", "2026-10-16", ""],
  ["503-2113-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 81550, "2026-09-21", "2026-10-21", "2026-10-16", ""],
- ["503-2113-10", "3rd Milestone", "Ready for Delivery (Successful Completion of FAT)", 0.6, 0, 195720, "", "", "", ""],
+ ["503-2113-10", "3rd Milestone", "7 면 · 2항차", 0.6, 7, 230420.4, "", "", "", "신규 PO 단가 $54,862 × 7 × 60% (기존 기준 $195,720 · 차액 +$34,700.40)"],
  ["503-2113-10", "4th Milestone", "Delivery Completion", 0.1, 0, 32620, "", "", "", ""],
  ["503-211X-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 16310, "", "", "2026-10-16", ""],
  ["503-211X-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 81550, "", "", "2026-10-16", ""],
@@ -230,6 +233,12 @@ var INVLOG=[
  ["2026-11-12", "Abilene 9", "3rd", "1차 출고 50면", 1398000, "청구", "2026-12-13", "", "503-1912-11"],
  ["2026-11-12", "Abilene 10", "3rd", "1차 출고 50면", 1398000, "청구", "2026-12-13", "", "503-2032-11"]
 ];
+var INV2=[
+ ["Abilene 9", "503-1912-10", 40, 46600, 54215, "CO #003"],
+ ["Abilene 10", "503-2032-10", 40, 46600, 54215, "CO #004"],
+ ["Childress 1", "503-2021-10", 17, 46600, 53351, "CCO #003"],
+ ["Coffee", "503-2113-10", 7, 46600, 54862, "CCO #001"]
+];
 var INVCO=[
  ["Abilene 9", 46600, 54215, 170, 7922000, 9216550, 2376600, 1165095.0, 1398000],
  ["Abilene 10", 46600, 54215, 170, 7922000, 9216550, 2376600, 1165095.0, 1398000],
@@ -243,6 +252,7 @@ var INVCO=[
 /* INVPO: [프로젝트, Project Code, PO Date, 단가, 수량, PO 금액, 구분 dc|etc]
    INVMS: [Project Code, 마일스톤, 내용, 비율, 대수, 금액, Invoice Date, Due Date, Collection Date, 메모]
    INVLOG: [청구일, 프로젝트, 마일스톤, 대상, 금액, 상태 입금완료|청구|청구예정, Due, 입금일, Invoice No.]
+   INV2: [프로젝트, Project Code, 2항차 출고 면수, 기존 단가, 신규 단가, CO] — 청구액 = 면수 × 단가 × 60%
    INVCO: [프로젝트, 기존 단가, 변경 단가, 수량, 기존 총액, 변경 총액, 기청구, 차액 별도 청구(차액×90%), 1차 출고 FAT 청구액] */
 var _n=new Date(), T=Date.UTC(_n.getFullYear(),_n.getMonth(),_n.getDate());
 function D(s){var p=s.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
@@ -303,8 +313,20 @@ function render(){
   /* 단가 변경 */
   var co=INVCO.map(function(c){return [c[0],usd(c[1]),c[2]?usd(c[2]):'<span class="mut">TBD</span>',c[3],usd(c[4]),c[5]?usd(c[5]):'<span class="mut">TBD</span>',c[5]?'<b class="c-good">+'+usd(c[5]-c[4])+'</b>':"",c[7]?usd(c[7]):'<span class="mut">—</span>'];});
   co.push({cls:"tot",c:["합계","","","734",usd(sum(INVCO,function(c){return c[4];})),"","+"+usd(coTot),usd(coDiff)]});
-  var cop=panel("단가 변경(CO) 반영 시 청구 영향","변경 단가 확정 전 · 기청구분 차액은 변경 PO 수령 후 별도 인보이스 (차액의 90% = MS 1~3, 11/12 고객 합의)",tbl(["프로젝트","현행 단가","변경 단가","수량","현행 총액","변경 총액","증액","차액 별도 청구 (MS1~3 · 90%)"],co,[1,2,3,4,5,6,7])
-    +'<p class="note">Abilene 9 · 10의 1항차 50면 FAT는 현행 단가로 11/12 청구하고, 단가 차이분은 변경 PO를 받은 뒤 별도 인보이스로 청구하며, 그 범위는 차액의 90%(Milestone 1~3)로 11/12 고객과 합의했습니다. 나머지 120면 FAT와 DDP는 시점 도래 시 변경 단가로 청구합니다.</p>',7);
+  var cop=panel("단가 변경(CO) 반영 시 청구 영향","변경 단가 CO 확정 (AB 11/02·04 · Coffee 11/06 · C1·W1 11/19) · 기청구분 차액은 변경 PO 수령 후 별도 인보이스 (차액의 90% = MS 1~3, 11/12 고객 합의)",tbl(["프로젝트","현행 단가","변경 단가","수량","현행 총액","변경 총액","증액","차액 별도 청구 (MS1~3 · 90%)"],co,[1,2,3,4,5,6,7])
+    +'<p class="note">Abilene 9 · 10의 1항차 50면 FAT는 현행 단가로 11/12 청구하고, 단가 차이분은 변경 PO를 받은 뒤 별도 인보이스로 청구하며, 그 범위는 차액의 90%(Milestone 1~3)로 11/12 고객과 합의했습니다. 2항차(11/30 출고) FAT부터는 신규 PO 단가로 청구하며, 나머지 FAT와 DDP도 시점 도래 시 신규 단가로 청구합니다.</p>',7);
+  /* 2항차 FAT 청구 */
+  var usdc=function(v){return "$"+v.toLocaleString("en-US",{minimumFractionDigits:Math.round(v*100)%100?2:0,maximumFractionDigits:2});};
+  var r2=INV2.map(function(r){var a=r[2]*r[3]*0.6,b=r[2]*r[4]*0.6; return [r[0]+'<span class="sub">'+r[1]+' · '+r[5]+'</span>',r[2]+"면",usd(r[3]),"<b>"+usd(r[4])+"</b>",usdc(a),"<b>"+usdc(b)+"</b>",'<b class="c-good">+'+usdc(b-a)+'</b>'];});
+  var q2=sum(INV2,function(r){return r[2];}),a2=sum(INV2,function(r){return r[2]*r[3]*0.6;}),b2=sum(INV2,function(r){return r[2]*r[4]*0.6;});
+  r2.push({cls:"tot",c:["합계",q2+"면","","",usdc(a2),"<b>"+usdc(b2)+"</b>",'<b class="c-good">+'+usdc(b2-a2)+'</b>']});
+  var p2=panel("2항차 FAT 청구 ("+q2+"면) — 신규 PO 단가 적용","3rd Milestone 60% · 청구액 = 출고 면수 × 단가 × 60% · 출고 11/30",
+    '<div class="kpis k3">'
+    +'<div class="kpi k-off"><span class="l">① 기존 PO 단가 기준</span><span class="v">'+usdc(a2)+'</span><span class="s">'+q2+'면 × $46,600 × 60%</span></div>'
+    +'<div class="kpi"><span class="l">② 신규 PO 단가로 청구할 금액</span><span class="v">'+usdc(b2)+'</span><span class="s">프로젝트별 CO 단가 × 60%</span></div>'
+    +'<div class="kpi"><span class="l">③ 차액 (② − ①)</span><span class="v c-good">+'+usdc(b2-a2)+'</span><span class="s">2항차 청구에 포함</span></div></div>'
+    +tbl(["프로젝트","출고","기존 단가","신규 단가","① 기존 PO 기준","② 신규 PO 청구","③ 차액"],r2,[1,2,3,4,5,6])
+    +'<p class="note">2항차는 신규 PO 단가로 바로 청구하므로 차액을 따로 청구할 필요가 없습니다. 1항차 50면과 Milestone 1·2는 기존 단가로 청구했고, 그 차액은 변경 PO 기준 별도 인보이스(차액의 90%) 대상입니다.</p>',12);
   /* 기타 계약 */
   var et=INVPO.filter(function(p){return p[6]==="etc"||p[0]==="Coffee2";});
   var er=[];
@@ -323,7 +345,7 @@ function render(){
     var run=msgs.join("")+msgs.join("");
     tbar='<div class="ticker" role="status" aria-label="금일 업데이트 사항"><div class="tk-lb"><i></i>금일 업데이트 사항</div><div class="tk-win"><div class="tk-run" style="--tkdur:'+Math.max(18,msgs.length*9)+'s">'+run+'</div></div></div>';}
   document.getElementById("tk").innerHTML=tbar;
-  document.getElementById("app").innerHTML=kp+'<div class="grid">'+mat+log+cop+cm+etp+'</div>'
+  document.getElementById("app").innerHTML=kp+'<div class="grid">'+p2+mat+log+cop+cm+etp+'</div>'
    +'<p class="note">원본: Global BD INVOICE Tracker_On Energy (updated) · INVOICE Tracker · 청구이력_Log · DC Cabinet_금액 업데이트 시트. Coffee2(503-211X-10)는 PO 번호가 확정되지 않았고 금액·입금일이 Coffee 행을 복사한 것으로 보여 DC Cabinet 합계에서 뺐습니다.</p>'+chk;
 }
 render();
