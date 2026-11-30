@@ -983,8 +983,8 @@ function tabRisk(){
 /* ---------- shell ---------- */
 /* ---------- TAB: 매출 (최종 인도월 = 매출 인식 시점, 대시보드 데이터 기준) ---------- */
 var UNITP=46600, FXR=1250; /* UNITP = 기존 단가 (현행 PO, 삭제하지 않음) */
-/* 변경 단가 (대당, 해상 기준) — [단가, 상태] · A9·A10은 CO #003·#004 확정, C1 CCO #003($6,028,663)·W1 CCO #006($5,388,451)은 11/19 승인(본품 $44,637 + 운송 $1,809 + 관세 $6,905), CF는 사내 산정(변경 PO 미수령), Eagle·GoldenEye는 TBD라 기존 단가 */
-var UPN={A9:[54215,"CO 확정"],A10:[54215,"CO 확정"],C1:[53351,"CCO #003 확정"],W1:[53351,"CCO #006 확정"],CF:[54862,"변경 예정"],SP:[54245,"프로젝트별 평균 (추가 PO)"],EG:[46600,"TBD · 기존"],GE:[46600,"TBD · 기존"]};
+/* 변경 단가 (대당, 해상 기준) — [단가, 상태] · A9·A10은 CO #003·#004 확정, C1 CCO #003($6,028,663)·W1 CCO #006($5,388,451)은 11/19 승인(본품 $44,637 + 운송 $1,809 + 관세 $6,905), CF CCO #001($384,034)은 11/06 승인(본품 $44,637 + 운송 $3,320 + 관세 $6,905), Eagle·GoldenEye는 TBD라 기존 단가 */
+var UPN={A9:[54215,"CO 확정"],A10:[54215,"CO 확정"],C1:[53351,"CCO #003 확정"],W1:[53351,"CCO #006 확정"],CF:[54862,"CCO #001 확정"],SP:[54245,"프로젝트별 평균 (추가 PO)"],EG:[46600,"TBD · 기존"],GE:[46600,"TBD · 기존"]};
 function prCell(k){var n=UPN[k]; if(!n) return '<span class="mut">—</span>'; return (n[0]>UNITP?'<b>$'+fm(n[0])+'</b>':'$'+fm(n[0]))+'<span class="sub">'+n[1]+(n[0]>UNITP?' · 기존 $'+fm(UNITP):'')+'</span>';}
 function upr(k){return state.pr==="old"?UNITP:((UPN[k]||[UNITP])[0]);}
 var MK=["2611","2612","2701","2702","2703","2704","2705","2706","2707","2708","2709","2710","2711","2712","281Q","282Q"];
@@ -1070,7 +1070,7 @@ function tabRev(){
   var sub=view==="ship"?"대홍전기 출고 기준 · 항차 마지막 출고일이 속한 달":"MPS 도착(매출 인식) 기준 · "+(state.pr==="old"?"기존 단가 $46,600/면":"프로젝트별 변경 단가")+" · 환율 1,250원";
   var nt=view==="ship"
     ?"출고월 = 항차(배치) 마지막 <b>대홍전기 출고일</b>이 속한 달입니다. 출고 계획은 이 보드의 항차 일정(1항차 실적, 2~6항차 계획)과 GoldenEye · Eagle 출고 순서표(Delivery Date − 6주)를 그대로 씁니다. 금액은 고른 단가로 환산한 참고값이며 매출 인식은 ‘MPS 도착 기준’ 보기에서 확인하세요."
-    :"매출 인식 = <b>MPS 도착</b> 시점(11/30 확인). 인식월 = 항차 마지막 <b>"+(state.rt==="sail"?"출항일 + 53일 (실제 출항 확인분은 + 46일)":"대홍전기 출고일 + 60일")+"</b>이 속한 달입니다 (포워더 기준: 해상 30일 + 하역·Transloading·MPS 배송 포함). 금액은 "+(state.pr==="old"?"수량 × 기존 단가 $46,600":"수량 × 프로젝트별 변경 단가 (A9·A10·C1·W1 CO 확정, Coffee 변경 예정, Eagle·GoldenEye는 기존 단가)")+"입니다. 항공 운임 · 추가 자재는 넣지 않았습니다.";
+    :"매출 인식 = <b>MPS 도착</b> 시점(11/30 확인). 인식월 = 항차 마지막 <b>"+(state.rt==="sail"?"출항일 + 53일 (실제 출항 확인분은 + 46일)":"대홍전기 출고일 + 60일")+"</b>이 속한 달입니다 (포워더 기준: 해상 30일 + 하역·Transloading·MPS 배송 포함). 금액은 "+(state.pr==="old"?"수량 × 기존 단가 $46,600":"수량 × 프로젝트별 변경 단가 (A9·A10·C1·W1·Coffee CO 확정, 예비·교체는 프로젝트별 평균, Eagle·GoldenEye는 기존 단가)")+"입니다. 항공 운임 · 추가 자재는 넣지 않았습니다.";
   var main=panel(null,ttl,sub,ctl+tbl(head,body,{num:[2,3].concat(cols.map(function(_,i){return i+4;}))})+note(nt),12);
   var mx=Math.max.apply(null,cols.map(function(k){return tot[k]||0;}).concat([1])), top=mx*1.18;
   var cf={},hd={}; cols.forEach(function(k){cf[k]=0;hd[k]=0;});
@@ -1095,7 +1095,7 @@ function tabRev(){
   var chk=panel(null,"확인 필요","초안 가정",'<ol class="steps">'
     +'<li><div><b>2026년 연말 컷오프</b><span>1항차 마지막 출고 '+(p1?mdw(p1.ship):"")+' → '+trTxt(state.rt)+' = '+(p1?mdw(p1.arr):"")+(slack>=0?' · 12/31까지 '+slack+'일 여유':' · 연도 경과')+' (출고 후 '+lastY+'일 안에 도착하지 못하면 2026년 인식 0면)</span></div></li>'
     +'<li><div><b>인식 시점 — 확정</b><span>MPS 도착 기준 (11/30 확인)</span></div></li>'
-    +'<li><div><b>단가</b><span>A9 · A10 $54,215, C1 · W1 $53,351은 CO 확정 (C1·W1 11/19 승인). Coffee $54,862는 변경 PO 수령 전 사내 산정값. Eagle · GoldenEye는 TBD라 기존 $46,600</span></div></li>'
+    +'<li><div><b>단가</b><span>A9 · A10 $54,215, C1 · W1 $53,351, Coffee $54,862 모두 CO 확정 (Coffee 11/06 · C1·W1 11/19 승인). 예비·교체 7대는 별도 PO 확인 필요. Eagle · GoldenEye는 TBD라 기존 $46,600</span></div></li>'
     +'<li><div><b>미반영 173면</b><span>GoldenEye 116(릴리스 대기, 12/15 전까지 취소 가능) · Eagle 57은 대홍 마스터플랜에 없음</span></div></li></ol>',5);
   return kp+'<div class="grid">'+main+chart+ys+sch+chk+price+'</div>';
 }
