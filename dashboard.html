@@ -350,7 +350,7 @@ var PN={A9:"Abilene 9",A10:"Abilene 10",C1:"Childress 1",W1:"Warrenton 1",CF:"Co
 var PJ=[["all","전체"],["A9","Abilene 9"],["A10","Abilene 10"],["C1","Childress 1"],["W1","Warrenton 1"],["CF","Coffee"],["GE","GoldenEye"],["EG","Eagle"]];
 var ABBR={"Abilene #9":"A9","Abilene #10":"A10","Childress #1":"C1","Warrenton #1":"W1","Coffee":"CF","Spare":"SP"};
 var TABS=[["rev","매출"],["ov","개요"],["pj","프로젝트"],["fc","포캐스트"],["sch","일정"],["ms","마일스톤"],["cost","비용"],["prod","생산·품질"],["logi","물류·PO"],["risk","이슈"]];
-var REVV=[["ship","대홍전기 출고 기준"],["arr","도착 시점 기준"]];
+var REVV=[["ship","대홍전기 출고 기준"],["arr","MPS 도착 기준 (매출 인식)"]];
 var VIEWS=[["area","영역별"],["own","담당별"],["date","일정별"]];
 var OWN=["ACE","대홍","On Energy"], OK={"ACE":"a","대홍":"d","On Energy":"c"};
 var AREA={sch:["일정",""],ms:["마일스톤","t-ms"],cost:["비용","t-cost"],q:["품질","t-q"],l:["물류","t-l"],risk:["계약·기타","t-l"]};
@@ -509,7 +509,7 @@ var DAILY=[
  ["5항차","2027-02-15","Warrenton 1 16",16,16],["","2027-02-16","Warrenton 1 8 · Childress 1 16",24,40],["","2027-02-17","Childress 1 16",16,56],["","2027-02-18","Childress 1 24",24,80],["","2027-02-19","Childress 1 16 · 예비 2 (C1 · W1)",18,98],
  ["6항차","2027-03-18","Warrenton 1 16",16,16],["","2027-03-19","Warrenton 1 24",24,40]
 ];
-var state={tab:"rev",ru:"qty",rt:"ship",rv:"arr",view:"area",proj:"all",tr:"ship",slip:0,cd:"2026-11-23"};
+var state={pr:"new",tab:"rev",ru:"qty",rt:"ship",rv:"arr",view:"area",proj:"all",tr:"ship",slip:0,cd:"2026-11-23"};
 
 /* ---------- small builders ---------- */
 function pv(it){return state.proj==="all"||!it.p||!it.p.length||it.p.indexOf(state.proj)>-1;}
@@ -982,7 +982,10 @@ function tabRisk(){
 
 /* ---------- shell ---------- */
 /* ---------- TAB: 매출 (최종 인도월 = 매출 인식 시점, 대시보드 데이터 기준) ---------- */
-var UNITP=46600, FXR=1250;
+var UNITP=46600, FXR=1250; /* UNITP = 기존 단가 (현행 PO, 삭제하지 않음) */
+/* 변경 단가 (대당, 해상 기준) — [단가, 상태] · A9·A10은 CO #003·#004 확정(11/02·11/04), C1·W1·CF는 사내 산정(변경 PO 미수령), Eagle·GoldenEye는 TBD라 기존 단가 */
+var UPN={A9:[54215,"CO 확정"],A10:[54215,"CO 확정"],C1:[53351,"변경 예정"],W1:[53351,"변경 예정"],CF:[54862,"변경 예정"],SP:[54245,"프로젝트별 평균 (추가 PO)"],EG:[46600,"TBD · 기존"],GE:[46600,"TBD · 기존"]};
+function upr(k){return state.pr==="old"?UNITP:((UPN[k]||[UNITP])[0]);}
 var MK=["2611","2612","2701","2702","2703","2704","2705","2706","2707","2708","2709","2710","2711","2712","281Q","282Q"];
 var MKL={"2611":"26.11","2612":"26.12","281Q":"28.1Q","282Q":"28.2Q"};
 MK.forEach(function(k){if(!MKL[k]) MKL[k]="27."+(+k.slice(2));});
@@ -1004,20 +1007,20 @@ function revPlan(){
     var sp=shipSpan(sh.n); if(sp[0]===null) return;
     var e=arrOf(sp[1],state.rt), mk=mkOf(e), sk=skOf(sp[1]);
     sh.order.forEach(function(k){add(A,k,mk,0,0,sh.m[k]); add(S,k,sk,0,0,sh.m[k]);});
-    P.push({n:sh.n,sub:codes(sh),ship:sp[1],arr:e,mk:mk,sk:sk,q:sh.q});
+    P.push({n:sh.n,sub:codes(sh),ship:sp[1],arr:e,mk:mk,sk:sk,q:sh.q,usd:sh.order.reduce(function(t,k){return t+sh.m[k]*upr(k);},0)});
   });
   var stq={}; STORE.forEach(function(x){var e=D(x[4]); add(A,x[0],mkOf(e),0,0,x[2]); add(S,x[0],skOf(D("2026-12-31")),0,0,x[2]); stq[x[0]]=(stq[x[0]]||0)+x[2];});
-  P.push({n:"보관 (A9 · A10 B5 + 예비 2)",sub:Object.keys(stq).map(function(k){return k+" "+stq[k];}).join(" · "),ship:D("2026-12-31"),arr:D("2027-03-28"),mk:mkOf(D("2027-03-28")),sk:skOf(D("2026-12-31")),q:82});
-  GESEQ.forEach(function(g){var sh=D(g[0]), e=arrOf(sh,state.rt), mk=mkOf(e), sk=skOf(sh); add(A,g[1],mk,0,0,g[3]); add(S,g[1],sk,0,0,g[3]); P.push({n:g[2],sub:"",ship:sh,arr:e,mk:mk,sk:sk,q:g[3]});});
+  P.push({n:"보관 (A9 · A10 B5 + 예비 2)",sub:Object.keys(stq).map(function(k){return k+" "+stq[k];}).join(" · "),ship:D("2026-12-31"),arr:D("2027-03-28"),mk:mkOf(D("2027-03-28")),sk:skOf(D("2026-12-31")),q:82,usd:Object.keys(stq).reduce(function(t,k){return t+stq[k]*upr(k);},0)});
+  GESEQ.forEach(function(g){var sh=D(g[0]), e=arrOf(sh,state.rt), mk=mkOf(e), sk=skOf(sh); add(A,g[1],mk,0,0,g[3]); add(S,g[1],sk,0,0,g[3]); P.push({n:g[2],sub:"",ship:sh,arr:e,mk:mk,sk:sk,q:g[3],usd:g[3]*upr(g[1])});});
   P.sort(function(x,y){return x.arr-y.arr;});
   return {A:A,S:S,P:P};
 }
-function revVal(q,u){
+function revVal(q,u,k){
   if(!q) return '<span class="mut">–</span>';
-  if(u==="usd") return (q*UNITP/1e6).toFixed(2);
-  if(u==="krw") return (q*UNITP*FXR/1e8).toFixed(1);
-  return fm(q);
+  if(u==="qty") return fm(q);
+  return money(q*upr(k),u);
 }
+function money(usd,u){if(!usd) return '<span class="mut">–</span>'; return u==="krw"?(usd*FXR/1e8).toFixed(1):(usd/1e6).toFixed(2);}
 function tabRev(){
   var u=state.ru, view=state.rv, PL=revPlan(), R=view==="ship"?PL.S:PL.A;
   var rows=REVROWS.filter(function(r){return state.proj==="all"||r[0]===state.proj;});
@@ -1028,43 +1031,45 @@ function tabRev(){
     var y=+c0.slice(0,2), m=+c0.slice(2);
     while(true){var k=(y<10?"0":"")+y+(m<10?"0":"")+m; cols.push(k); if(k===c1||cols.length>40) break; m++; if(m>12){m=1;y++;}}
   } else { cols=null; lab=function(k){return MKL[k];}; }
-  var tot={},tq=0;
-  rows.forEach(function(r){tq+=r[3]; Object.keys(R[r[0]]).forEach(function(k){tot[k]=(tot[k]||0)+R[r[0]][k];});});
+  var tot={},totU={},tq=0,tU=0;
+  rows.forEach(function(r){tq+=r[3]; tU+=r[3]*upr(r[0]); Object.keys(R[r[0]]).forEach(function(k){tot[k]=(tot[k]||0)+R[r[0]][k]; totU[k]=(totU[k]||0)+R[r[0]][k]*upr(r[0]);});});
   if(!cols) cols=MK.filter(function(k){return k!=="2611"||tot[k]>0;});
-  function ysum(p){var a=0; Object.keys(tot).forEach(function(k){if(k.slice(0,2)===p) a+=tot[k];}); return a;}
+  function ysum(p,o){var a=0; o=o||tot; Object.keys(o).forEach(function(k){if(k.slice(0,2)===p) a+=o[k];}); return a;}
   var y26=ysum("26"), y27=ysum("27"), y28=ysum("28");
-  /* KPI는 항상 도착 시점(매출 인식) 기준 */
-  var totA={}; rows.forEach(function(r){Object.keys(PL.A[r[0]]).forEach(function(k){totA[k]=(totA[k]||0)+PL.A[r[0]][k];});});
-  function ysumA(p){var a=0; Object.keys(totA).forEach(function(k){if(k.slice(0,2)===p) a+=totA[k];}); return a;}
+  /* KPI는 항상 MPS 도착 시점(매출 인식) 기준 */
+  var totA={},totAU={}; rows.forEach(function(r){Object.keys(PL.A[r[0]]).forEach(function(k){totA[k]=(totA[k]||0)+PL.A[r[0]][k]; totAU[k]=(totAU[k]||0)+PL.A[r[0]][k]*upr(r[0]);});});
+  function ysumA(p,o){var a=0; o=o||totA; Object.keys(o).forEach(function(k){if(k.slice(0,2)===p) a+=o[k];}); return a;}
   var a26=ysumA("26"), a27=ysumA("27"), a28=ysumA("28");
   var conf=rows.filter(function(r){return r[4]==="확정";}).reduce(function(a,r){return a+r[3];},0), hold=tq-conf;
-  var usdM=function(q){return "$"+(q*UNITP/1e6).toFixed(2)+"M";}, krw=function(q){return (q*UNITP*FXR/1e8).toFixed(1)+"억원";};
+  var usdM=function(v){return "$"+(v/1e6).toFixed(2)+"M";}, krw=function(v){return (v*FXR/1e8).toFixed(1)+"억원";};
+  var tOld=rows.reduce(function(t,r){return t+r[3]*UNITP;},0), tNew=rows.reduce(function(t,r){return t+r[3]*((UPN[r[0]]||[UNITP])[0]);},0);
   var p1=PL.P.filter(function(p){return p.n==="1항차";})[0];
   var kp='<div class="kpis">'
    +'<div class="kpi"><span class="l">총 수량</span><span class="v">'+fm(tq)+'<small>면</small></span><span class="s">확정 '+fm(conf)+' + 마스터플랜 미반영 '+fm(hold)+'</span></div>'
-   +'<div class="kpi"><span class="l">매출 규모 (단가 $46,600)</span><span class="v">'+usdM(tq).replace("M","")+'<small>M</small></span><span class="s">'+krw(tq)+' @1,250원 · 재견적 미반영</span></div>'
-   +'<div class="kpi"><span class="l">2026년 인식 (도착 기준)</span><span class="v">'+fm(a26)+'<small>면</small></span><span class="s">'+usdM(a26)+(p1?' · 1항차 도착 '+mdw(p1.arr):"")+'</span></div>'
-   +'<div class="kpi"><span class="l">2027년 인식</span><span class="v">'+fm(a27)+'<small>면</small></span><span class="s">'+usdM(a27)+'</span></div>'
-   +'<div class="kpi"><span class="l">2028년 이후</span><span class="v">'+fm(a28)+'<small>면</small></span><span class="s">'+usdM(a28)+' · Eagle · GoldenEye</span></div>'
+   +'<div class="kpi"><span class="l">매출 규모 ('+(state.pr==="old"?"기존 단가 $46,600":"변경 단가")+')</span><span class="v">'+usdM(tU).replace("M","")+'<small>M</small></span><span class="s">'+(state.pr==="old"?"변경 단가 적용 시 "+usdM(tNew)+" (+"+usdM(tNew-tOld)+")":"기존 단가 "+usdM(tOld)+" 대비 +"+usdM(tNew-tOld))+'</span></div>'
+   +'<div class="kpi"><span class="l">2026년 인식 (MPS 도착)</span><span class="v">'+fm(a26)+'<small>면</small></span><span class="s">'+usdM(ysumA("26",totAU))+(p1?' · 1항차 도착 '+mdw(p1.arr):"")+'</span></div>'
+   +'<div class="kpi"><span class="l">2027년 인식 (MPS 도착)</span><span class="v">'+fm(a27)+'<small>면</small></span><span class="s">'+usdM(ysumA("27",totAU))+'</span></div>'
+   +'<div class="kpi"><span class="l">2028년 이후</span><span class="v">'+fm(a28)+'<small>면</small></span><span class="s">'+usdM(ysumA("28",totAU))+' · Eagle · GoldenEye</span></div>'
    +'<div class="kpi"><span class="l">현재 인식 완료</span><span class="v">0<small>면</small></span><span class="s">1항차 100면 출고 완료 · 도착 대기</span></div>'
    +'</div>';
   var segU='<div class="seg" role="group" aria-label="단위">'+[["qty","수량 (면)"],["usd","매출 USD (백만)"],["krw","매출 억원 @1,250"]].map(function(v){return '<button data-ru="'+v[0]+'" aria-pressed="'+(u===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
+  var segP='<div class="seg" role="group" aria-label="단가">'+[["new","변경 단가"],["old","기존 단가 $46,600"]].map(function(v){return '<button data-pr="'+v[0]+'" aria-pressed="'+(state.pr===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
   var segR='<div class="seg" role="group" aria-label="운송 기준">'+[["ship","출고일 기준 +60일"],["sail","출항일 기준 +53일 (실제 출항 +46일)"]].map(function(v){return '<button data-rt="'+v[0]+'" aria-pressed="'+(state.rt===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
-  var ctl='<div class="ctl"><div><span class="lb">단위</span>'+segU+'</div>'+(view==="ship"?"":'<div><span class="lb">운송 기준 (대홍전기 출고 → 도착)</span>'+segR+'</div>')+'</div>';
+  var ctl='<div class="ctl"><div><span class="lb">단위</span>'+segU+'</div>'+(u==="qty"?"":'<div><span class="lb">단가</span>'+segP+'</div>')+(view==="ship"?"":'<div><span class="lb">운송 기준 (대홍전기 출고 → 도착)</span>'+segR+'</div>')+'</div>';
   var head=["PJT","PO","수량"].concat(cols.map(lab));
   var body=rows.map(function(r){
-    return [r[1]+(r[4]==="확정"?"":'<span class="sub">'+r[4]+'</span>'),r[2],fm(r[3])].concat(cols.map(function(k){return revVal(R[r[0]][k]||0,u);}));
+    return [r[1]+(r[4]==="확정"?"":'<span class="sub">'+r[4]+'</span>'),r[2],fm(r[3])].concat(cols.map(function(k){return revVal(R[r[0]][k]||0,u,r[0]);}));
   });
-  var cum=0, cumRow=["누계 "+(u==="qty"?"(면)":(u==="usd"?"(USD 백만)":"(억원)")),"",""], cumPct=["누계 (%)","",""];
-  var sumf=function(q){return q?revVal(q,u):'<span class="mut">–</span>';};
-  cols.forEach(function(k){cum+=(tot[k]||0); cumRow.push(sumf(cum)); cumPct.push(tq?(cum/tq*100).toFixed(0)+"%":"–");});
-  body.push({cls:"tot",c:["합계","",fm(tq)].concat(cols.map(function(k){return sumf(tot[k]||0);}))});
+  var cum=0, cumU=0, cumRow=["누계 "+(u==="qty"?"(면)":(u==="usd"?"(USD 백만)":"(억원)")),"",""], cumPct=["누계 (%)","",""];
+  var sumf=function(q,usd){return q?(u==="qty"?fm(q):money(usd,u)):'<span class="mut">–</span>';};
+  cols.forEach(function(k){cum+=(tot[k]||0); cumU+=(totU[k]||0); cumRow.push(sumf(cum,cumU)); cumPct.push(u==="qty"?(tq?(cum/tq*100).toFixed(0)+"%":"–"):(tU?(cumU/tU*100).toFixed(0)+"%":"–"));});
+  body.push({cls:"tot",c:["합계","",fm(tq)].concat(cols.map(function(k){return sumf(tot[k]||0,totU[k]||0);}))});
   body.push({cls:"emph",c:cumRow}); body.push({cls:"emph",c:cumPct});
   var ttl=view==="ship"?"대홍전기 출고월별 물량":"최종 인도월별 매출 인식 계획";
-  var sub=view==="ship"?"대홍전기 출고 기준 · 항차 마지막 출고일이 속한 달":"도착 시점(매출 인식) 기준 · 단가 $46,600/면 · 환율 1,250원";
+  var sub=view==="ship"?"대홍전기 출고 기준 · 항차 마지막 출고일이 속한 달":"MPS 도착(매출 인식) 기준 · "+(state.pr==="old"?"기존 단가 $46,600/면":"프로젝트별 변경 단가")+" · 환율 1,250원";
   var nt=view==="ship"
-    ?"출고월 = 항차(배치) 마지막 <b>대홍전기 출고일</b>이 속한 달입니다. 출고 계획은 이 보드의 항차 일정(1항차 실적, 2~6항차 계획)과 GoldenEye · Eagle 출고 순서표(Delivery Date − 6주)를 그대로 씁니다. 금액은 같은 단가(수량 × $46,600)로 환산한 참고값이며 매출 인식은 ‘도착 시점 기준’ 보기에서 확인하세요."
-    :"인식월 = 항차 마지막 <b>"+(state.rt==="sail"?"대홍전기 출고 다음 주 수요일(출항) + 53일":"대홍전기 출고일 + 60일")+"</b>이 속한 달입니다. 금액은 수량 × $46,600(기존 청구 단가)이며 재견적 차액은 반영하지 않았습니다.";
+    ?"출고월 = 항차(배치) 마지막 <b>대홍전기 출고일</b>이 속한 달입니다. 출고 계획은 이 보드의 항차 일정(1항차 실적, 2~6항차 계획)과 GoldenEye · Eagle 출고 순서표(Delivery Date − 6주)를 그대로 씁니다. 금액은 고른 단가로 환산한 참고값이며 매출 인식은 ‘MPS 도착 기준’ 보기에서 확인하세요."
+    :"매출 인식 = <b>MPS 도착</b> 시점(11/30 확인). 인식월 = 항차 마지막 <b>"+(state.rt==="sail"?"출항일 + 53일 (실제 출항 확인분은 + 46일)":"대홍전기 출고일 + 60일")+"</b>이 속한 달입니다 (포워더 기준: 해상 30일 + 하역·Transloading·MPS 배송 포함). 금액은 "+(state.pr==="old"?"수량 × 기존 단가 $46,600":"수량 × 프로젝트별 변경 단가 (A9·A10 CO 확정, C1·W1·Coffee 변경 예정, Eagle·GoldenEye는 기존 단가)")+"입니다. 항공 운임 · 추가 자재는 넣지 않았습니다.";
   var main=panel(null,ttl,sub,ctl+tbl(head,body,{num:[2].concat(cols.map(function(_,i){return i+3;}))})+note(nt),12);
   var mx=Math.max.apply(null,cols.map(function(k){return tot[k]||0;}).concat([1])), top=mx*1.18;
   var cf={},hd={}; cols.forEach(function(k){cf[k]=0;hd[k]=0;});
@@ -1078,17 +1083,20 @@ function tabRev(){
     +'<div class="leg" style="margin-top:6px"><span><em style="background:var(--teal)"></em>확정 (1~6항차)</span><span><em style="background:var(--b4)"></em>마스터플랜 미반영 (GoldenEye · Eagle)</span></div>';
   var chart=panel(null,view==="ship"?"월별 출고 물량":"월별 인식 물량","면 · 막대 위 숫자는 합계",bars,7);
   var YR=[["2026",y26],["2027",y27],["2028 이후",y28]];
-  var ys=panel(null,view==="ship"?"연도별 출고":"연도별 인식","합계 "+fm(tq)+"면",tbl(["연도","면수","USD (백만)","억원","비중"],YR.map(function(y){return [y[0],fm(y[1]),(y[1]*UNITP/1e6).toFixed(2),(y[1]*UNITP*FXR/1e8).toFixed(1),tq?(y[1]/tq*100).toFixed(0)+"%":"–"];}).concat([{cls:"tot",c:["합계",fm(tq),(tq*UNITP/1e6).toFixed(2),(tq*UNITP*FXR/1e8).toFixed(1),"100%"]}]),{num:[1,2,3,4]}),5);
+  var ys=panel(null,view==="ship"?"연도별 출고":"연도별 인식","합계 "+fm(tq)+"면",tbl(["연도","면수","USD (백만)","억원","비중"],YR.map(function(y){var v=ysum(y[0]==="2028 이후"?"28":y[0].slice(2),totU); return [y[0],fm(y[1]),(v/1e6).toFixed(2),(v*FXR/1e8).toFixed(1),tU?(v/tU*100).toFixed(0)+"%":"–"];}).concat([{cls:"tot",c:["합계",fm(tq),(tU/1e6).toFixed(2),(tU*FXR/1e8).toFixed(1),"100%"]}]),{num:[1,2,3,4]}),5);
   var plRows=PL.P.filter(function(p){return state.proj==="all"||(p.sub?p.sub.indexOf(state.proj+" ")>-1:(state.proj==="GE"?p.n.indexOf("Golden")===0:(state.proj==="EG"&&p.n.indexOf("Eagle")===0)));}).map(function(p){
-    return [p.n+(p.sub?'<span class="sub">'+p.sub+'</span>':""),mdw(p.ship),'<b>'+skLabel(p.sk)+'</b>',mdw(p.arr),'<b>'+MKL[p.mk]+'</b>',fm(p.q),(p.q*UNITP/1e6).toFixed(2)];});
-  var sch=panel(null,"항차별 출고 · 인식 일정","도착 = "+(state.rt==="sail"?"마지막 출고분 출항일 + 53일":"마지막 출고일 + 60일"),tbl(["항차 · 배치","대홍전기 출고","출고월","도착 예상","인식월","면수","USD (백만)"],plRows,{num:[5,6]}),7);
+    return [p.n+(p.sub?'<span class="sub">'+p.sub+'</span>':""),mdw(p.ship),'<b>'+skLabel(p.sk)+'</b>',mdw(p.arr),'<b>'+MKL[p.mk]+'</b>',fm(p.q),(p.usd/1e6).toFixed(2)];});
+  var sch=panel(null,"항차별 출고 · 인식 일정","MPS 도착 = "+(state.rt==="sail"?"출항일 + 53일 (실제 출항 + 46일)":"마지막 출고일 + 60일"),tbl(["항차 · 배치","대홍전기 출고","출고월","도착 예상","인식월","면수","USD (백만)"],plRows,{num:[5,6]}),7);
   var lastY=p1?days(p1.ship,D("2026-12-31")):0, slack=p1?days(p1.arr,D("2026-12-31")):0;
+  var prs=rows.map(function(r){var n=(UPN[r[0]]||[UNITP,""]); return [r[1],"$"+fm(UNITP),"<b>$"+fm(n[0])+"</b>",n[1],fm(r[3]),usdM(r[3]*UNITP),usdM(r[3]*n[0]),(n[0]>UNITP?'<b class="c-good">+'+usdM(r[3]*(n[0]-UNITP))+'</b>':'<span class="mut">—</span>')];});
+  prs.push({cls:"tot",c:["합계","","","",fm(tq),usdM(tOld),usdM(tNew),'<b class="c-good">+'+usdM(tNew-tOld)+'</b>']});
+  var price=panel(null,"단가 — 기존 vs 변경","대당 · 해상 기준 · 항공 운임 · 관세 구성은 INVOICE TRACKER",tbl(["PJT","기존 단가","변경 단가","상태","수량","기존 매출","변경 매출","증액"],prs,{num:[1,2,4,5,6,7]}),12);
   var chk=panel(null,"확인 필요","초안 가정",'<ol class="steps">'
     +'<li><div><b>2026년 연말 컷오프</b><span>1항차 마지막 출고 '+(p1?mdw(p1.ship):"")+' → '+trTxt(state.rt)+' = '+(p1?mdw(p1.arr):"")+(slack>=0?' · 12/31까지 '+slack+'일 여유':' · 연도 경과')+' (출고 후 '+lastY+'일 안에 도착하지 못하면 2026년 인식 0면)</span></div></li>'
-    +'<li><div><b>인식 시점의 정의</b><span>최종 인도월 = MPS 도착 기준인지, 고객 인수·검수 기준인지 확인</span></div></li>'
-    +'<li><div><b>단가</b><span>$46,600/면은 기존 청구 단가이며 재견적·설계 변경 차액은 미반영</span></div></li>'
+    +'<li><div><b>인식 시점 — 확정</b><span>MPS 도착 기준 (11/30 확인)</span></div></li>'
+    +'<li><div><b>단가</b><span>A9 · A10 $54,215는 CO 확정. C1 · W1 $53,351 · Coffee $54,862는 변경 PO 수령 전 사내 산정값. Eagle · GoldenEye는 TBD라 기존 $46,600</span></div></li>'
     +'<li><div><b>미반영 173면</b><span>GoldenEye 116(릴리스 대기, 12/15 전까지 취소 가능) · Eagle 57은 대홍 마스터플랜에 없음</span></div></li></ol>',5);
-  return kp+'<div class="grid">'+main+chart+ys+sch+chk+'</div>';
+  return kp+'<div class="grid">'+main+chart+ys+sch+chk+price+'</div>';
 }
 
 /* ---------- TAB: 프로젝트별 생산 · 출고 계획 (Master Plan Rev.06 · 출고일정 · Panel No.) ---------- */
@@ -1311,6 +1319,7 @@ document.addEventListener("click",function(e){
   if(b.dataset.tab){state.tab=b.dataset.tab; try{history.replaceState(null,"","#"+state.tab);}catch(_){} render(); window.scrollTo({top:0});}
   else if(b.dataset.view){state.view=b.dataset.view; render();}
   else if(b.dataset.fv){state.fv=b.dataset.fv; render();}
+  else if(b.dataset.pr){state.pr=b.dataset.pr; render();}
   else if(b.dataset.ru){state.ru=b.dataset.ru; render();}
   else if(b.dataset.rv){state.rv=b.dataset.rv; render();}
   else if(b.dataset.rt){state.rt=b.dataset.rt; render();}
