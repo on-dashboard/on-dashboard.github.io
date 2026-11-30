@@ -985,6 +985,7 @@ function tabRisk(){
 var UNITP=46600, FXR=1250; /* UNITP = 기존 단가 (현행 PO, 삭제하지 않음) */
 /* 변경 단가 (대당, 해상 기준) — [단가, 상태] · A9·A10은 CO #003·#004 확정(11/02·11/04), C1·W1·CF는 사내 산정(변경 PO 미수령), Eagle·GoldenEye는 TBD라 기존 단가 */
 var UPN={A9:[54215,"CO 확정"],A10:[54215,"CO 확정"],C1:[53351,"변경 예정"],W1:[53351,"변경 예정"],CF:[54862,"변경 예정"],SP:[54245,"프로젝트별 평균 (추가 PO)"],EG:[46600,"TBD · 기존"],GE:[46600,"TBD · 기존"]};
+function prCell(k){var n=UPN[k]; if(!n) return '<span class="mut">—</span>'; return (n[0]>UNITP?'<b>$'+fm(n[0])+'</b>':'$'+fm(n[0]))+'<span class="sub">'+n[1]+(n[0]>UNITP?' · 기존 $'+fm(UNITP):'')+'</span>';}
 function upr(k){return state.pr==="old"?UNITP:((UPN[k]||[UNITP])[0]);}
 var MK=["2611","2612","2701","2702","2703","2704","2705","2706","2707","2708","2709","2710","2711","2712","281Q","282Q"];
 var MKL={"2611":"26.11","2612":"26.12","281Q":"28.1Q","282Q":"28.2Q"};
@@ -1056,21 +1057,21 @@ function tabRev(){
   var segP='<div class="seg" role="group" aria-label="단가">'+[["new","변경 단가"],["old","기존 단가 $46,600"]].map(function(v){return '<button data-pr="'+v[0]+'" aria-pressed="'+(state.pr===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
   var segR='<div class="seg" role="group" aria-label="운송 기준">'+[["ship","출고일 기준 +60일"],["sail","출항일 기준 +53일 (실제 출항 +46일)"]].map(function(v){return '<button data-rt="'+v[0]+'" aria-pressed="'+(state.rt===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
   var ctl='<div class="ctl"><div><span class="lb">단위</span>'+segU+'</div>'+(u==="qty"?"":'<div><span class="lb">단가</span>'+segP+'</div>')+(view==="ship"?"":'<div><span class="lb">운송 기준 (대홍전기 출고 → 도착)</span>'+segR+'</div>')+'</div>';
-  var head=["PJT","PO","수량"].concat(cols.map(lab));
+  var head=["PJT","PO","변경 단가","수량"].concat(cols.map(lab));
   var body=rows.map(function(r){
-    return [r[1]+(r[4]==="확정"?"":'<span class="sub">'+r[4]+'</span>'),r[2],fm(r[3])].concat(cols.map(function(k){return revVal(R[r[0]][k]||0,u,r[0]);}));
+    return [r[1]+(r[4]==="확정"?"":'<span class="sub">'+r[4]+'</span>'),r[2],prCell(r[0]),fm(r[3])].concat(cols.map(function(k){return revVal(R[r[0]][k]||0,u,r[0]);}));
   });
-  var cum=0, cumU=0, cumRow=["누계 "+(u==="qty"?"(면)":(u==="usd"?"(USD 백만)":"(억원)")),"",""], cumPct=["누계 (%)","",""];
+  var cum=0, cumU=0, cumRow=["누계 "+(u==="qty"?"(면)":(u==="usd"?"(USD 백만)":"(억원)")),"","",""], cumPct=["누계 (%)","","",""];
   var sumf=function(q,usd){return q?(u==="qty"?fm(q):money(usd,u)):'<span class="mut">–</span>';};
   cols.forEach(function(k){cum+=(tot[k]||0); cumU+=(totU[k]||0); cumRow.push(sumf(cum,cumU)); cumPct.push(u==="qty"?(tq?(cum/tq*100).toFixed(0)+"%":"–"):(tU?(cumU/tU*100).toFixed(0)+"%":"–"));});
-  body.push({cls:"tot",c:["합계","",fm(tq)].concat(cols.map(function(k){return sumf(tot[k]||0,totU[k]||0);}))});
+  body.push({cls:"tot",c:["합계","","",fm(tq)].concat(cols.map(function(k){return sumf(tot[k]||0,totU[k]||0);}))});
   body.push({cls:"emph",c:cumRow}); body.push({cls:"emph",c:cumPct});
   var ttl=view==="ship"?"대홍전기 출고월별 물량":"최종 인도월별 매출 인식 계획";
   var sub=view==="ship"?"대홍전기 출고 기준 · 항차 마지막 출고일이 속한 달":"MPS 도착(매출 인식) 기준 · "+(state.pr==="old"?"기존 단가 $46,600/면":"프로젝트별 변경 단가")+" · 환율 1,250원";
   var nt=view==="ship"
     ?"출고월 = 항차(배치) 마지막 <b>대홍전기 출고일</b>이 속한 달입니다. 출고 계획은 이 보드의 항차 일정(1항차 실적, 2~6항차 계획)과 GoldenEye · Eagle 출고 순서표(Delivery Date − 6주)를 그대로 씁니다. 금액은 고른 단가로 환산한 참고값이며 매출 인식은 ‘MPS 도착 기준’ 보기에서 확인하세요."
     :"매출 인식 = <b>MPS 도착</b> 시점(11/30 확인). 인식월 = 항차 마지막 <b>"+(state.rt==="sail"?"출항일 + 53일 (실제 출항 확인분은 + 46일)":"대홍전기 출고일 + 60일")+"</b>이 속한 달입니다 (포워더 기준: 해상 30일 + 하역·Transloading·MPS 배송 포함). 금액은 "+(state.pr==="old"?"수량 × 기존 단가 $46,600":"수량 × 프로젝트별 변경 단가 (A9·A10 CO 확정, C1·W1·Coffee 변경 예정, Eagle·GoldenEye는 기존 단가)")+"입니다. 항공 운임 · 추가 자재는 넣지 않았습니다.";
-  var main=panel(null,ttl,sub,ctl+tbl(head,body,{num:[2].concat(cols.map(function(_,i){return i+3;}))})+note(nt),12);
+  var main=panel(null,ttl,sub,ctl+tbl(head,body,{num:[2,3].concat(cols.map(function(_,i){return i+4;}))})+note(nt),12);
   var mx=Math.max.apply(null,cols.map(function(k){return tot[k]||0;}).concat([1])), top=mx*1.18;
   var cf={},hd={}; cols.forEach(function(k){cf[k]=0;hd[k]=0;});
   rows.forEach(function(r){cols.forEach(function(k){var q=R[r[0]][k]||0; if(r[4]==="확정") cf[k]+=q; else hd[k]+=q;});});
@@ -1156,14 +1157,14 @@ function tabPj(){
     var pl=a.filter(function(o){return o.plan;}), nx=a.filter(function(o){return !o.store&&!(o.act||o.r1<T);})[0];
     var mgs=a.filter(function(o){return o.mg!==null;}).map(function(o){return o.mg;}), mg=mgs.length?Math.min.apply(null,mgs):null, sto=a.filter(function(o){return o.store;}).reduce(function(t,o){return t+o.q;},0), nst=a.filter(function(o){return !o.store;});
     tq+=q; td+=dn;
-    return [PN[k]+'<span class="sub">'+PJPO[k]+'</span>', a.length, fm(q), dn?stDot("good",dn+"면"):'<span class="mut">0</span>', fm(q-dn),
+    return [PN[k]+'<span class="sub">'+PJPO[k]+'</span>', prCell(k), a.length, fm(q), dn?stDot("good",dn+"면"):'<span class="mut">0</span>', fm(q-dn),
       pl.length?md(fmt(Math.min.apply(null,pl.map(function(o){return o.p0;}))))+" ~ "+md(fmt(Math.max.apply(null,pl.map(function(o){return o.p1;})))):'<span class="mut">미수립</span>',
       nx?mdw(nx.r0)+'<span class="sub">'+ddTxt(fmt(nx.r0))+' · '+nx.b+' '+nx.q+'면</span>':stDot("good","전량 출고"),
       (nst.length?mdw(Math.max.apply(null,nst.map(function(o){return o.r1;}))):'<span class="mut">—</span>')+(sto?'<span class="sub">+ 보관 '+sto+'면 출고 미정</span>':""), mdw(Math.max.apply(null,a.map(function(o){return o.dl;}))), mg===null?'<span class="mut">—</span>':marg(mg), PJTO[k]];
   });
-  if(ks.length>1) sum.push({cls:"tot",c:["합계",L.length,fm(tq),td+"면",fm(tq-td),"","","","","",""]});
+  if(ks.length>1) sum.push({cls:"tot",c:["합계","",L.length,fm(tq),td+"면",fm(tq-td),"","","","","",""]});
   var sumP=panel("l","프로젝트별 요약","Master Plan Rev.06 (11/09) · 여유 = "+trTxt(state.tr)+" 도착 vs Delivery Date",
-    tbl(["프로젝트 · PO","배치","총 면수","출고 완료","남은 면수","생산 (완성품조립)","다음 출고","마지막 출고","최종 Delivery","최소 여유","인도지"],sum,{num:[1,2,4]}),12);
+    tbl(["프로젝트 · PO","변경 단가","배치","총 면수","출고 완료","남은 면수","생산 (완성품조립)","다음 출고","마지막 출고","최종 Delivery","최소 여유","인도지"],sum,{num:[2,3,5]}),12);
   /* 배치별 상세 */
   var rows=[], prev="";
   L.forEach(function(o){
