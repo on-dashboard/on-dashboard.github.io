@@ -307,7 +307,7 @@ tr.paid-today td:first-child{box-shadow:inset 4px 0 0 #e0a100}
     <a class="home-link" href="./" target="_top">← 첫 화면</a>
     <div class="who">
       <span>고객 <b>On Energy</b></span><span>공급사 <b>대홍전기</b></span><span>제품 <b>DC Cabinet</b></span>
-      <span class="asof">기준 <span id="today"></span> · Rev.06(11/09) · 일보(11/30) · 8D(11/06) · 인보이스(11/13)</span>
+      <span class="asof">기준 <span id="today"></span> · Rev.06(11/09) · 일보(11/30) · MP(11/30) · 8D(11/06) · 인보이스(11/13)</span>
     </div>
   </div>
   <div class="banner" role="status">
@@ -358,10 +358,10 @@ var AREA={sch:["일정",""],ms:["마일스톤","t-ms"],cost:["비용","t-cost"],
 var SH=[
  {n:"1항차",q:100,prod:["2026-09-02","2026-10-28"],ship:"2026-10-30",win:"10/26~30",fatD:"2026-10-26",fat:"10/26~30",att:"On Energy · Crusoe",insp:["2026-10-12","2026-10-26"],fat60:2796000,cn:14,st:["good","출고 100/100면 완료 · FAT 후속 대응"],b:[["Abilene #9","B1",10,"2026-12-28","2027-01-03"],["Abilene #9","B2",40,"2026-12-28","2027-01-03"],["Abilene #10","B1",10,"2026-12-28","2027-01-03"],["Abilene #10","B2",40,"2026-12-28","2027-01-03"]]},
  {n:"2항차",q:104,prod:["2026-10-05","2026-11-23"],ship:"2026-11-30",win:"11/23~30",fatD:"2026-11-26",fat:"11/26~27",att:"On Energy 감독관 · 대홍 실사",insp:["2026-11-10","2026-11-23"],fat60:3376920.6,cn:14,st:["good","출고 104/104면 완료 (11/30) · FAT · 외관검사 100% · FAT 60% 신규 단가 청구"],b:[["Abilene #10","B3",40,"2026-12-28","2027-01-31"],["Abilene #9","B3",40,"2026-12-28","2027-01-31"],["Childress #1","B1",17,"2027-01-25","2027-01-31"],["Coffee","B1",7,"2027-01-19","2027-01-31"]]},
- {n:"3항차",q:104,prod:["2026-11-04","2026-12-17"],ship:"2026-12-24",win:"12/17~24",fatD:"2026-12-14",fat:"12/14 (월)",att:"On Energy · Client",insp:["2026-12-07","2026-12-20"],fat60:2907840,cn:13,st:["mid","외함 98면 · 판금 완료 · Warrenton B1은 4항차로 이동"],b:[["Abilene #9","B4",40,"2027-01-25","2027-02-28"],["Abilene #10","B4",40,"2027-02-22","2027-02-28"],["Childress #1","B2",24,"2027-01-25","2027-02-28"]]},
- {n:"4항차",q:40,prod:["2026-12-03","2027-01-18"],ship:"2027-01-20",win:"1/18~20",fatD:"2027-01-15",fat:"1/15 (금)",att:"On Energy",insp:["2027-01-04","2027-01-19"],fat60:1118400,cn:5,st:["off","W1 37 + Coffee 예비·교체 3 · AB B5 82면은 보관"],b:[["Warrenton #1","B1",13,"2027-02-22","2027-03-24"],["Warrenton #1","B2",24,"2027-03-22","2027-03-24"],["Spare","CF 예비",1,"2027-03-22","2027-03-24"],["Spare","CF 교체",2,"2027-03-22","2027-03-24"]]},
- {n:"5항차",q:98,prod:["2026-12-30","2027-02-14"],ship:"2027-02-19",win:"2/15~19",fatD:"2027-02-12",fat:"2/12 (금)",att:"On Energy",insp:["2027-01-27","2027-02-16"],fat60:2740080,cn:13,st:["off","대기 · 예비 2 (C1 · W1) 포함"],b:[["Warrenton #1","B3",24,"2027-04-19","2027-04-25"],["Childress #1","B3",24,"2027-03-22","2027-04-25"],["Childress #1","B4",24,"2027-04-19","2027-04-25"],["Childress #1","B5",24,"2027-04-19","2027-04-25"],["Spare","C1 예비",1,"2027-04-19","2027-04-25"],["Spare","W1 예비",1,"2027-04-19","2027-04-25"]]},
- {n:"6항차",q:40,prod:["2027-02-10","2027-03-13"],ship:"2027-03-19",win:"3/18~19",fatD:"2027-03-15",fat:"3/15 (월)",att:"On Energy",insp:["2027-03-03","2027-03-15"],fat60:1118400,cn:5,st:["off","대기"],b:[["Warrenton #1","B4",24,"2027-04-19","2027-05-23"],["Warrenton #1","B5",16,"2027-05-17","2027-05-23"]]}
+ {n:"3항차",q:117,prod:["2026-11-04","2026-12-17"],ship:"2026-12-25",win:"12/17~24",fatD:"2026-12-14",fat:"12/14 (월)",att:"On Energy · Client",insp:["2026-12-07","2026-12-20"],fat60:3786712.2,cn:15,st:["mid","외함 110/117면 · 판금 95% · BUS 60% · 핀배선 54% · 전장 23% · W1 B1 13면 포함 (구조보강 변수)"],b:[["Warrenton #1","B1",13,"2027-02-22","2027-02-22"],["Abilene #10","B4",40,"2027-02-22","2027-02-28"],["Abilene #9","B4",40,"2027-01-25","2027-02-28"],["Childress #1","B2",24,"2027-01-25","2027-02-28"]]},
+ {n:"4항차",q:104,prod:["2026-12-03","2027-01-18"],ship:"2027-01-22",win:"1/18~22",fatD:"2027-01-15",fat:"1/15 (금)",att:"On Energy",insp:["2027-01-04","2027-01-19"],fat60:3370574.4,cn:13,st:["off","자재 63% · W1 B2 24면 1/18 선출하 · AB B5 80면 1/19~22"],b:[["Warrenton #1","B2",24,"2027-03-22","2027-03-24"],["Abilene #10","B5",40,"2027-03-22","2027-03-28"],["Abilene #9","B5",40,"2027-02-22","2027-03-28"]]},
+ {n:"5항차",q:96,prod:["2026-12-30","2027-02-14"],ship:"2027-02-19",win:"2/15~19",fatD:"2027-02-12",fat:"2/12 (금)",att:"On Energy",insp:["2027-01-27","2027-02-16"],fat60:3073017.6,cn:12,st:["off","대기 · 자재 2% · W1 B3 2/17 선출하"],b:[["Warrenton #1","B3",24,"2027-04-19","2027-04-23"],["Childress #1","B3",24,"2027-03-22","2027-04-25"],["Childress #1","B4",24,"2027-04-19","2027-04-25"],["Childress #1","B5",24,"2027-04-19","2027-04-25"]]},
+ {n:"6항차",q:40,prod:["2027-02-10","2027-03-13"],ship:"2027-03-19",win:"3/18~19",fatD:"2027-03-15",fat:"3/15 (월)",att:"On Energy",insp:["2027-03-03","2027-03-15"],fat60:1280424,cn:5,st:["off","대기"],b:[["Warrenton #1","B4",24,"2027-04-19","2027-05-23"],["Warrenton #1","B5",16,"2027-05-17","2027-05-23"]]}
 ];
 SH.forEach(function(s){
   s.m={}; s.order=[];
@@ -398,13 +398,15 @@ var ITEMS=[
  {t:["sch"],a:"sch",o:"On Energy",d:"2026-10-29",x:"Remain Audit 실시 (검사자 Eduardo Hisatugo) · Audit Comment 대응 중",s:"prog"},
  {t:["sch"],a:"sch",o:"On Energy",d:"2026-11-26",x:"2항차 FAT: 일정 미확정(11/16) → On Energy 감독관(한국인) 11/26~27 대홍 실사 및 FAT 실시 (11/27 일보)",s:"done",p:["A9","A10","C1","CF"],k:1},
  {t:["sch","prod","logi"],a:"sch",o:"대홍",d:"2026-11-30",x:"2항차 104면 전량 출고 완료: 11/23~27 87면 (A9 101~140 · A10 141~180 중 37 · C1 181~190) + 11/30 17면 (A10 162 · 163 · 171 · C1 191~197 · Coffee 198~204) · FAT 104/104 · 외관검사 104면 완료 (계획 11/27 대비 3일 지연) (11/30 일보)",s:"done",p:["A9","A10","C1","CF"],k:1},
- {t:["sch","prod","risk"],a:"sch",o:"대홍",d:"2026-12-17",x:"3항차: 외함 110/117면(11/29) · 48주차 36면(계획 30) · 판금물 제작 완료(11/25) · 3항차 외관(용접·도장) 검사 49주차 · 전장조립 착수 전 · 외부 케이블 결선 토크 UL 라벨 Rev.24 변경분 긴급 발주 확인 · 출고 12/17~24",s:"prog",p:["A9","A10","C1","W1"],k:1},
- {t:["sch","logi"],a:"sch",o:"ACE",d:"2026-12-31",x:"Abilene 9 · 10 B5 80면 + 예비 2대 = 82면 26.12부터 보관 · 출고 · 인도 일정 미정 (EST 11/27, Delivery 3/28 기준)",s:"open",p:["A9","A10"],k:1},
+ {t:["sch","prod","risk"],a:"sch",o:"대홍",d:"2026-12-17",x:"3항차 117면 (W1 13 · A9 40 · A10 40 · C1 24): 외함 110/117면(11/29) · Master Plan 11/30 진척 자재 84% · 판금 95% · BUS 60% · 핀배선 54% · 전장 23% · 판금물 제작 완료(11/25) · 3항차 외관(용접·도장) 검사 49주차 · 외부 케이블 결선 토크 UL 라벨 Rev.24 변경분 긴급 발주 확인 · 출고 12/17~24",s:"prog",p:["A9","A10","C1","W1"],k:1},
+ {t:["sch","logi"],a:"sch",o:"대홍",d:"2027-01-22",x:"4항차 104면: Warrenton 1 B2 24면 1/18 선출하 + Abilene 9 · 10 B5 80면 1/19~22 출고 · Delivery 3/24 · 3/28 (Master Plan 11/30 · EST 11/27의 B5 보관안 대체)",s:"open",p:["A9","A10","W1"],k:1},
  {t:["cost","prod","risk"],a:"cost",o:"ACE",d:"",x:"추가 PO 7대 (예비 5: Coffee · A9 · A10 · C1 · W1 각 1 + Coffee 교체 2) — 대홍 PO 미발주 → 대홍에 발주 필요 · 운송비 업데이트",s:"risk",k:1},
  {t:["logi"],a:"l",o:"On Energy",d:"",x:"Coffee 교체 2대 인도지 미확정 (Texas) → 주소 확인 후 운송비 업데이트",s:"open",p:["CF"]},
  {t:["ms","cost"],a:"ms",o:"ACE",d:"2026-11-30",x:"2항차 104대 FAT 60% 청구 (On Energy) — 감독관 FAT 11/26~27 실시 · 11/30 출고 완료 후",s:"open",p:["A9","A10","C1","CF"],k:1},
  {t:["sch","logi"],a:"l",o:"ACE",d:"2026-11-12",x:"1항차 운송 내역: Abilene 9 2면 항공 (KJ242, 11/01, B/L 99436189510) · 해상 98면 MAERSK SALTORO 643E (B/L 279415278: AB9 48 + AB10 8 · B/L 279349770: AB10 42 + SPD 1)",s:"done",p:["A9","A10"]},
- {t:["sch","logi","risk"],a:"sch",o:"ACE",d:"2027-01-18",x:"Warrenton 1 B1(13면)은 구조보강 반영으로 3항차에서 빠짐 → 4항차 B2(24면)와 함께 37면 1/18~19 출고 · Delivery on Site 3/24 (EST 11/27)",s:"open",p:["W1"],k:1},
+ {t:["sch","logi","risk"],a:"sch",o:"ACE",d:"2026-12-08",x:"Warrenton 1 B1 13면: Master Plan(11/30)은 3항차 12/17 생산 · 12/19 선출하 · Delivery 2/22. 구조보강 도면 12/1 대홍 → ACE, 12/8 고객 승인 전제 시 13면 1/20(4항차) · B2 24면 4항차 출고 가능. On Energy에 '4항차만 가능' 통보 · 컨펌 미수령",s:"risk",p:["W1"],k:1},
+ {t:["risk","cost"],a:"risk",o:"대홍",d:"",x:"Warrenton 구조변경: 대홍은 3항차 전체 연기 대신 W1 13면만 4항차로 연기 제안(대금 회수 지연 우려) · 구조 변경 추가 비용 언급 · Warrenton 수정 시 Childress · Coffee 및 이후 프로젝트 전량 수정 (Master Plan 11/30 메모)",s:"risk",p:["W1","C1","CF"],k:1},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"2026-11-26",x:"SIA 구조보강안(11/25) 대홍 검토 요청: Stiffener 3mm 32개(40mm gap 발생 · 설계 변경 확인) · 추가 Bolt Class 8.8 · Gusset 4.0mm · Fan Cover 2개 3.77mm",s:"prog",p:["W1"]},
  {t:["sch"],a:"sch",o:"On Energy",d:"2026-12-14",x:"3항차 FAT (월) → 출고 12/17~24 · 104면 (A9 40 · A10 40 · C1 24)",s:"open",p:["A9","A10","C1"]},
  {t:["sch"],a:"sch",o:"On Energy",d:"2027-01-15",x:"4항차 FAT (금) → 출고 1/18~20 · 40면 (W1 37 · Coffee 예비 1 · 교체 2)",s:"open",p:["W1","CF"]},
  {t:["sch"],a:"sch",o:"On Energy",d:"2027-02-12",x:"5항차 FAT (금) → 출고 2/15~19 · 98면 (W1 24 · C1 72 · 예비 2)",s:"open",p:["C1","W1"]},
@@ -498,7 +500,7 @@ var ITEMS=[
  {t:["logi","risk"],a:"l",o:"ACE",d:"",x:"Kati #2 신규 건 수량·납기·사양 수령",s:"open"},
  {t:["risk"],a:"risk",o:"ACE",d:"",x:"배치 수량 기준 통일 (납기표 vs 대홍 생산계획)",s:"open",p:["C1","W1"]},
  {t:["risk"],a:"risk",o:"ACE",d:"",x:"Coffee 납기: PO(1/19~2/12) vs 출고일정표(1/31) 분리",s:"open",p:["CF"]},
- {t:["risk"],a:"risk",o:"대홍",d:"",x:"Warrenton 선행분 Delivery on Site 2026-02-22 → 2027 정정 (EST 11/27: W1 B1은 4항차 · 3/24로 변경)",s:"done",p:["W1"]},
+ {t:["risk"],a:"risk",o:"대홍",d:"",x:"Warrenton 선행분 Delivery on Site 2026-02-22 → 2027-02-22 정정 (Master Plan 11/30: W1 B1 3항차 · 2/22)",s:"done",p:["W1"]},
  {t:["risk"],a:"risk",o:"On Energy",d:"",x:"Mike 리드타임·캐파 예약 파라미터 회신 대기",s:"open"},
  {t:["risk"],a:"risk",o:"ACE",d:"",x:"회신 문구 ‘transit: up to 60 days’ 로 표기",s:"open"},
  {t:["risk"],a:"risk",o:"On Energy",d:"",x:"Start Delivery Date 를 관리 대상으로 보는지 (232면)",s:"open"},
@@ -508,9 +510,9 @@ var STAT={done:["good","완료"],prog:["mid","진행"],risk:["bad","위험"],ope
 var DAILY=[
  ["1항차","2026-10-26","Abilene 9 16",16,16],["","2026-10-27","Abilene 9 24",24,40],["","2026-10-28","Abilene 9 10 · Abilene 10 6",16,56],["","2026-10-29","Abilene 10 24",24,80],["","2026-10-30","Abilene 10 20",20,100],
  ["2항차","2026-11-23","Abilene 9 16",16,16],["","2026-11-24","Abilene 9 24",24,40],["","2026-11-25","Abilene 10 16",16,56],["","2026-11-26","Abilene 10 21",21,77],["","2026-11-27","Childress 1 10",10,87],["","2026-11-30","Abilene 10 3 · Childress 1 7 · Coffee 7",17,104],
- ["3항차","2026-12-17","Abilene 9 16",16,16],["","2026-12-18","Abilene 9 24",24,40],["","2026-12-21","Abilene 10 16",16,56],["","2026-12-22","Abilene 10 24",24,80],["","2026-12-23","Childress 1 16",16,96],["","2026-12-24","Childress 1 8",8,104],
- ["4항차","2027-01-18","Warrenton 1 16",16,16],["","2027-01-19","Warrenton 1 21 · Coffee 예비 1",22,38],["","2027-01-20","Coffee 교체 2",2,40],
- ["5항차","2027-02-15","Warrenton 1 16",16,16],["","2027-02-16","Warrenton 1 8 · Childress 1 16",24,40],["","2027-02-17","Childress 1 16",16,56],["","2027-02-18","Childress 1 24",24,80],["","2027-02-19","Childress 1 16 · 예비 2 (C1 · W1)",18,98],
+ ["3항차","2026-12-17","Warrenton 1 13 · Abilene 9 3",16,16],["","2026-12-18","Abilene 9 24",24,40],["","2026-12-21","Abilene 9 13 · Abilene 10 3",16,56],["","2026-12-22","Abilene 10 24",24,80],["","2026-12-23","Abilene 10 13 · Childress 1 3",16,96],["","2026-12-24","Childress 1 21",21,117],
+ ["4항차","2027-01-18","Warrenton 1 16",16,16],["","2027-01-19","Warrenton 1 8 · Abilene 9 16",24,40],["","2027-01-20","Abilene 9 16",16,56],["","2027-01-21","Abilene 9 8 · Abilene 10 16",24,80],["","2027-01-22","Abilene 10 24",24,104],
+ ["5항차","2027-02-15","Warrenton 1 16",16,16],["","2027-02-16","Warrenton 1 8 · Childress 1 16",24,40],["","2027-02-17","Childress 1 16",16,56],["","2027-02-18","Childress 1 24",24,80],["","2027-02-19","Childress 1 16",16,96],
  ["6항차","2027-03-18","Warrenton 1 16",16,16],["","2027-03-19","Warrenton 1 24",24,40]
 ];
 var state={pr:"new",tab:"rev",ru:"qty",rt:"ship",rv:"arr",view:"area",proj:"all",tr:"ship",slip:0,cd:"2026-11-23"};
@@ -681,7 +683,7 @@ function pjSchTable(){
     shs.forEach(function(n){
       var g=a.filter(function(o){return o.sh===n;}), q=g.reduce(function(t,o){return t+o.q;},0);
       var r0=Math.min.apply(null,g.map(function(o){return o.r0;})), r1=Math.max.apply(null,g.map(function(o){return o.r1;}));
-      if(n==="보관"){rows.push([first?'<b>'+PN[k]+'</b> ('+tot+')':"","보관 · "+q,mdr(g[0].p0,g[0].p1),'<span class="mut">26.12~ 보관 · 출고 미정</span>',stDot("off","보관 예정")]); first=false; return;}
+      if(n==="미배정"){rows.push([first?'<b>'+PN[k]+'</b> ('+tot+')':"","미배정 · "+q,'<span class="mut">—</span>','<span class="mut">대홍 미발주 · 항차 미정</span>',stDot("off","미배정")]); first=false; return;}
       var shipped=g.every(function(o){return o.act||o.r1<T;}), s=SH.filter(function(x){return x.n===n;})[0];
       var st=shipped?stDot("good","출고 완료"):(n===nextSh?stDot("mid","FAT "+s.fat.replace(/ \(.\)/,"")):(g[0].p0<=T?stDot("mid","제작 중"):stDot("off","대기")));
       if(PJNOTE[k]) st+='<span class="sub">'+PJNOTE[k]+'</span>';
@@ -707,7 +709,7 @@ function tabSch(){
   ];
   var mj=MAJOR.map(function(m){var n=dd(m[1]),t=m[4]==="done"?"완료":(n<0?"+"+(-n)+"일 경과":ddTxt(m[1])),st=STAT[m[4]];
     return '<div class="it">'+chipO(m[0])+'<div class="tx">'+m[2]+'</div><div class="dd '+(n<0&&m[4]!=="done"?"late":(n<=5&&m[4]!=="done"?"now":""))+'">'+t+'</div><div class="mt"><span>'+md(m[1])+'</span><span>'+m[3]+'</span>'+stDot(st[0],st[1])+'</div></div>';}).join("");
-  var daily=tbl(["항차","출고일","프로젝트 · 수량","일계","항차 누계"],DAILY.map(function(r){return [r[0]||'&nbsp;',r[1],r[2],r[3],r[4]];}).concat([{cls:"tot",c:["합계","","",DAILY.reduce(function(t,r){return t+(+r[3]||0);},0)+'<span class="sub">+ 보관 82</span>',""]}]),{num:[3,4]});
+  var daily=tbl(["항차","출고일","프로젝트 · 수량","일계","항차 누계"],DAILY.map(function(r){return [r[0]||'&nbsp;',r[1],r[2],r[3],r[4]];}).concat([{cls:"tot",c:["합계","","",DAILY.reduce(function(t,r){return t+(+r[3]||0);},0)+'<span class="sub">+ 예비 · 교체 '+STQ+' 미배정</span>',""]}]),{num:[3,4]});
   return '<div class="grid">'
    +panel("sch","항차 타임라인","운송 기준 "+trSeg(),gantt(),12)
    +panel("sch","프로젝트별 제작 · 출고 일정","Master Plan Rev.06 (11/09) · 제작 기간 = 항차 완성품조립 계획 · 출고일 = 대홍전기 일자별 출고 계획",pjSchTable(),12)
@@ -805,15 +807,16 @@ function tabProd(){
  ["2항차 전장조립","11/23 일보",100,"10-05~11-23","104/104면 완료 11/21","good"],
  ["2항차 검사 · FAT","11/30 일보",100,"11-10~11-23","FAT 104/104 · 외관검사 104면 완료","good"],
  ["2항차 출고","11/30 일보",100,"11-23~11-27","104/104면 완료 11/30 (3일 지연)","good"],
- ["3항차 자재입고","",69,"10-17~12-10","진행","mid"],
- ["3항차 판금","제관·도장·포밍",100,"10-16~11-27","판금물 제작 완료 (11/25 일보)","good"],
- ["3항차 BUS","제작 및 도금",50,"10-16~11-20","착수 11-03","mid"],
- ["3항차 핀배선","",0,"10-22~11-21","미착수","bad"],
+ ["3항차 자재입고","MP 11/30",84,"10-17~12-10","진행","mid"],
+ ["3항차 판금","제관·도장·포밍",95,"10-16~11-27","판금물 제작 완료 (11/25 일보) · MP 95%","mid"],
+ ["3항차 BUS","제작 및 도금",60,"10-16~11-20","착수 11-03 · 계획 종료 경과","bad"],
+ ["3항차 핀배선","",54,"10-22~11-21","착수 11-13 · 계획 종료 경과","bad"],
  ["3항차 외함조립","11/30 일보",94,"","110/117면 (11/29)","mid"],
- ["4항차 자재입고","",8,"11-15~12-28","진행","mid"],
+ ["3항차 전장조립","완성품조립",23,"11-04~12-17","착수 11-18 · MP 11/30","mid"],
+ ["4항차 자재입고","MP 11/30",63,"11-15~12-28","진행","mid"],
  ["4항차 판금","펀칭",60,"11-13~12-24","펀칭 60% (11/27 일보)","mid"]
 ];
-  var prog=panel("q","항차별 공정 진척","Master Plan Rev.06 (11/09) · 2·3항차 실적은 11/30 일보",tbl(["항차 · 공정","진척","계획","상태"],PR.map(function(r){return [r[0]+(r[1]?'<span class="sub">'+r[1]+'</span>':""),pbar(r[2]),r[3],stDot(r[5],r[4])];}),{}),7,"rs2");
+  var prog=panel("q","항차별 공정 진척","Master Plan Rev.06 (11/09) · 2·3항차 실적은 11/30 일보 · Master Plan 11/30",tbl(["항차 · 공정","진척","계획","상태"],PR.map(function(r){return [r[0]+(r[1]?'<span class="sub">'+r[1]+'</span>':""),pbar(r[2]),r[3],stDot(r[5],r[4])];}),{}),7,"rs2");
   var daily=panel("q","생산품질일보 11/30","49주차 · 총 564면 (561 + 3)",
     '<div class="stats"><div class="stat"><div class="l">외함조립 누계</div><div class="v">314<small>면</small></div><div class="s">계획 327 · 96% · 48주차 36/30</div></div><div class="stat"><div class="l">2항차 출고</div><div class="v">104<small>면</small></div><div class="s">전량 완료 · 11/30 17면</div></div><div class="stat"><div class="l">3항차 외함</div><div class="v">110<small>면</small></div><div class="s">117면 중 · 판금물 완료</div></div></div>'
     +tbl(["11/30 진행","일정","내용"],[
@@ -867,9 +870,9 @@ function tabLogi(){
   var cols=["A9","A10","C1","W1","CF","SP"];
   var rows=SH.filter(shHas).map(function(s){return [s.n,s.ship.slice(5),cols.map(function(k){return s.m[k]?s.m[k]:'<span class="mut">—</span>';}),shQ(s)].reduce(function(a,v){return a.concat(v);},[]);});
   var stm={}; STORE.forEach(function(x){stm[x[0]]=(stm[x[0]]||0)+x[2];});
-  if(state.proj==="all"||stm[state.proj]) rows.push(["보관","26.12~"].concat(cols.map(function(k){return stm[k]?stm[k]:'<span class="mut">—</span>';})).concat([state.proj==="all"?82:(stm[state.proj]||0)]));
+  if(state.proj==="all"||stm[state.proj]) rows.push(["미배정","대홍 미발주"].concat(cols.map(function(k){return stm[k]?stm[k]:'<span class="mut">—</span>';})).concat([state.proj==="all"?STQ:(stm[state.proj]||0)]));
   var ctot=cols.map(function(k){return SH.reduce(function(t,s){return t+(s.m[k]||0);},0)+(stm[k]||0);});
-  var comp=panel("l","항차 구성 (프로젝트별 면수)","EST 출고계획 11/27 · A9 Abilene 9 · A10 Abilene 10 · C1 Childress 1 · W1 Warrenton 1 · CF Coffee · 예비 = 추가 PO 7대",
+  var comp=panel("l","항차 구성 (프로젝트별 면수)","Master Plan Rev.06 출고일정 (11/30) · A9 Abilene 9 · A10 Abilene 10 · C1 Childress 1 · W1 Warrenton 1 · CF Coffee · 예비 = 추가 PO 7대",
     rows.length?tbl(["항차","출고","A9","A10","C1","W1","CF","예비","합계"],rows.concat(state.proj==="all"?[{cls:"tot",c:["합계",""].concat(ctot).concat([ctot.reduce(function(a,b){return a+b;},0)])}]:[]),{num:[2,3,4,5,6,7,8]}):'<div class="empty">이 프로젝트는 아직 항차에 배정되지 않았습니다. GoldenEye 116면은 릴리스 대기입니다.</div>',6);
   var lead=panel("l","구간 리드타임","포워더 기준 (11/13) · 출고 +60일 · ETD +53일 · ATD +46일",
     '<div class="flow" style="--n:5"><div class="fl h"><div class="a">Stuffing · CY 반입</div><div class="b">7일</div><div class="c">출고 → 부산</div></div><div class="fl h"><div class="a">출항 전 지연</div><div class="b">5~7일</div><div class="c">선박 일정</div></div><div class="fl h"><div class="a">해상 Transit</div><div class="b">30일</div><div class="c">부산 → Houston</div></div><div class="fl h"><div class="a">도착 · 하역 지연</div><div class="b">7일</div><div class="c">도착항</div></div><div class="fl h"><div class="a">Transloading · Delivery</div><div class="b">7~9일</div><div class="c">→ MPS</div></div></div>'
@@ -880,9 +883,9 @@ function tabLogi(){
   var dsum=function(list){var o={M:0,L:0,D:0,X:0}; list.forEach(function(x){var k=ABBR[x[0]]||x[0], d=DM[k==="SP"?x[1]:k]||"X"; o[d]+=+x[2]||0;}); return o;};
   var cont=function(o){return ["M","L","D","X"].reduce(function(t,k){return t+Math.ceil(o[k]/8);},0);};
   var DEST=SH.map(function(s){var o=dsum(s.b); return [s.n,o.M,o.L,o.D,o.X,s.q,Math.ceil(s.q/8),cont(o)];});
-  var so=dsum(STORE.map(function(x){return [x[0]==="SP"?"Spare":({A9:"Abilene #9",A10:"Abilene #10"})[x[0]],x[1],x[2]];})); DEST.push(["보관",so.M,so.L,so.D,so.X,82,Math.ceil(82/8),cont(so)]);
+  var so=dsum(STORE.map(function(x){return [x[0]==="SP"?"Spare":({A9:"Abilene #9",A10:"Abilene #10"})[x[0]],x[1],x[2]];})); DEST.push(["미배정 (예비)",so.M,so.L,so.D,so.X,STQ,Math.ceil(STQ/8),cont(so)]);
   var dt=[1,2,3,4,5,6,7].map(function(i){return DEST.reduce(function(t,r){return t+r[i];},0);});
-  var dst=panel("l","인도지별 면수 · 컨테이너","EST 11/27 · 혼적 "+dt[5]+"대 → 목적지 분리 "+dt[6]+"대 (8unit/컨테이너)",tbl(["항차","McKinney","Lewisville 2","Douglas GA","미정","합계","혼적","분리"],DEST.map(function(r){return r.map(function(v,i){return i>0&&i<5&&v===0?'<span class="mut">—</span>':v;});}).concat([{cls:"tot",c:["합계"].concat(dt)}]),{num:[1,2,3,4,5,6,7]}),7);
+  var dst=panel("l","인도지별 면수 · 컨테이너","Master Plan 11/30 · 혼적 "+dt[5]+"대 → 목적지 분리 "+dt[6]+"대 (8unit/컨테이너)",tbl(["항차","McKinney","Lewisville 2","Douglas GA","미정","합계","혼적","분리"],DEST.map(function(r){return r.map(function(v,i){return i>0&&i<5&&v===0?'<span class="mut">—</span>':v;});}).concat([{cls:"tot",c:["합계"].concat(dt)}]),{num:[1,2,3,4,5,6,7]}),7);
   var addr=panel("l","최종 인도지와 물류팀 미답변","MPS 2곳 + 별건 1곳",tbl(["시설","주소","대상 · 면수"],[
     ["McKinney (Mars)","400 Harry McKillop Blvd, McKinney, TX 75069","Abilene 10 · Warrenton 1 · 271"],
     ["Lewisville 2","2555 S. Valley Pkwy, Lewisville, TX 75067","Abilene 9 · Childress 1 · 283"],
@@ -1017,7 +1020,7 @@ function revPlan(){
     P.push({n:sh.n,sub:codes(sh),ship:sp[1],arr:e,mk:mk,sk:sk,q:sh.q,usd:sh.order.reduce(function(t,k){return t+sh.m[k]*upr(k);},0)});
   });
   var stq={}; STORE.forEach(function(x){var e=D(x[4]); add(A,x[0],mkOf(e),0,0,x[2]); add(S,x[0],skOf(D("2026-12-31")),0,0,x[2]); stq[x[0]]=(stq[x[0]]||0)+x[2];});
-  P.push({n:"보관 (A9 · A10 B5 + 예비 2)",sub:Object.keys(stq).map(function(k){return k+" "+stq[k];}).join(" · "),ship:D("2026-12-31"),arr:D("2027-03-28"),mk:mkOf(D("2027-03-28")),sk:skOf(D("2026-12-31")),q:82,usd:Object.keys(stq).reduce(function(t,k){return t+stq[k]*upr(k);},0)});
+  P.push({n:"예비 · 교체 (항차 미배정 · 가정)",sub:Object.keys(stq).map(function(k){return k+" "+stq[k];}).join(" · "),ship:D("2026-12-31"),arr:D("2027-03-28"),mk:mkOf(D("2027-03-28")),sk:skOf(D("2026-12-31")),q:STQ,usd:Object.keys(stq).reduce(function(t,k){return t+stq[k]*upr(k);},0)});
   GESEQ.forEach(function(g){var sh=D(g[0]), e=arrOf(sh,state.rt), mk=mkOf(e), sk=skOf(sh); add(A,g[1],mk,0,0,g[3]); add(S,g[1],sk,0,0,g[3]); P.push({n:g[2],sub:"",ship:sh,arr:e,mk:mk,sk:sk,q:g[3],usd:g[3]*upr(g[1])});});
   P.sort(function(x,y){return x.arr-y.arr;});
   return {A:A,S:S,P:P};
@@ -1113,15 +1116,17 @@ var PJREL={
  "A10 B1":["2026-10-28","2026-10-29",51,60,1],"A10 B2":["2026-10-29","2026-10-30",61,100,1],
  "A9 B3":["2026-11-23","2026-11-24",101,140,1],"A10 B3":["2026-11-25","2026-11-30",141,180,1],
  "C1 B1":["2026-11-27","2026-11-30",181,197,1],"CF B1":["2026-11-30","2026-11-30",198,204,1],
- "A9 B4":["2026-12-17","2026-12-18",218,257,0],"A10 B4":["2026-12-21","2026-12-22",258,297,0],"C1 B2":["2026-12-23","2026-12-24",298,321,0],
- "W1 B1":["2027-01-18","2027-01-18",205,217,0],"W1 B2":["2027-01-18","2027-01-19",322,345,0],
- "SP CF 예비":["2027-01-19","2027-01-19",0,0,0],"SP CF 교체":["2027-01-20","2027-01-20",0,0,0],
- "W1 B3":["2027-02-15","2027-02-16",426,449,0],"C1 B3":["2027-02-16","2027-02-17",450,473,0],"C1 B4":["2027-02-17","2027-02-18",474,497,0],
- "C1 B5":["2027-02-18","2027-02-19",498,521,0],"SP C1 예비":["2027-02-19","2027-02-19",0,0,0],"SP W1 예비":["2027-02-19","2027-02-19",0,0,0],
- "W1 B4":["2027-03-18","2027-03-19",522,545,0],"W1 B5":["2027-03-19","2027-03-19",546,561,0]
+ "W1 B1":["2026-12-17","2026-12-17",205,217,0],"A9 B4":["2026-12-17","2026-12-21",218,257,0],
+ "A10 B4":["2026-12-21","2026-12-23",258,297,0],"C1 B2":["2026-12-23","2026-12-24",298,321,0],
+ "W1 B2":["2027-01-18","2027-01-19",322,345,0],"A9 B5":["2027-01-19","2027-01-21",346,385,0],
+ "A10 B5":["2027-01-21","2027-01-22",386,425,0],"W1 B3":["2027-02-15","2027-02-16",426,449,0],
+ "C1 B3":["2027-02-16","2027-02-17",450,473,0],"C1 B4":["2027-02-17","2027-02-18",474,497,0],
+ "C1 B5":["2027-02-18","2027-02-19",498,521,0],"W1 B4":["2027-03-18","2027-03-19",522,545,0],
+ "W1 B5":["2027-03-19","2027-03-19",546,561,0]
 };
-/* 보관 (EST 11/27): 26.12부터 보관 · 출고 일정 미정 — [코드, 배치, 수량, 납품 개시, Delivery, S/N 시작, S/N 끝] */
-var STORE=[["A9","B5",40,"2027-02-22","2027-03-28",346,385],["A10","B5",40,"2027-03-22","2027-03-28",386,425],["SP","A9 예비",1,"2027-03-22","2027-03-28",0,0],["SP","A10 예비",1,"2027-03-22","2027-03-28",0,0]];
+/* 항차 미배정 (Master Plan 11/30): 추가 PO 예비 · 교체 7대 — 대홍 미발주 · 출고 항차 미정 — [코드, 배치, 수량, 납품 개시, Delivery, S/N 시작, S/N 끝] */
+var STORE=[["SP","A9 예비",1,"2027-03-22","2027-03-28",0,0],["SP","A10 예비",1,"2027-03-22","2027-03-28",0,0],["SP","CF 예비",1,"2027-03-22","2027-03-24",0,0],["SP","CF 교체",2,"2027-03-22","2027-03-24",0,0],["SP","C1 예비",1,"2027-04-19","2027-04-25",0,0],["SP","W1 예비",1,"2027-04-19","2027-04-25",0,0]];
+var STQ=STORE.reduce(function(t,x){return t+x[2];},0);
 /* GoldenEye · Eagle: [프로젝트, 배치, 수량, 대홍전기 출고(Delivery Date − 6주), 납품 개시, Delivery Date] — 마스터플랜 미반영 */
 var PJX=[
  ["GE","B1",29,"2027-06-04","2027-06-09","2027-07-17"],["GE","B2",29,"2027-09-04","2027-08-31","2027-10-16"],
@@ -1140,13 +1145,13 @@ function pjBatches(){
       L.push({k:k,b:x[1],q:+x[2]||0,sh:s.n,p0:D(s.prod[0]),p1:D(s.prod[1]),fat:s.fat,r0:D(r[0]),r1:D(r[1]),sn:r[2]?[r[2],r[3]]:null,act:!!r[4],st:D(x[3]),dl:D(x[4]),plan:1});
     });
   });
-  STORE.forEach(function(x){L.push({k:x[0],b:x[1],q:x[2],sh:"보관",p0:D("2026-12-03"),p1:D("2027-01-18"),fat:"",r0:D("2026-12-31"),r1:D("2026-12-31"),sn:x[5]?[x[5],x[6]]:null,act:false,st:D(x[3]),dl:D(x[4]),plan:1,store:1});});
+  STORE.forEach(function(x){L.push({k:x[0],b:x[1],q:x[2],sh:"미배정",p0:D("2026-12-03"),p1:D("2027-01-18"),fat:"",r0:D("2026-12-31"),r1:D("2026-12-31"),sn:x[5]?[x[5],x[6]]:null,act:false,st:D(x[3]),dl:D(x[4]),plan:1,store:1});});
   PJX.forEach(function(x){L.push({k:x[0],b:x[1],q:x[2],sh:"미배정",p0:null,p1:null,fat:"",r0:D(x[3]),r1:D(x[3]),sn:null,act:false,st:D(x[4]),dl:D(x[5]),plan:0});});
   L.forEach(function(o){if(o.store){o.ar=null;o.mg=null;return;} o.ar=arrOf(o.r1,state.tr); o.mg=days(o.ar,o.dl);});
   return L.sort(function(a,b){return PJORD.indexOf(a.k)-PJORD.indexOf(b.k)||a.r0-b.r0;});
 }
 function pjSt(o){
-  if(o.store) return stDot("off","보관 26.12~ · 출고 미정");
+  if(o.store) return stDot("off","항차 미배정 · 대홍 미발주");
   if(o.act||o.r1<T) return o.ar<=T?stDot("good","도착"):stDot("good","출고 완료");
   if(!o.plan) return stDot("off","생산 계획 미수립");
   if(o.p0<=T) return stDot("mid","생산 중");
@@ -1166,7 +1171,7 @@ function tabPj(){
     return [PN[k]+'<span class="sub">'+PJPO[k]+'</span>', prCell(k), a.length, fm(q), dn?stDot("good",dn+"면"):'<span class="mut">0</span>', fm(q-dn),
       pl.length?md(fmt(Math.min.apply(null,pl.map(function(o){return o.p0;}))))+" ~ "+md(fmt(Math.max.apply(null,pl.map(function(o){return o.p1;})))):'<span class="mut">미수립</span>',
       nx?mdw(nx.r0)+'<span class="sub">'+ddTxt(fmt(nx.r0))+' · '+nx.b+' '+nx.q+'면</span>':stDot("good","전량 출고"),
-      (nst.length?mdw(Math.max.apply(null,nst.map(function(o){return o.r1;}))):'<span class="mut">—</span>')+(sto?'<span class="sub">+ 보관 '+sto+'면 출고 미정</span>':""), mdw(Math.max.apply(null,a.map(function(o){return o.dl;}))), mg===null?'<span class="mut">—</span>':marg(mg), PJTO[k]];
+      (nst.length?mdw(Math.max.apply(null,nst.map(function(o){return o.r1;}))):'<span class="mut">—</span>')+(sto?'<span class="sub">+ 미배정 '+sto+'면 (예비)</span>':""), mdw(Math.max.apply(null,a.map(function(o){return o.dl;}))), mg===null?'<span class="mut">—</span>':marg(mg), PJTO[k]];
   });
   if(ks.length>1) sum.push({cls:"tot",c:["합계","",L.length,fm(tq),td+"면",fm(tq-td),"","","","","",""]});
   var sumP=panel("l","프로젝트별 요약","Master Plan Rev.06 (11/09) · 여유 = "+trTxt(state.tr)+" 도착 vs Delivery Date",
@@ -1178,12 +1183,12 @@ function tabPj(){
     rows.push({cls:first?"":"",c:[(first?'<b>'+PN[o.k]+'</b>':''),o.b,o.q,snTx(o.sn),o.sh,
       o.plan?md(fmt(o.p0))+" ~ "+md(fmt(o.p1)):'<span class="mut">미수립</span>',
       o.fat||'<span class="mut">—</span>',
-      o.store?'<span class="mut">보관 26.12~ · 미정</span>':(o.r0===o.r1?mdw(o.r0):mdw(o.r0)+" ~ "+mdw(o.r1))+(o.act?'<span class="sub">실적</span>':(o.plan?"":'<span class="sub">Delivery − 6주</span>')),
+      o.store?'<span class="mut">항차 미배정</span>':(o.r0===o.r1?mdw(o.r0):mdw(o.r0)+" ~ "+mdw(o.r1))+(o.act?'<span class="sub">실적</span>':(o.plan?"":'<span class="sub">Delivery − 6주</span>')),
       o.store?'<span class="mut">—</span>':mdw(sail(o.r1)),o.store?'<span class="mut">—</span>':'<b>'+mdw(o.ar)+'</b>',mdw(o.st),mdw(o.dl),o.store?'<span class="mut">—</span>':marg(o.mg),pjSt(o)]});
   });
   var det=panel("l","배치별 생산 · 출고 계획","S/N = ACE-DCC-A-### · 생산 = 해당 항차 완성품조립 계획 · 출고 = 대홍전기 일자별 출고 계획",
     tbl(["프로젝트","배치","면수","S/N","항차","생산","FAT","대홍전기 출고","출항","도착 예상","납품 개시","Delivery","여유","상태"],rows,{num:[2,12],ctr:[13]})
-    +note("EST 출고계획(11/27) 기준: Warrenton 1 B1(13면)은 구조보강 반영으로 3항차에서 빠져 4항차 B2와 함께 1/18~19 출고(Delivery 3/24). Abilene 9 · 10 B5 80면과 예비 2대는 26.12부터 보관하며 출고 일정 미정. 예비 · 교체 7대(추가 PO)는 대홍 미발주. GoldenEye · Eagle은 대홍 마스터플랜에 없어 생산 계획이 없고, 출고일은 Delivery Date − 6주 가정입니다. 이 가정으로는 "+trTxt(state.tr)+" 운송 시 Delivery를 맞출 수 없어 여유가 음수로 나옵니다."),12);
+    +note("Master Plan Rev.06 출고일정(11/30) 기준: 3항차 117면(Warrenton 1 B1 13면 12/17 · 12/19 선출하 포함), 4항차 104면(Warrenton 1 B2 24면 1/18 선출하 + Abilene 9 · 10 B5 80면 1/19~22). Warrenton 구조보강 도면이 12/8 승인되면 B1 13면은 1/20 이후 출고 가능해 4항차로 밀릴 수 있습니다. 대홍은 3항차 전체 대신 W1 13면만 4항차로 연기를 제안했습니다. 예비 · 교체 7대(추가 PO)는 대홍 미발주라 항차 미배정. GoldenEye · Eagle은 대홍 마스터플랜에 없어 생산 계획이 없고, 출고일은 Delivery Date − 6주 가정입니다. 이 가정으로는 "+trTxt(state.tr)+" 운송 시 Delivery를 맞출 수 없어 여유가 음수로 나옵니다."),12);
   /* 간트: 확정 5개 프로젝트 */
   var G=L.filter(function(o){return o.plan&&!o.store;}), gk=ks.filter(function(k){return G.some(function(o){return o.k===k;});}), gantt2="";
   if(gk.length){
@@ -1211,9 +1216,9 @@ function tabPj(){
   var ganttP=gantt2?panel("l","프로젝트별 생산 · 출고 타임라인","확정 5개 프로젝트 · 배치별 · "+trTxt(state.tr)+" 기준",gantt2,12):"";
   /* 월별 출고 매트릭스 */
   var mk0=function(ms){var d=new Date(ms);return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2);};
-  var mk=function(ms,o){return o&&o.store?"9999-보관":mk0(ms);};
+  var mk=function(ms,o){return o&&o.store?"9999-미배정":mk0(ms);};
   var cols=[]; L.forEach(function(o){var k=mk(o.r1,o); if(cols.indexOf(k)<0) cols.push(k);}); cols.sort();
-  var lab=function(k){return k==="9999-보관"?"보관":k.slice(2,4)+"."+(+k.slice(5));};
+  var lab=function(k){return k==="9999-미배정"?"미배정":k.slice(2,4)+"."+(+k.slice(5));};
   var tot={}, mrows=ks.map(function(k){
     var r={}; L.filter(function(o){return o.k===k;}).forEach(function(o){var c=mk(o.r1,o); r[c]=(r[c]||0)+o.q; tot[c]=(tot[c]||0)+o.q;});
     return [PN[k]].concat(cols.map(function(c){return r[c]?fm(r[c]):'<span class="mut">–</span>';})).concat([fm(L.filter(function(o){return o.k===k;}).reduce(function(t,o){return t+o.q;},0))]);
