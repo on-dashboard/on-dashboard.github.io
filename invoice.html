@@ -140,6 +140,7 @@ tr.paid-today td:first-child{box-shadow:inset 4px 0 0 #e0a100}
 var ASOF="2026-11-12";
 /* 고객 커뮤니케이션 메모 (Ibeth Caviedes, On Energy) */
 var INVCOMM=[
+ ["2026-12-04","Coffee 2(11면) PO 미발행 확인 → INVOICE TRACKER에서 제외 (원본 엑셀 Coffee2 행 삭제 필요)","확인"],
  ["2026-12-04","인보이스 11건 발행 확인 (Issue 11/30 · Due 12/30 · Net 30): 2항차 FAT 4건 $3,376,920.60 + 단가 차액 7건 $1,684,394.40 = $5,061,315.00 · PO 금액 변경 PO 기준 표기 (AB $9,240,941 · C1 $6,028,663 · W1 $5,388,451 · Coffee $384,034)","발행 완료"],
  ["2026-11-30","회계팀(최유진) 청구 요청 송부 — 12/1까지 발행: 2항차 104면 FAT 60% $3,376,920.60 + 변경 단가 차액 $1,684,394.40 = $5,061,315.00 (CO 5건 첨부)","청구 요청 → 11/30자 발행"],
  ["2026-11-30","2항차 104면(AB9 40 · AB10 40 · C1 17 · Coffee 7) FAT 60%는 신규 PO 단가로 청구 (출고분 × 단가 × 60%)","합의"],
@@ -159,7 +160,6 @@ var INVPO=[
  ["LOC · NREA DC Cabinet", "503-1811-LOC", "2026-04-02", 1014054.9, 1, 1014054.9, "etc"],
  ["UL Preliminary Investigation", "503-1811-UL001", "2026-03-25", 26940, 1, 26940, "etc"],
  ["Coffee", "503-2113-10", "2026-09-08", 54862, 7, 384034, "dc"],
- ["Coffee2", "503-211X-10", "2026-09-08", 46600, 11, 512600, "dc"],
  ["Eagle", "503-2114-10", "2026-09-08", 46600, 57, 2656200, "dc"],
  ["GoldenEye", "503-2117-10", "2026-09-08", 46600, 116, 5405600, "dc"],
  ["QPS UL1741 Report", "503-XXXX", "", 22500, 1, 22500, "etc"],
@@ -211,10 +211,6 @@ var INVMS=[
  ["503-2113-10", "2nd Milestone", "차액 · MS1·2 7 면", 0.3, 7, 17350.2, "2026-11-30", "2026-12-30", "", "Invoice 503-2113-12 · 단가 차액 $8,262 × 7 × 30%"],
  ["503-2113-10", "3rd Milestone", "7 면 · 2항차", 0.6, 7, 230420.4, "2026-11-30", "2026-12-30", "", "Invoice 503-2113-11 · 신규 단가 $54,862 × 7 × 60% (기존 기준 $195,720 · +$34,700.40)"],
  ["503-2113-10", "4th Milestone", "Delivery Completion", 0.1, 0, 38403.4, "", "", "", ""],
- ["503-211X-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 16310, "", "", "2026-10-16", ""],
- ["503-211X-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 81550, "", "", "2026-10-16", ""],
- ["503-211X-10", "3rd Milestone", "Ready for Delivery (Successful Completion of FAT)", 0.6, 0, 195720, "", "", "", ""],
- ["503-211X-10", "4th Milestone", "Delivery Completion", 0.1, 0, 32620, "", "", "", ""],
  ["503-2114-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 132810, "2026-09-21", "2026-10-21", "2026-10-16", ""],
  ["503-2114-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 664050, "", "", "", ""],
  ["503-2114-10", "3rd Milestone", "Ready for Delivery (Successful Completion of FAT)", 0.6, 0, 1593720, "", "", "", ""],
@@ -295,7 +291,7 @@ function tbl(h,rows,num){num=num||[];return '<div class="scroll"><table><thead><
 function sum(a,f){return a.reduce(function(t,x){return t+(+f(x)||0);},0);}
 function isToday(s){return ok(s)&&D(s)===T;}
 function render(){
-  var dc=INVPO.filter(function(p){return p[6]==="dc"&&p[0]!=="Coffee2";});
+  var dc=INVPO.filter(function(p){return p[6]==="dc";});
   var dcc=dc.map(function(p){return p[1];});
   var M=INVMS.filter(function(m){return dcc.indexOf(m[0])>-1;});
   var tot=sum(dc,function(p){return p[5];});
@@ -348,7 +344,7 @@ function render(){
     +tbl(["프로젝트","출고","기존 단가","신규 단가","① 기존 PO 기준","② 신규 PO 청구","③ 차액"],r2,[1,2,3,4,5,6])
     +'<p class="note">2항차는 신규 PO 단가로 바로 청구하므로 차액을 따로 청구할 필요가 없습니다. 1항차 50면과 Milestone 1·2는 기존 단가로 청구했고, 그 차액 $1,684,394.40은 11/30자 별도 인보이스 7건으로 발행했습니다(기한 12/30).</p>',12);
   /* 기타 계약 */
-  var et=INVPO.filter(function(p){return p[6]==="etc"||p[0]==="Coffee2";});
+  var et=INVPO.filter(function(p){return p[6]==="etc";});
   var er=[];
   et.forEach(function(p){
     var ms=INVMS.filter(function(m){return m[0]===p[1];});
@@ -366,7 +362,7 @@ function render(){
     tbar='<div class="ticker" role="status" aria-label="금일 업데이트 사항"><div class="tk-lb"><i></i>금일 업데이트 사항</div><div class="tk-win"><div class="tk-run" style="--tkdur:'+Math.max(18,msgs.length*9)+'s">'+run+'</div></div></div>';}
   document.getElementById("tk").innerHTML=tbar;
   document.getElementById("app").innerHTML=kp+'<div class="grid">'+p2+mat+log+cop+cm+etp+'</div>'
-   +'<p class="note">원본: Global BD INVOICE Tracker_On Energy (updated) · INVOICE Tracker · 청구이력_Log · DC Cabinet_금액 업데이트 시트. Coffee2(503-211X-10)는 PO 번호가 확정되지 않았고 금액·입금일이 Coffee 행을 복사한 것으로 보여 DC Cabinet 합계에서 뺐습니다.</p>'+chk;
+   +'<p class="note">원본: Global BD INVOICE Tracker_On Energy (updated) · INVOICE Tracker · 청구이력_Log · DC Cabinet_금액 업데이트 시트. Coffee 2(11면)는 아직 PO가 없어 트래커에서 제외했습니다 (원본 엑셀의 Coffee2 행은 Coffee 행 복사로 보임 · 포캐스트 탭에 수주 예정으로 표시).</p>'+chk;
 }
 render();
 
