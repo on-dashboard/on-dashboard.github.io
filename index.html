@@ -134,11 +134,11 @@ body{min-height:100vh;background:linear-gradient(180deg,#e9ebee 0%,#eef0f0 45%,v
       <span class="pill">운영 중</span>
       <span class="no">01</span>
       <h2>납기 · PO 보드</h2>
-      <ul class="upd" aria-label="주요 업데이트"><li><b>12/07</b><span>3항차 117 → 104면 · Warrenton B1 13면 4항차(1/20) 확정 · KTR 480h 재시험 12/11 · 1440h 1/22</span></li><li><b>12/04</b><span>Warrenton 보강부 도장 시편 12/9~10 · 대홍 설계 개선 요청 · EPB 1항차분 미국 12/2 도착</span></li><li><b>12/03</b><span>Warrenton Stiffener 협소구역 분체도장 난해 → 대책 검토 · Spare 4개 추가 오더 예상 · EPB 12/1 발송</span></li></ul>
+      <ul class="upd" aria-label="주요 업데이트"><li><b>12/08</b><span>확정 수주 566면 (4항차 120 · 5항차 98) · 3항차 출고 12/21~24 협의 (IR Window 지연) · 지진 보강 Warrenton만</span></li><li><b>12/07</b><span>3항차 117 → 104면 · Warrenton B1 13면 4항차(1/20) 확정 · KTR 480h 재시험 12/11 · 1440h 1/22</span></li><li><b>12/04</b><span>Warrenton 보강부 도장 시편 12/9~10 · 대홍 설계 개선 요청 · EPB 1항차분 미국 12/2 도착</span></li></ul>
       <div class="tags"><span>매출</span><span>개요</span><span>프로젝트</span><span>포캐스트</span><span>일정</span><span>생산·품질</span><span>물류·PO</span><span>이슈</span></div>
       <div class="st">
         <div><div class="l">출고 완료</div><div class="v">204<small>면</small></div><div class="s">561면 중 · 1항차 100 + 2항차 104</div></div>
-        <div><div class="l">다음 출고 · 3항차</div><div class="v" id="nx">12/17</div><div class="s">104면 · 12/17~24 · 외관검사 80면</div></div>
+        <div><div class="l">다음 출고 · 3항차</div><div class="v" id="nx">12/21</div><div class="s">104면 · 12/21~24 · 외관검사 90면 · FAT 20면</div></div>
       </div>
       <div class="go"><span>대시보드 열기</span><span class="ar">→</span></div>
     </a>
@@ -178,8 +178,8 @@ if(/(?:^#|&)edit=/.test(location.hash)) location.replace("board.html"+location.h
 (function(){
   var n=new Date(), T=Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()), W=["일","월","화","수","목","금","토"];
   document.getElementById("today").textContent=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)+" ("+W[n.getDay()]+")";
-  var d=Math.round((Date.UTC(2026,11,17)-T)/864e5);
-  document.getElementById("nx").innerHTML="12/17 <small>"+(d>0?"D-"+d:(d===0?"D-DAY":"출고"))+"</small>";
+  var d=Math.round((Date.UTC(2026,11,21)-T)/864e5);
+  document.getElementById("nx").innerHTML="12/21 <small>"+(d>0?"D-"+d:(d===0?"D-DAY":"출고"))+"</small>";
 })();
 </script>
 </body></html>
