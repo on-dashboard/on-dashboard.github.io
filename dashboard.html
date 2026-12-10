@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DC Cabinet 납기·PO 보드</title>
-<style>:root{box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}</style></head><body>
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}.fc-old{position:absolute;left:8%;right:8%;height:0;border-top:3px solid var(--ink);pointer-events:none}
+</style></head><body>
 <style>
 @font-face{font-family:"Spoqa Han Sans Neo";src:url("fonts/SpoqaHanSansNeo-Light.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Spoqa Han Sans Neo";src:url("fonts/SpoqaHanSansNeo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
@@ -479,6 +480,9 @@ var ITEMS=[
  {t:["prod"],a:"q",o:"대홍",d:"2026-12-07",x:"2항차 출고분 Report 제출: FAT Procedure · 도금 성적서 · Modbus Test 사진 (12/07 일보)",s:"done",p:["A9","A10","C1","CF"]},
  {t:["prod","risk"],a:"q",o:"대홍",d:"",x:"용접 · 도장 NCR 대응: 8D Report 1차 제출(12/9) · 출장은 포장 해체 등 문제로 고객 요청 시 대응으로 변경 · 감독관 보고 완료(12/9) (12/09 일보)",s:"prog",k:1},
  {t:["prod"],a:"q",o:"ACE",d:"2026-12-07",x:"ACE 품질 인원 충원: 문정환 차장 대홍 상주 · 업무 교육 (12/07 일보)",s:"done"},
+ {t:["risk","sch"],a:"risk",o:"On Energy",d:"2026-12-18",x:"FEOC 규정 대응: Fuse · Sensor · Aux breaker 중국산 → 대체 소싱 검토 (Sam L / Jay, 12/18) · 단가 · 일정 영향 가능 (Dec26 ACE Update)",s:"risk",k:1},
+ {t:["cost","risk"],a:"cost",o:"ACE",d:"",x:"Eagle · GoldenEye 단가: 온에너지 가격표 본품 $44,637 + 관세 $6,905 + 운임 TBD (현 PO $46,600) → 운임 $1,809 가정 시 $53,351 · 합계 약 +$1.17M · CO 필요 (Dec26 ACE Update)",s:"open",p:["EG","GE"],k:1},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2026-12-18",x:"온에너지 Action Item: V2 · V3 전환 시점(12/10) · V2 Re-rate · 구조 Re-rate · MSA(12/18, Sam L / Val Lee) (Dec26 ACE Update)",s:"open"},
  {t:["prod","sch"],a:"sch",o:"대홍",d:"2026-12-08",x:"Master Plan Rev.7(12/08) 총 568면 = 기존 561 + 추가 7: 4항차 122면(A9 · A10 · Coffee spare 각 1 + 추가 PJT 미정 2) · 5항차 98면(Childress · Warrenton spare 각 1). 별도: V2.1 시험용 2면(Childress 선 사용) · Lab용 신규 4면(확정 아님). ※ 우리 PO는 Coffee 교체 2면 — Rev.7 '추가 PJT 미정 2'와 같은 건인지 확인 필요",s:"prog",k:1},
  {t:["prod","logi"],a:"q",o:"대홍",d:"2026-11-30",x:"11/26 출고 20면 열쇠 동봉 누락 → 11/30 출고분 191번 Cabinet에 동봉·고박 · 해외사업팀 통해 고객 연락 요청",s:"prog",p:["A10","C1"]},
  {t:["prod"],a:"q",o:"대홍",d:"2026-11-19",x:"UL 명판 탈락 대책: 명판 11/13 입고 · 부착력 테스트(11/16~17, 테이프 + 실리콘 시편 6개) · 실리콘 Dowsil LDC 7091 입고검사 · 도포 작업 방법 확정 → 2항차 적용",s:"done"},
@@ -1239,9 +1243,41 @@ function tabPj(){
   return '<div class="grid">'+sumP+det+ganttP+mat+'</div>';
 }
 
-/* ---------- TAB: 포캐스트 (On Energy 2026.10.12 ACE DC Cabinet Forecast) ---------- */
-/* [구분 po 발주 완료 | hi High confidence | fc Forecast, 이름, 대시보드 코드, 도착지, 납품 시작, 납품 종료, 수량, {YYMM: 현장 도착 수량}] */
+/* ---------- TAB: 포캐스트 (On Energy Dec26 ACE Update · 12/08 미팅, Sam Lavieri) ---------- */
+/* [구분 po 발주 완료 | hi High confidence | fc Forecast, 이름, 대시보드 코드, 도착지, 납품 시작, 납품 종료, 수량, {YYMM: 현장 도착 수량}]
+   FC = 12월 포캐스트 · FCOLD = 10월 포캐스트(2026.10.12, 비교용) · 원본 오류 보정: 21행 두 번째 'Kin2' → Kit2 · 31~33행 날짜로 바뀐 이름 → Mar1~3 */
 var FC=[
+ ["po", "Coffee #1", "CF", "GA", "2027-01-19", "2027-02-12", 7, {"2701": 4, "2702": 3}],
+ ["po", "Abilene #10", "A10", "TX (MPS)", "2026-12-28", "2027-03-28", 170, {"2612": 6, "2701": 59, "2702": 53, "2703": 52}],
+ ["po", "Abilene #9", "A9", "TX (MPS)", "2026-12-28", "2027-03-28", 170, {"2612": 6, "2701": 59, "2702": 53, "2703": 52}],
+ ["po", "Childress #1", "C1", "TX (MPS)", "2027-01-25", "2027-04-25", 113, {"2701": 8, "2702": 35, "2703": 39, "2704": 31}],
+ ["po", "Warrenton #1", "W1", "TX (MPS)", "2027-02-01", "2027-05-23", 101, {"2702": 25, "2703": 28, "2704": 27, "2705": 21}],
+ ["po", "Eagle #1", "EG", "TX (MPS)", "2027-11-12", "2028-03-01", 57, {"2711": 9, "2712": 16, "2801": 16, "2802": 15, "2803": 1}],
+ ["po", "Goldeneye #1", "GE", "TX (MPS)", "2027-06-09", "2028-04-16", 116, {"2706": 8, "2707": 12, "2708": 12, "2709": 11, "2710": 12, "2711": 11, "2712": 12, "2801": 12, "2802": 11, "2803": 12, "2804": 3}],
+ ["hi", "Mon1", "", "", "2027-08-11", "2027-09-08", 11, {"2708": 8, "2709": 3}],
+ ["hi", "Cof2", "", "", "2027-09-21", "2027-10-19", 11, {"2709": 4, "2710": 7}],
+ ["hi", "Fai1", "", "", "2027-10-10", "2027-11-09", 16, {"2710": 11, "2711": 5}],
+ ["hi", "Kin1", "", "", "2027-10-23", "2027-12-27", 48, {"2710": 6, "2711": 22, "2712": 20}],
+ ["hi", "Kin2", "", "", "2027-11-14", "2028-01-14", 40, {"2711": 10, "2712": 20, "2801": 10}],
+ ["hi", "Kit2", "", "", "2028-02-15", "2028-06-04", 74, {"2802": 9, "2803": 21, "2804": 20, "2805": 21, "2806": 3}],
+ ["fc", "Kat2", "", "", "2027-10-24", "2028-01-09", 54, {"2710": 5, "2711": 21, "2712": 22, "2801": 6}],
+ ["fc", "Has1", "", "", "2028-03-19", "2028-09-11", 108, {"2803": 7, "2804": 18, "2805": 19, "2806": 18, "2807": 19, "2808": 19, "2809": 8}],
+ ["fc", "Chi2", "", "", "2028-03-31", "2028-09-23", 108, {"2804": 18, "2805": 19, "2806": 18, "2807": 19, "2808": 19, "2809": 15}],
+ ["fc", "Spu1", "", "", "2028-04-16", "2028-10-01", 96, {"2804": 8, "2805": 18, "2806": 17, "2807": 18, "2808": 18, "2809": 17}],
+ ["fc", "War2", "", "", "2028-04-16", "2028-10-01", 96, {"2804": 8, "2805": 18, "2806": 17, "2807": 18, "2808": 18, "2809": 17}],
+ ["fc", "Cla1", "", "", "2028-04-20", "2028-10-04", 116, {"2804": 7, "2805": 22, "2806": 21, "2807": 22, "2808": 22, "2809": 21, "2810": 1}],
+ ["fc", "Cla2", "", "", "2028-04-20", "2028-10-04", 116, {"2804": 7, "2805": 22, "2806": 21, "2807": 22, "2808": 22, "2809": 21, "2810": 1}],
+ ["fc", "Woo1", "", "", "2028-07-05", "2028-10-12", 55, {"2807": 14, "2808": 17, "2809": 17, "2810": 7}],
+ ["fc", "Mar1", "", "", "2028-05-03", "2028-10-22", 101, {"2805": 16, "2806": 18, "2807": 18, "2808": 18, "2809": 18, "2810": 13}],
+ ["fc", "Mar2", "", "", "2028-05-03", "2028-10-22", 101, {"2805": 16, "2806": 18, "2807": 18, "2808": 18, "2809": 18, "2810": 13}],
+ ["fc", "Mar3", "", "", "2028-05-03", "2028-10-22", 101, {"2805": 16, "2806": 18, "2807": 18, "2808": 18, "2809": 18, "2810": 13}],
+ ["fc", "Has2", "", "", "2028-06-14", "2028-12-07", 108, {"2806": 10, "2807": 19, "2808": 19, "2809": 18, "2810": 19, "2811": 18, "2812": 5}],
+ ["fc", "Chi3", "", "", "2028-07-01", "2028-12-24", 108, {"2807": 18, "2808": 19, "2809": 18, "2810": 19, "2811": 18, "2812": 16}],
+ ["fc", "Spu2", "", "", "2028-07-19", "2029-01-03", 96, {"2807": 7, "2808": 18, "2809": 17, "2810": 18, "2811": 17, "2812": 18}],
+ ["fc", "Woo2", "", "", "2028-10-04", "2029-01-11", 55, {"2810": 15, "2811": 17, "2812": 17}],
+ ["fc", "Cor1", "", "", "2028-09-10", "2029-03-01", 101, {"2809": 12, "2810": 18, "2811": 18, "2812": 18}]
+];
+var FCOLD=[
  ["po","Coffee #1","CF","GA","2027-01-19","2027-02-12",7,{"2701":4,"2702":3}],
  ["po","Abilene #10","A10","TX (MPS)","2026-12-28","2027-03-28",170,{"2612":6,"2701":59,"2702":53,"2703":52}],
  ["po","Abilene #9","A9","TX (MPS)","2026-12-28","2027-03-28",170,{"2612":6,"2701":59,"2702":53,"2703":52}],
@@ -1264,58 +1300,96 @@ var FC=[
  ["fc","Has2","","TX (MPS)","2028-01-10","2028-07-04",108,{"2801":13,"2802":18,"2803":19,"2804":18,"2805":19,"2806":18,"2807":3}]
 ];
 var FCG={po:["발주 완료 (NTP)","var(--fc-po)","fc-po"],hi:["수주 예정 · High confidence","var(--fc-hi)","fc-hi"],fc:["수주 예정 · Forecast","var(--fc-fc)","fc-fc"]};
-var FCNM={"Chi2":"Childress 2","Has1":"Haskell 1","Spu1":"Spur 1","Chi3":"Childress 3","War2":"Warrenton 2","Mon1":"Mon 1","Fai1":"Fai 1","Cof2":"Coffee 2","Kin1":"Kin 1","Kin2":"Kin 2","Woo1":"Woo 1","Woo2":"Woo 2","Has2":"Haskell 2"};
+var FCNM={"Chi2":"Childress 2","Has1":"Haskell 1","Spu1":"Spur 1","Chi3":"Childress 3","War2":"Warrenton 2","Mon1":"Mon 1","Fai1":"Fai 1","Cof2":"Coffee 2","Kin1":"Kin 1","Kin2":"Kin 2","Woo1":"Woo 1","Woo2":"Woo 2","Has2":"Haskell 2","Kat2":"Kat 2","Kit2":"Kit 2 (원본: Kin2 중복)","Cla1":"Cla 1","Cla2":"Cla 2","Mar1":"Mar 1 (원본: 날짜로 표시)","Mar2":"Mar 2 (원본: 날짜로 표시)","Mar3":"Mar 3 (원본: 날짜로 표시)","Spu2":"Spur 2","Cor1":"Cor 1"};
+var FCRANK={po:3,hi:2,fc:1};
+function fcOld(n){for(var i=0;i<FCOLD.length;i++) if(FCOLD[i][1]===n) return FCOLD[i]; return null;}
+function fcMon(a,b){return (D(b)-D(a))/864e5/30.44;}
+function fcDiff(r){var o=fcOld(r[1]); if(!o) return {t:"new",txt:"신규"}; var p=[]; if(o[0]!==r[0]) p.push(FCRANK[r[0]]>FCRANK[o[0]]?"등급 ↑ ("+FCG[o[0]][0].replace("수주 예정 · ","")+" → "+FCG[r[0]][0].replace("수주 예정 · ","")+")":"등급 ↓ ("+FCG[o[0]][0].replace("수주 예정 · ","")+" → "+FCG[r[0]][0].replace("수주 예정 · ","")+")"); var m=Math.round(fcMon(o[4],r[4])); if(m) p.push("시작 "+(m>0?"+":"")+m+"개월 ("+o[4].slice(2,7).replace("-",".")+" → "+r[4].slice(2,7).replace("-",".")+")"); if(o[6]!==r[6]) p.push("수량 "+o[6]+" → "+r[6]+" ("+(r[6]>o[6]?"+":"")+(r[6]-o[6])+")"); return p.length?{t:(o[0]!==r[0]?(FCRANK[r[0]]>FCRANK[o[0]]?"up":"down"):(m>0?"late":m<0?"early":"chg")),txt:p.join(" · ")}:{t:"same",txt:"변동 없음"};}
 function fcShift(k,n){var y=2000+(+k.slice(0,2)), m=+k.slice(2)-1+n; y+=Math.floor(m/12); m=((m%12)+12)%12; return String(y).slice(2)+("0"+(m+1)).slice(-2);}
 function tabFc(){
   var mode=state.fv||"arr", sh=mode==="ship"?-2:0;
-  var R=FC.filter(function(r){return state.proj==="all"||r[2]===state.proj;});
-  var ks=[]; R.forEach(function(r){Object.keys(r[7]).forEach(function(k){var kk=fcShift(k,sh); if(ks.indexOf(kk)<0) ks.push(kk);});}); ks.sort();
-  if(ks.length){var a=ks[0], b=ks[ks.length-1]; ks=[]; for(var k=a;;k=fcShift(k,1)){ks.push(k); if(k===b||ks.length>40) break;}}
+  var flt=function(r){return state.proj==="all"||r[2]===state.proj;};
+  var R=FC.filter(flt), RO=FCOLD.filter(flt);
+  var ks=[]; R.concat(RO).forEach(function(r){Object.keys(r[7]).forEach(function(k){var kk=fcShift(k,sh); if(ks.indexOf(kk)<0) ks.push(kk);});}); ks.sort();
+  if(ks.length){var a=ks[0], b=ks[ks.length-1]; ks=[]; for(var k=a;;k=fcShift(k,1)){ks.push(k); if(k===b||ks.length>48) break;}}
   var lab=function(k){return k.slice(0,2)+"."+(+k.slice(2));};
-  var tot={po:{},hi:{},fc:{}}, gq={po:0,hi:0,fc:0}, gn={po:0,hi:0,fc:0};
+  var tot={po:{},hi:{},fc:{}}, gq={po:0,hi:0,fc:0}, gn={po:0,hi:0,fc:0}, oldT={}, oq=0;
   R.forEach(function(r){gq[r[0]]+=r[6]; gn[r[0]]++; Object.keys(r[7]).forEach(function(k){var kk=fcShift(k,sh); tot[r[0]][kk]=(tot[r[0]][kk]||0)+r[7][k];});});
+  RO.forEach(function(r){oq+=r[6]; Object.keys(r[7]).forEach(function(k){var kk=fcShift(k,sh); oldT[kk]=(oldT[kk]||0)+r[7][k];});});
   var all=gq.po+gq.hi+gq.fc;
   var yr=function(y){var s=0; ["po","hi","fc"].forEach(function(g){Object.keys(tot[g]).forEach(function(k){if(k.slice(0,2)===y) s+=tot[g][k];});}); return s;};
+  var yrO=function(y){var s=0; Object.keys(oldT).forEach(function(k){if(k.slice(0,2)===y) s+=oldT[k];}); return s;};
   var yrG=function(y,g){var s=0; Object.keys(tot[g]).forEach(function(k){if(k.slice(0,2)===y) s+=tot[g][k];}); return s;};
   var mx=0, pk=""; ks.forEach(function(k){var t=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); if(t>mx){mx=t; pk=k;}});
   var unit=mode==="ship"?"출고":"도착";
+  var dlt=function(n,o){var d=n-o; return '<span class="'+(d>0?"c-good":d<0?"c-bad":"mut")+'">'+(d>0?"+":"")+fm(d)+'</span>';};
+  var rng=function(g){var a=null,b=null; R.forEach(function(r){if(r[0]!==g) return; if(!a||r[4]<a) a=r[4]; if(!b||r[5]>b) b=r[5];}); return a?a.slice(2,7).replace("-",".")+"~"+b.slice(2,7).replace("-","."):"–";};
   var kp='<div class="kpis">'
-   +'<div class="kpi"><span class="l">전체 수요 (포캐스트)</span><span class="v">'+fm(all)+'<small>면</small></span><span class="s">'+R.length+'개 프로젝트 · 26.12~28.7 현장 도착</span></div>'
-   +'<div class="kpi" style="border-top-color:var(--fc-po)"><span class="l">발주 완료 (NTP)</span><span class="v">'+fm(gq.po)+'<small>면</small></span><span class="s">'+gn.po+'개 · '+(all?Math.round(gq.po/all*100):0)+'%</span></div>'
-   +'<div class="kpi" style="border-top-color:var(--fc-hi)"><span class="l">수주 예정 · High confidence</span><span class="v">'+fm(gq.hi)+'<small>면</small></span><span class="s">'+gn.hi+'개 · 27.10~28.7 도착</span></div>'
-   +'<div class="kpi" style="border-top-color:var(--fc-fc)"><span class="l">수주 예정 · Forecast</span><span class="v">'+fm(gq.fc)+'<small>면</small></span><span class="s">'+gn.fc+'개 · 27.5~28.7 도착</span></div>'
-   +'<div class="kpi"><span class="l">2027년 '+unit+'</span><span class="v">'+fm(yr("27"))+'<small>면</small></span><span class="s">발주 '+yrG("27","po")+' · 예정 '+(yrG("27","hi")+yrG("27","fc"))+'</span></div>'
-   +'<div class="kpi"><span class="l">월 최대 ('+unit+')</span><span class="v">'+mx+'<small>면</small></span><span class="s">'+(pk?lab(pk):"")+' · 대홍 제작 캐파 150면/월</span></div>'
+   +'<div class="kpi"><span class="l">전체 수요 (12월 포캐스트)</span><span class="v">'+fm(all)+'<small>면</small></span><span class="s">'+R.length+'개 · 10월 '+fm(oq)+'면 대비 '+dlt(all,oq)+'</span></div>'
+   +'<div class="kpi" style="border-top-color:var(--fc-po)"><span class="l">발주 완료 (NTP)</span><span class="v">'+fm(gq.po)+'<small>면</small></span><span class="s">'+gn.po+'개 · 예비 · 교체 7면 미포함</span></div>'
+   +'<div class="kpi" style="border-top-color:var(--fc-hi)"><span class="l">수주 예정 · High confidence</span><span class="v">'+fm(gq.hi)+'<small>면</small></span><span class="s">'+gn.hi+'개 · '+rng("hi")+' 도착</span></div>'
+   +'<div class="kpi" style="border-top-color:var(--fc-fc)"><span class="l">수주 예정 · Forecast</span><span class="v">'+fm(gq.fc)+'<small>면</small></span><span class="s">'+gn.fc+'개 · '+rng("fc")+' 도착</span></div>'
+   +'<div class="kpi"><span class="l">2027년 '+unit+'</span><span class="v">'+fm(yr("27"))+'<small>면</small></span><span class="s">10월 '+fm(yrO("27"))+' 대비 '+dlt(yr("27"),yrO("27"))+' · 발주 '+yrG("27","po")+'</span></div>'
+   +'<div class="kpi"><span class="l">2028년 '+unit+'</span><span class="v">'+fm(yr("28"))+'<small>면</small></span><span class="s">10월 '+fm(yrO("28"))+' 대비 '+dlt(yr("28"),yrO("28"))+' · 월 최대 '+mx+' ('+(pk?lab(pk):"")+')</span></div>'
    +'</div>';
   var segF='<div class="seg" role="group" aria-label="기준">'+[["arr","현장 도착월 (고객 포캐스트)"],["ship","필요 출고월 (도착 − 2개월)"]].map(function(v){return '<button data-fv="'+v[0]+'" aria-pressed="'+(mode===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
-  var top=Math.max(mx,150)*1.15, H=190;
-  var bars='<div style="position:relative"><div class="cap" style="--n:'+ks.length+';height:'+H+'px;gap:4px">'+ks.map(function(k){
-    var p=tot.po[k]||0,h=tot.hi[k]||0,f=tot.fc[k]||0,t=p+h+f;
+  var omx=0; ks.forEach(function(k){if((oldT[k]||0)>omx) omx=oldT[k];});
+  var top=Math.max(mx,omx,150)*1.15, H=200;
+  var bars='<div style="position:relative"><div class="cap" style="--n:'+ks.length+';height:'+H+'px;gap:3px">'+ks.map(function(k){
+    var p=tot.po[k]||0,h=tot.hi[k]||0,f=tot.fc[k]||0,t=p+h+f,o=oldT[k]||0;
     var seg=function(v,c){return v?'<i style="height:'+(v/top*100*0.86).toFixed(1)+'%;width:72%;background:'+c+';margin-top:0;border-radius:0"></i>':"";};
-    return '<div class="cb" title="'+lab(k)+' '+unit+' · 발주 '+p+' · High '+h+' · Forecast '+f+'">'+(t?'<span style="font-size:10.5px">'+t+'</span>':"")+seg(f,"var(--fc-fc)")+seg(h,"var(--fc-hi)")+seg(p,"var(--fc-po)")+'</div>';}).join("")+'</div>'
+    var om=o?'<b class="fc-old" style="bottom:'+(o/top*100*0.86).toFixed(1)+'%"></b>':"";
+    return '<div class="cb" style="position:relative" title="'+lab(k)+' '+unit+' · 12월 '+t+' (발주 '+p+' · High '+h+' · Forecast '+f+') · 10월 '+o+'">'+(t?'<span style="font-size:10px">'+t+'</span>':"")+seg(f,"var(--fc-fc)")+seg(h,"var(--fc-hi)")+seg(p,"var(--fc-po)")+om+'</div>';}).join("")+'</div>'
     +'<div style="position:absolute;left:0;right:0;bottom:'+(150/top*100*0.86*H/100).toFixed(1)+'px;border-top:1.5px dashed var(--bad);pointer-events:none"><span style="position:absolute;right:0;top:-16px;font-size:10.5px;font-weight:700;color:var(--bad)">대홍 캐파 150</span></div></div>'
-    +'<div class="capx" style="--n:'+ks.length+';gap:4px;font-size:10px">'+ks.map(function(k){return '<div>'+lab(k)+'</div>';}).join("")+'</div>'
-    +'<div class="leg" style="margin-top:8px"><span><em style="background:var(--fc-po)"></em>발주 완료 (NTP)</span><span><em style="background:var(--fc-hi)"></em>수주 예정 · High confidence</span><span><em style="background:var(--fc-fc)"></em>수주 예정 · Forecast</span><span><em style="border-top:2px dashed var(--bad);height:0;border-radius:0"></em>대홍 월 제작 캐파 150면</span></div>';
-  var chart=panel("l","월별 수요 — 발주 완료 vs 수주 예정",segF,bars,12);
+    +'<div class="capx" style="--n:'+ks.length+';gap:3px;font-size:9.5px">'+ks.map(function(k){return '<div>'+lab(k)+'</div>';}).join("")+'</div>'
+    +'<div class="leg" style="margin-top:8px"><span><em style="background:var(--fc-po)"></em>발주 완료 (NTP)</span><span><em style="background:var(--fc-hi)"></em>수주 예정 · High confidence</span><span><em style="background:var(--fc-fc)"></em>수주 예정 · Forecast</span><span><em style="height:0;border-top:3px solid var(--ink);border-radius:0"></em>10월 포캐스트 월 합계</span><span><em style="border-top:2px dashed var(--bad);height:0;border-radius:0"></em>대홍 월 제작 캐파 150면</span></div>';
+  var chart=panel("l","월별 수요 — 12월 포캐스트 (막대) vs 10월 (검은 선)",segF,bars,12);
+  /* 10월 대비 변경 요약 */
+  var cg={up:[],down:[],new:[],late:[],early:[],chg:[],same:[]};
+  R.forEach(function(r){var d=fcDiff(r); cg[d.t].push([r,d]);});
+  var nmOf=function(r){return r[2]?PN[r[2]]:(FCNM[r[1]]||r[1]);};
+  var dRows=[];
+  [["up","등급 상향","c-good"],["down","등급 하향","c-bad"],["new","신규","c-good"],["late","일정 지연","c-bad"],["early","일정 당김","c-good"],["chg","수량 변경","mut"]].forEach(function(x){
+    cg[x[0]].forEach(function(e){var o=fcOld(e[0][1]); dRows.push([nmOf(e[0])+'<span class="sub">'+e[0][1]+'</span>','<b class="'+x[2]+'">'+x[1]+'</b>',o?o[4].slice(2,7).replace("-",".")+" · "+o[6]+"면":"—",e[0][4].slice(2,7).replace("-",".")+" · "+e[0][6]+"면",e[0][1]==="Kin2"||e[0][1]==="Kin1"||x[0]!=="new"?e[1].txt:"10월 없음"]);});
+  });
+  var diff=panel("l","10월 → 12월 변경 사항",cg.same.length+"건 변동 없음 (NTP 7건 일정 동일)",
+    tbl(["프로젝트","구분","10월 (시작 · 수량)","12월 (시작 · 수량)","내용"],dRows,{})
+    +note("2027년 수요 "+fm(yrO("27"))+" → "+fm(yr("27"))+"면("+(yr("27")-yrO("27"))+"): Chi2 · Has1 · Spu1이 High confidence에서 Forecast로 내려가며 2028년 3~4월로 밀렸고, Kat2(신규 · 2027-10)와 Kin1 증량(+7)이 일부를 채웠습니다. 2027년 4~10월 수요가 월 8~58면으로 비어 있습니다."),12);
+  /* 확인 필요 */
+  var chk=panel("q","12월 포캐스트 — 온에너지 확인 필요","원본 시트 오류 · 불일치",
+    '<ul class="list">'
+    +'<li><div><b>NTP 일정이 New delivery schedule과 다름</b><span>포캐스트는 AB9 · 10 3/28 · Childress 4/25 종료(10월과 동일), 같은 달 받은 연기 요청서는 AB10 B5 5/10 · Childress 6/14~7/05 — 어느 쪽이 기준인지</span></div></li>'
+    +'<li><div><b>예비 · 교체 7면 누락</b><span>NTP 734면 = 기존 561 + Eagle 57 + GoldenEye 116 · 우리 기준 741면</span></div></li>'
+    +'<li><div><b>Coffee #1 도착지 GA</b><span>실제 TX(Lewisville) · 1/31 도착분</span></div></li>'
+    +'<li><div><b>프로젝트 이름 오류</b><span>21행 두 번째 ‘Kin2’(2028-02 · 74면) → 다른 프로젝트(Kit2로 표시) · 31~33행 이름이 날짜(2026-03-01~03)로 바뀜 → Mar1~3으로 표시</span></div></li>'
+    +'<li><div><b>2029년분 제외</b><span>Spu2 · Woo2 · Cor1의 42면이 2028년 12월 이후라 월별 합계(2,412면)에 빠짐 · 전체 2,454면</span></div></li>'
+    +'<li><div><b>ACE Capacity 700면/월</b><span>대홍 실제 출고 실적 월 100~104면 · 제작 캐파 150면 — 2028년 5~9월 월 179~245면은 캐파 초과</span></div></li>'
+    +'<li><div><b>Eagle · GoldenEye 단가</b><span>가격표: 본품 $44,637 + 관세 $6,905 + 운임 TBD (현 PO $46,600) → 운임 $1,809 가정 시 $53,351 · 합계 약 +$1.17M · CO 필요</span></div></li>'
+    +'<li><div><b>FEOC 규정 대응 (12/18)</b><span>Fuse · Sensor · Aux breaker 중국산 → 대체 소싱 시 단가 · 일정 영향 · 담당 Sam L / Jay</span></div></li>'
+    +'</ul>',12);
   /* 표 */
   var body=[];
   ["po","hi","fc"].forEach(function(g){
     var rs=R.filter(function(r){return r[0]===g;}); if(!rs.length) return;
-    body.push({cls:"fc-gh "+FCG[g][2],c:['<b>'+FCG[g][0]+'</b>',"","",'<b>'+fm(gq[g])+'</b>'].concat(ks.map(function(k){return tot[g][k]?'<b>'+tot[g][k]+'</b>':"";}))});
+    body.push({cls:"fc-gh "+FCG[g][2],c:['<b>'+FCG[g][0]+'</b>',"","","",'<b>'+fm(gq[g])+'</b>'].concat(ks.map(function(k){return tot[g][k]?'<b>'+tot[g][k]+'</b>':"";}))});
     rs.forEach(function(r){
-      var nm=(r[2]?PN[r[2]]:(FCNM[r[1]]||r[1]))+'<span class="sub">'+r[1]+(r[2]==="GE"?" · 릴리스 대기 12/15":"")+'</span>';
+      var d=fcDiff(r);
+      var nm=nmOf(r)+'<span class="sub">'+r[1]+(r[2]==="GE"?" · 릴리스 대기 12/15":"")+'</span>';
+      var tag={new:["신규","c-good"],up:["등급 ↑","c-good"],down:["등급 ↓","c-bad"],late:["지연","c-bad"],early:["당김","c-good"],chg:["변경","mut"],same:["—","mut"]}[d.t];
       var m={}; Object.keys(r[7]).forEach(function(k){m[fcShift(k,sh)]=r[7][k];});
       var yd=function(d){return d.slice(2,4)+"/"+(+d.slice(5,7))+"/"+(+d.slice(8,10));}, dr=yd(r[4])+" ~ "+(r[4].slice(0,4)===r[5].slice(0,4)?md(r[5]):yd(r[5]));
-      body.push({cls:FCG[g][2],c:[nm,r[3],nw(dr),fm(r[6])].concat(ks.map(function(k){return m[k]?'<span class="fc-c">'+m[k]+'</span>':'<span class="mut">·</span>';}))});
+      body.push({cls:FCG[g][2],c:[nm,'<b class="'+tag[1]+'" title="'+d.txt+'">'+tag[0]+'</b>',r[3]||'<span class="mut">—</span>',nw(dr),fm(r[6])].concat(ks.map(function(k){return m[k]?'<span class="fc-c">'+m[k]+'</span>':'<span class="mut">·</span>';}))});
     });
   });
   var cum=0;
-  body.push({cls:"tot",c:["합계","","",fm(all)].concat(ks.map(function(k){var t=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); return t?t:"";}))});
-  body.push({cls:"emph",c:["누계","","",""].concat(ks.map(function(k){cum+=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); return fm(cum);}))});
-  var table=panel("l","프로젝트별 월 수요 ("+(mode==="ship"?"필요 출고월":"현장 도착월")+", 면)","On Energy 포캐스트 2026.10.12 · 색 = 발주 상태",
-    '<div class="fc-tbl">'+tbl(["프로젝트","도착지","납품 기간","수량"].concat(ks.map(lab)),body,{num:[3].concat(ks.map(function(_,i){return i+4;}))})+'</div>'
-    +note("포캐스트 수량은 고객 현장 도착(On-Site Delivery) 기준입니다. ‘필요 출고월’은 운송 60일을 감안해 2개월 앞당긴 값이며, 대홍 제작은 그보다 약 1개월 더 앞서야 합니다. 고객 시트의 ACE Capacity 700면/월은 대홍 실제 제작 캐파(150면/월)와 다릅니다. GoldenEye는 PO는 받았으나 릴리스(12/15) 전입니다."),12);
-  return kp+'<div class="grid">'+chart+table+'</div>';
+  body.push({cls:"tot",c:["합계 (12월)","","","",fm(all)].concat(ks.map(function(k){var t=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); return t?t:"";}))});
+  body.push({cls:"emph",c:["10월 포캐스트","","","",fm(oq)].concat(ks.map(function(k){return oldT[k]?oldT[k]:"";}))});
+  body.push({cls:"emph",c:["차이 (12월 − 10월)","","","",dlt(all,oq)].concat(ks.map(function(k){var t=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0), o=oldT[k]||0; return t-o?dlt(t,o):"";}))});
+  body.push({cls:"emph",c:["누계 (12월)","","","",""].concat(ks.map(function(k){cum+=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); return fm(cum);}))});
+  var table=panel("l","프로젝트별 월 수요 ("+(mode==="ship"?"필요 출고월":"현장 도착월")+", 면)","On Energy Dec26 ACE Update (12/08) · 색 = 발주 상태 · 10월 대비 표시",
+    '<div class="fc-tbl">'+tbl(["프로젝트","10월 대비","도착지","납품 기간","수량"].concat(ks.map(lab)),body,{num:[4].concat(ks.map(function(_,i){return i+5;}))})+'</div>'
+    +note("포캐스트 수량은 고객 현장 도착(On-Site Delivery) 기준입니다. ‘필요 출고월’은 운송 60일을 감안해 2개월 앞당긴 값이며, 대홍 제작은 그보다 약 1개월 더 앞서야 합니다. ‘10월 대비’에 마우스를 올리면 변경 내용이 보입니다. 원본의 이름 오류는 Kit2 · Mar1~3으로 보정해 표시했습니다."),12);
+  return kp+'<div class="grid">'+chart+diff+chk+table+'</div>';
 }
 
 var BODY={fc:tabFc,pj:tabPj,rev:tabRev,ov:tabOv,sch:tabSch,ms:tabMs,cost:tabCost,prod:tabProd,logi:tabLogi,risk:tabRisk};
@@ -1332,7 +1406,7 @@ function render(){
   m.innerHTML=h;
   $("today").textContent=fmt(T);
   var n=dd("2026-10-26");
-  $("bnDd").textContent="2항차 잔여 출고 "+ddTxt("2026-11-30")+" · 1항차 Houston "+ddTxt("2026-12-06")+" · KTR 480h 재시험 "+ddTxt("2026-12-11")+" · 3항차 출고 "+ddTxt("2026-12-21");
+  $("bnDd").textContent="KTR 480h 재시험 "+ddTxt("2026-12-11")+" · FEOC 대응 "+ddTxt("2026-12-18")+" · 3항차 출고 "+ddTxt("2026-12-21");
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
