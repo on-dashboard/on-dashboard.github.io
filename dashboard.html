@@ -507,8 +507,8 @@ var ITEMS=[
  {t:["logi"],a:"l",o:"On Energy",d:"",x:"Coffee 7면 조기 도착(약 3개월) MPS 보관 수용",s:"open",p:["CF"]},
  {t:["logi"],a:"l",o:"On Energy",d:"",x:"GoldenEye SHIP TO ‘TBD-Texas’ 확정",s:"open",p:["GE"]},
  {t:["logi"],a:"l",o:"대홍",d:"2027-06-04",x:"GoldenEye B1 출고 (6/5 토 → 직전 금요일)",s:"open",p:["GE"]},
- {t:["sch","logi"],a:"sch",o:"ACE",d:"2026-12-11",x:"GoldenEye · Eagle 대홍 출고일 정정 (12/11): Delivery Date − 6주 → − 60일(운송 60일 기준) · 7개 배치 모두 17~19일 앞당김 · GoldenEye B1 6/04 → 5/18 · Eagle B1 11/05 → 10/19 · 마스터플랜 미반영",s:"done",p:["GE","EG"]},
- {t:["logi"],a:"l",o:"대홍",d:"2027-10-19",x:"Eagle B1 출고 10/19 (Delivery Date 12/18 − 60일 · 12/11 정정: 기존 11/05는 Delivery − 6주라 도착이 기한보다 17일 늦음)",s:"open",p:["EG"]},
+ {t:["sch","logi"],a:"sch",o:"ACE",d:"2026-12-11",x:"GoldenEye · Eagle 대홍 출고일 정정 (12/11): Delivery Date − 6주 → − 67일(운송 60일 + 여유 7일) · 7개 배치 모두 24~33일 앞당김 · GoldenEye B1 6/04 → 5/11 · Eagle B1 11/05 → 10/12 · Eagle B3는 연말 휴무 회피로 12/17 · 대홍 마스터플랜 반영 요청 필요",s:"done",p:["GE","EG"]},
+ {t:["logi"],a:"l",o:"대홍",d:"2027-10-12",x:"Eagle B1 출고 10/12 (Delivery Date 12/18 − 운송 60일 − 여유 7일 · 12/11 정정: 기존 11/05는 Delivery − 6주라 도착이 기한보다 17일 늦음)",s:"open",p:["EG"]},
  {t:["logi"],a:"l",o:"대홍",d:"",x:"컨테이너 71 → 73대 (목적지 분리 시 +2)",s:"open"},
  {t:["logi","risk"],a:"l",o:"ACE",d:"",x:"Kati #2 신규 건 수량·납기·사양 수령",s:"open"},
  {t:["risk"],a:"risk",o:"ACE",d:"",x:"배치 수량 기준 통일 (납기표 vs 대홍 생산계획)",s:"open",p:["C1","W1"]},
@@ -909,8 +909,8 @@ function tabLogi(){
     ["GoldenEye","PO-000327","116 (29×4)",stDot("mid","릴리스 대기 12/15"),"2027-06-09 ~ 2028-04-16","TBD-Texas","2027-03-26","SOP 30% · 릴리스 전 취소수수료 0%"],
     ["Eagle","PO-000213","57 (11·23·23)","PO 접수","2027-11-12 ~ 2028-03-01","Lewisville 2","2027-03-26 (오기 가능성)","Deposit 청구 · SOP 25% 2027-06-05"],
     {cls:"tot",c:["합계","","180","","","","",""]}],{num:[2]}),12);
-  var SEQ=[["2027-05-18","GoldenEye B1",29,"2027-06-09","2027-07-17"],["2027-08-17","GoldenEye B2",29,"2027-08-31","2027-10-16"],["2027-10-19","Eagle B1",11,"2027-11-12","2027-12-18"],["2027-11-17","GoldenEye B3",29,"2027-12-09","2028-01-16"],["2027-11-25","Eagle B2",23,"2027-12-19","2028-01-24"],["2027-12-31","Eagle B3",23,"2028-01-25","2028-03-01"],["2028-02-16","GoldenEye B4",29,"2028-03-08","2028-04-16"]];
-  var seq=panel("l","GoldenEye · Eagle 대홍전기 출고 순서","출고 = Delivery Date − 60일 · 주말이면 직전 금요일 · 출항 = 출고 다음 주 수요일",tbl(["대홍전기 출고","배치","수량","납품 개시","Delivery Date","출항","도착 예상","여유"],SEQ.map(function(r){var t0=D(r[0])+state.slip*864e5,f=sail(t0),ea=arrOf(t0,state.tr);return r.concat([mdw(f),mdw(ea),marg(days(ea,D(r[4])))]);}).filter(function(r){return state.proj==="all"||(state.proj==="GE"&&r[1].indexOf("Golden")===0)||(state.proj==="EG"&&r[1].indexOf("Eagle")===0);}).concat(state.proj==="all"?[{cls:"tot",c:["합계","",173,"","","","",""]}]:[]),{num:[2]}),7);
+  var SEQ=[["2027-05-11","GoldenEye B1",29,"2027-06-09","2027-07-17"],["2027-08-10","GoldenEye B2",29,"2027-08-31","2027-10-16"],["2027-10-12","Eagle B1",11,"2027-11-12","2027-12-18"],["2027-11-10","GoldenEye B3",29,"2027-12-09","2028-01-16"],["2027-11-18","Eagle B2",23,"2027-12-19","2028-01-24"],["2027-12-17","Eagle B3",23,"2028-01-25","2028-03-01"],["2028-02-09","GoldenEye B4",29,"2028-03-08","2028-04-16"]];
+  var seq=panel("l","GoldenEye · Eagle 대홍전기 출고 순서","출고 = Delivery Date − 60일 − 여유 7일 · 주말이면 직전 금요일 · Eagle B3는 연말 휴무 회피로 12/17 · 출항 = 출고 다음 주 수요일",tbl(["대홍전기 출고","배치","수량","납품 개시","Delivery Date","출항","도착 예상","여유"],SEQ.map(function(r){var t0=D(r[0])+state.slip*864e5,f=sail(t0),ea=arrOf(t0,state.tr);return r.concat([mdw(f),mdw(ea),marg(days(ea,D(r[4])))]);}).filter(function(r){return state.proj==="all"||(state.proj==="GE"&&r[1].indexOf("Golden")===0)||(state.proj==="EG"&&r[1].indexOf("Eagle")===0);}).concat(state.proj==="all"?[{cls:"tot",c:["합계","",173,"","","","",""]}]:[]),{num:[2]}),7);
   /* monthly load */
   var load={};
   SH.forEach(function(s){var a=D(s.prod[0]),b=D(s.prod[1]),n=days(a,b)+1,per=s.q/n;for(var k=0;k<n;k++){var d=new Date(a+k*864e5),key=d.getUTCFullYear()+"-"+((d.getUTCMonth()+1)<10?"0":"")+(d.getUTCMonth()+1);load[key]=(load[key]||0)+per;}});
@@ -1018,7 +1018,7 @@ var REVROWS=[
  ["W1","Warrenton 1","PO-000184",101,"확정"],["CF","Coffee","PO-000319",7,"확정"],["SP","예비 · 교체","추가 PO",7,"확정"],
  ["EG","Eagle","PO-000213",57,"PO 접수 · 마스터플랜 미반영"],["GE","Golden Eye","PO-000327",116,"릴리스 대기 12/15"]
 ];
-var GESEQ=[["2027-05-18","GE","GoldenEye B1",29],["2027-08-17","GE","GoldenEye B2",29],["2027-11-17","GE","GoldenEye B3",29],["2028-02-16","GE","GoldenEye B4",29],["2027-10-19","EG","Eagle B1",11],["2027-11-25","EG","Eagle B2",23],["2027-12-31","EG","Eagle B3",23]];
+var GESEQ=[["2027-05-11","GE","GoldenEye B1",29],["2027-08-10","GE","GoldenEye B2",29],["2027-11-10","GE","GoldenEye B3",29],["2028-02-09","GE","GoldenEye B4",29],["2027-10-12","EG","Eagle B1",11],["2027-11-18","EG","Eagle B2",23],["2027-12-17","EG","Eagle B3",23]];
 function mkOf(ms){var d=new Date(ms),y=d.getUTCFullYear(),m=d.getUTCMonth()+1; if(y<=2026) return m>=12?"2612":"2611"; if(y===2027) return "27"+(m<10?"0":"")+m; return (y===2028&&m<=3)?"281Q":"282Q";}
 /* 인식월(도착 시점) = 항차(배치)의 마지막 대홍전기 출고일 + 운송일 / 출고월 = 마지막 대홍전기 출고일이 속한 달 */
 function skOf(ms){var d=new Date(ms),m=d.getUTCMonth()+1; return String(d.getUTCFullYear()).slice(2)+(m<10?"0":"")+m;}
@@ -1141,12 +1141,12 @@ var PJREL={
 /* 항차 미배정 (Master Plan 11/30): 추가 PO 예비 · 교체 7대 — 대홍 미발주 · 출고 항차 미정 — [코드, 배치, 수량, 납품 개시, Delivery, S/N 시작, S/N 끝] */
 var STORE=[];
 var STQ=STORE.reduce(function(t,x){return t+x[2];},0);
-/* GoldenEye · Eagle: [프로젝트, 배치, 수량, 대홍전기 출고(Delivery Date − 60일), 납품 개시, Delivery Date] — 마스터플랜 미반영 */
+/* GoldenEye · Eagle: [프로젝트, 배치, 수량, 대홍전기 출고(Delivery Date − 67일: 운송 60일 + 여유 7일), 납품 개시, Delivery Date] — 마스터플랜 미반영 */
 var PJX=[
- ["GE","B1",29,"2027-05-18","2027-06-09","2027-07-17"],["GE","B2",29,"2027-08-17","2027-08-31","2027-10-16"],
- ["GE","B3",29,"2027-11-17","2027-12-09","2028-01-16"],["GE","B4",29,"2028-02-16","2028-03-08","2028-04-16"],
- ["EG","B1",11,"2027-10-19","2027-11-12","2027-12-18"],["EG","B2",23,"2027-11-25","2027-12-19","2028-01-24"],
- ["EG","B3",23,"2027-12-31","2028-01-25","2028-03-01"]
+ ["GE","B1",29,"2027-05-11","2027-06-09","2027-07-17"],["GE","B2",29,"2027-08-10","2027-08-31","2027-10-16"],
+ ["GE","B3",29,"2027-11-10","2027-12-09","2028-01-16"],["GE","B4",29,"2028-02-09","2028-03-08","2028-04-16"],
+ ["EG","B1",11,"2027-10-12","2027-11-12","2027-12-18"],["EG","B2",23,"2027-11-18","2027-12-19","2028-01-24"],
+ ["EG","B3",23,"2027-12-17","2028-01-25","2028-03-01"]
 ];
 var PJORD=["A9","A10","C1","W1","CF","SP","GE","EG"];
 var PJPO={A9:"PO-000159",A10:"PO-000167",C1:"PO-000175",W1:"PO-000184",CF:"PO-000319",SP:"추가 PO 7대 · 대홍 미발주",GE:"PO-000327",EG:"PO-000213"};
@@ -1197,7 +1197,7 @@ function tabPj(){
     rows.push({cls:first?"":"",c:[(first?'<b>'+PN[o.k]+'</b>':''),o.b,o.q,snTx(o.sn),o.sh,
       o.plan?md(fmt(o.p0))+" ~ "+md(fmt(o.p1)):'<span class="mut">미수립</span>',
       o.fat||'<span class="mut">—</span>',
-      o.store?'<span class="mut">항차 미배정</span>':(o.r0===o.r1?mdw(o.r0):mdw(o.r0)+" ~ "+mdw(o.r1))+(o.act?'<span class="sub">실적</span>':(o.plan?"":'<span class="sub">Delivery − 60일</span>')),
+      o.store?'<span class="mut">항차 미배정</span>':(o.r0===o.r1?mdw(o.r0):mdw(o.r0)+" ~ "+mdw(o.r1))+(o.act?'<span class="sub">실적</span>':(o.plan?"":'<span class="sub">Delivery − 67일</span>')),
       o.store?'<span class="mut">—</span>':mdw(sail(o.r1)),o.store?'<span class="mut">—</span>':'<b>'+mdw(o.ar)+'</b>',mdw(o.st),mdw(o.dl),o.store?'<span class="mut">—</span>':marg(o.mg),pjSt(o)]});
   });
   var det=panel("l","배치별 생산 · 출고 계획","S/N = ACE-DCC-A-### · 생산 = 해당 항차 완성품조립 계획 · 출고 = 대홍전기 일자별 출고 계획",
