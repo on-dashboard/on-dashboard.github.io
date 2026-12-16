@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="ko"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DC Cabinet 납기·PO 보드</title>
+<style>:root{box-sizing:border-box}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]{display:none!important}.fc-old{position:absolute;left:8%;right:8%;height:0;border-top:3px solid var(--ink);pointer-events:none}
+</style></head><body>
+<style>
+@font-face{font-family:"Spoqa Han Sans Neo";src:url("fonts/SpoqaHanSansNeo-Light.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Spoqa Han Sans Neo";src:url("fonts/SpoqaHanSansNeo-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Spoqa Han Sans Neo";src:url("fonts/SpoqaHanSansNeo-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Spoqa Han Sans Neo";src:url("fonts/SpoqaHanSansNeo-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+</style>
+<style>
+/* Layout: sticky tab bar (주제) + view switch (영역/담당/일정) + project filter; 12-col panel grid, each tab fits two screens.
+   Palette: ACE teal + gray only. Tables follow the ACE Excel spec (teal header, zebra, horizontal rules). */
+:root{
+  color-scheme:light;
+  --bg:#f1f4f4; --panel:#ffffff; --panel-line:#dfe5e5;
+  --ink:#262626; --ink-2:#595959; --ink-3:#7d8585;
+  --teal:#319f9c; --teal-d:#1f6f6d; --teal-text:#217d7a; --teal-soft:#a1e3e1; --teal-tint:#f3fbfb;
+  --blk:#404040; --blk-ink:#ffffff; --ban:#404040; --ban-ink:#ffffff;
+  --th:#319f9c; --th-ink:#ffffff;
+  --row-a:#ffffff; --row-b:#f3f3f3; --rule:#d9d9d9; --tot:#e8e8e8;
+  --emph-bg:#f3fbfb; --emph-ink:#319f9c;
+  --good:#36b0ad; --mid:#a1e3e1; --bad:#c00000; --off:#9a9a9a;
+  --bar-dark:#404040; --track:#e8e8e8;
+  --fc-po:#319f9c; --fc-hi:#e08a2e; --fc-fc:#f3c58f;
+  --b1:#1f6f6d; --b2:#319f9c; --b3:#a1e3e1; --b4:#8c8c8c; --b5:#d9d9d9;
+  --own-a:#319f9c; --own-a-ink:#fff; --own-d:#404040; --own-d-ink:#fff; --own-c:#d9d9d9; --own-c-ink:#262626;
+  --font:"Spoqa Han Sans Neo","Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0f1313; --panel:#171c1c; --panel-line:#2a3232;
+    --ink:#e6ebeb; --ink-2:#b3bdbd; --ink-3:#8a9696;
+    --teal:#3db2af; --teal-d:#5fd0cd; --teal-text:#5fd0cd; --teal-soft:#2c6563; --teal-tint:#1a2a2a;
+    --blk:#cfd6d6; --blk-ink:#161a1a; --ban:#263030; --ban-ink:#e6ebeb;
+    --th:#2b8b88; --th-ink:#ffffff;
+    --row-a:#171c1c; --row-b:#1e2424; --rule:#313939; --tot:#2a3232;
+    --emph-bg:#1a2a2a; --emph-ink:#5fd0cd;
+    --good:#36b0ad; --mid:#a1e3e1; --bad:#f26b6b; --off:#7d8888;
+    --bar-dark:#cfd6d6; --track:#2a3232;
+    --b1:#5fd0cd; --b2:#3db2af; --b3:#2c6563; --b4:#7d8888; --b5:#3a4343;
+    --own-a:#3db2af; --own-a-ink:#0f1313; --own-d:#cfd6d6; --own-d-ink:#161a1a; --own-c:#3a4343; --own-c-ink:#e6ebeb;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0f1313; --panel:#171c1c; --panel-line:#2a3232;
+  --ink:#e6ebeb; --ink-2:#b3bdbd; --ink-3:#8a9696;
+  --teal:#3db2af; --teal-d:#5fd0cd; --teal-text:#5fd0cd; --teal-soft:#2c6563; --teal-tint:#1a2a2a;
+  --blk:#cfd6d6; --blk-ink:#161a1a; --ban:#263030; --ban-ink:#e6ebeb;
+  --th:#2b8b88; --th-ink:#ffffff;
+  --row-a:#171c1c; --row-b:#1e2424; --rule:#313939; --tot:#2a3232;
+  --emph-bg:#1a2a2a; --emph-ink:#5fd0cd;
+  --good:#36b0ad; --mid:#a1e3e1; --bad:#f26b6b; --off:#7d8888;
+  --bar-dark:#cfd6d6; --track:#2a3232;
+  --b1:#5fd0cd; --b2:#3db2af; --b3:#2c6563; --b4:#7d8888; --b5:#3a4343;
+  --own-a:#3db2af; --own-a-ink:#0f1313; --own-d:#cfd6d6; --own-d-ink:#161a1a; --own-c:#3a4343; --own-c-ink:#e6ebeb;
+}
+*{box-sizing:border-box}
+body{background:var(--bg); color:var(--ink); font-family:var(--font); font-size:13px; line-height:1.5; -webkit-font-smoothing:antialiased}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px); background:var(--bg); z-index:30}
+button{font:inherit; color:inherit}
+.app{max-width:1360px; margin:0 auto; padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px)); padding-block:16px 40px}
+.num,.n{font-variant-numeric:tabular-nums}
+
+/* ---- header ---- */
+.top{display:flex; align-items:center; gap:12px 20px; flex-wrap:wrap; padding-bottom:12px}
+.brand{display:flex; align-items:center; gap:10px}
+.brand-mark{height:13px; width:auto; color:var(--ink)}
+.ttl{font-size:17px; font-weight:700; letter-spacing:-.01em}
+.who{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto; align-items:center}
+.who>span{font-size:12px; color:var(--ink-2); border:1px solid var(--panel-line); background:var(--panel); padding:2px 9px; border-radius:2px; white-space:nowrap}
+.who>span b{font-weight:700; color:var(--ink)}
+.who>.asof{border:0; background:none; color:var(--ink-3); white-space:normal; padding-left:0}
+.banner{display:flex; gap:10px 16px; align-items:center; flex-wrap:wrap; background:var(--ban); color:var(--ban-ink); padding:9px 14px; border-radius:2px; font-size:13px}
+.banner b{font-weight:700}
+.banner .lead{font-weight:700; border-right:1px solid color-mix(in srgb,var(--ban-ink) 35%,transparent); padding-right:14px}
+.banner .dd{margin-left:auto; font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap}
+
+/* ---- sticky nav ---- */
+.bar{position:sticky; top:env(safe-area-inset-top,0px); z-index:20; background:var(--bg); padding-top:10px; margin-top:6px}
+.tabs{display:flex; gap:2px; overflow-x:auto; box-shadow:inset 0 -2px 0 var(--rule); scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none; background:none; border:0; border-bottom:3px solid transparent; padding:9px 16px 8px; font-size:14px; font-weight:500; color:var(--ink-2); cursor:pointer; white-space:nowrap; display:flex; gap:7px; align-items:center}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink); font-weight:700; border-bottom-color:var(--teal)}
+.tab .cnt{font-size:11px; font-weight:700; background:var(--blk); color:var(--blk-ink); border-radius:2px; padding:0 6px; line-height:17px}
+.tab:focus-visible,.seg button:focus-visible,.pj:focus-visible,summary:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+.tools{display:flex; gap:10px 22px; flex-wrap:wrap; align-items:center; padding:9px 0 10px}
+.tools .lb{font-size:11.5px; color:var(--ink-3); font-weight:500; margin-right:8px}
+.seg{display:inline-flex; border:1px solid var(--rule); border-radius:2px; overflow:hidden; background:var(--panel)}
+.seg button{appearance:none; background:none; border:0; border-right:1px solid var(--rule); padding:5px 13px; font-size:12.5px; cursor:pointer; color:var(--ink-2)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--blk); color:var(--blk-ink); font-weight:700}
+.pjs{display:flex; gap:5px; flex-wrap:wrap}
+.pj{appearance:none; border:1px solid var(--rule); background:var(--panel); border-radius:2px; padding:3px 10px; font-size:12px; color:var(--ink-2); cursor:pointer}
+.pj[aria-pressed="true"]{background:var(--teal); border-color:var(--teal); color:#fff; font-weight:700}
+.tools .grow{margin-left:auto}
+
+/* ---- panels ---- */
+.grid{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px}
+.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s12{grid-column:span 12}
+.rs2{grid-row:span 2}
+.panel{background:var(--panel); border:1px solid var(--panel-line); border-radius:3px; padding:12px 14px 12px; min-width:0; display:flex; flex-direction:column; gap:10px}
+.ph{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ph h3{margin:0; font-size:14px; font-weight:700; letter-spacing:-.01em}
+.ph .meta{margin-left:auto; font-size:12px; color:var(--ink-3); display:flex; gap:8px; align-items:center}
+.tag{font-size:11px; font-weight:700; line-height:18px; padding:0 7px; border-radius:2px; color:#fff; background:var(--teal); white-space:nowrap}
+.tag.t-ms{background:var(--teal-d)} .tag.t-cost{background:#404040} .tag.t-q{background:#595959} .tag.t-l{background:#7d8585} .tag.t-risk{background:var(--bad)}
+:root[data-theme="dark"] .tag.t-ms{background:#2b8b88}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tag.t-ms{background:#2b8b88}}
+.note{font-size:12px; color:var(--ink-2); line-height:1.55; margin:0}
+.note b{color:var(--ink); font-weight:700}
+.empty{padding:22px 10px; text-align:center; color:var(--ink-3); font-size:12.5px}
+
+/* ---- excel-style tables ---- */
+.scroll{overflow-x:auto}
+table{border-collapse:separate; border-spacing:0; width:100%; font-size:12.5px; color:var(--ink)}
+th,td{padding:7px 10px; text-align:left; vertical-align:middle; border-bottom:1px solid var(--rule); border-right:1px solid var(--panel); line-height:1.4}
+thead th.n{text-align:center}
+thead th{background:var(--th); color:var(--th-ink); font-weight:700; text-align:center; white-space:nowrap; border-bottom:0; font-size:12px}
+tbody td{background:var(--row-a)}
+tbody tr:nth-child(even) td{background:var(--row-b)}
+td:first-child,th:first-child{background:var(--th)!important; color:var(--th-ink)!important; font-weight:700; white-space:nowrap}
+tbody td:first-child{border-bottom-color:rgba(255,255,255,.35)}
+tr.tot td:first-child,tr.emph td:first-child{background:var(--th)!important; color:var(--th-ink)!important}
+th.n,td.n{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+td.c{text-align:center}
+tr.emph td{background:var(--emph-bg)!important; color:var(--emph-ink); font-weight:700}
+tr.tot td{background:var(--tot)!important; font-weight:700; color:var(--ink)}
+td .sub{display:block; font-size:11px; color:var(--ink-3); font-weight:400}
+td:first-child .sub{color:rgba(255,255,255,.82)}
+tr.emph td .sub{color:var(--emph-ink); opacity:.8}
+.mut{color:var(--ink-3)}
+.wrap{white-space:normal!important}
+
+/* conditional (text colour only) */
+.st{white-space:nowrap}
+.st i{font-style:normal; margin-right:4px}
+.st-good i{color:var(--good)} .st-mid i{color:var(--mid)} .st-bad i{color:var(--bad)} .st-off i{color:var(--off)}
+.c-good{color:var(--good)} .c-bad{color:var(--bad)} .c-mid{color:var(--mid)}
+.bold{font-weight:700}
+
+/* owner chips */
+.own{display:inline-block; font-size:11px; font-weight:700; line-height:17px; padding:0 6px; border-radius:2px; white-space:nowrap}
+.own.o-a{background:var(--own-a); color:var(--own-a-ink)}
+.own.o-d{background:var(--own-d); color:var(--own-d-ink)}
+.own.o-c{background:var(--own-c); color:var(--own-c-ink)}
+
+/* KPI */
+.kpis{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:14px; margin-bottom:14px}
+.kpi{background:var(--panel); border:1px solid var(--panel-line); border-top:3px solid var(--teal); border-radius:3px; padding:10px 14px 11px; display:flex; flex-direction:column; gap:1px; min-width:0}
+.kpi.k-bad{border-top-color:var(--bad)}
+.kpi .l{font-size:11.5px; color:var(--ink-3); font-weight:500}
+.kpi .v{font-size:25px; font-weight:700; letter-spacing:-.02em; line-height:1.25; font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:13px; font-weight:500; margin-left:2px; color:var(--ink-2)}
+.kpi.k-bad .v{color:var(--bad)}
+.kpi .s{font-size:11.5px; color:var(--ink-2)}
+
+/* item lists (upcoming / issues / owner / date views) */
+.rows{display:flex; flex-direction:column}
+.it{display:grid; grid-template-columns:auto 1fr auto; gap:3px 10px; align-items:start; padding:7px 0; border-bottom:1px solid var(--rule); min-width:0}
+.it:last-child{border-bottom:0}
+.it.no-o{grid-template-columns:1fr auto}
+.it.no-o .mt{grid-column:1/3}
+.it .tx{font-size:12.5px; line-height:1.45; min-width:0}
+.it .mt{grid-column:2/4; display:flex; gap:4px 10px; flex-wrap:wrap; font-size:11.5px; color:var(--ink-3); align-items:center}
+.it .dd{font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; text-align:right; min-width:52px}
+.it .dd.late{color:var(--bad)}
+.it .dd.now{color:var(--teal-text)}
+.it.k .tx{font-weight:700}
+.cols3{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.col-h{display:flex; align-items:center; gap:8px; padding-bottom:7px; border-bottom:2px solid var(--blk)}
+.col-h b{font-size:14px}
+.col-h .c{margin-left:auto; font-size:12px; color:var(--ink-3)}
+.bk{display:grid; grid-template-columns:130px minmax(0,1fr); gap:0 14px; border-top:1px solid var(--rule)}
+.bk:first-child{border-top:0}
+.bk .bl{background:var(--th); color:var(--th-ink); font-weight:700; padding:9px 12px; font-size:12.5px}
+.bk .bl small{display:block; font-weight:400; opacity:.85; font-size:11px}
+.bk .bi{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0 20px; padding:2px 0}
+.bk .bi .it:nth-last-child(-n+3){border-bottom:0}
+
+/* stat strip (inside panels) */
+.stats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px}
+.stat{background:var(--row-b); padding:8px 10px; border-radius:2px; min-width:0}
+.stat .l{font-size:11px; color:var(--ink-3)}
+.stat .v{font-size:19px; font-weight:700; line-height:1.3; font-variant-numeric:tabular-nums}
+.stat .s{font-size:11px; color:var(--ink-2)}
+.steps{display:flex; flex-direction:column; gap:0; margin:0; padding:0; list-style:none; counter-reset:st}
+.steps li{counter-increment:st; display:grid; grid-template-columns:22px 1fr; gap:9px; padding:7px 0; border-bottom:1px solid var(--rule); font-size:12.5px}
+.steps li:last-child{border-bottom:0}
+.steps li::before{content:counter(st); width:20px; height:20px; background:var(--blk); color:var(--blk-ink); font-size:11px; font-weight:700; display:flex; align-items:center; justify-content:center; border-radius:2px}
+.steps li b{font-weight:700}
+.steps li span{display:block; color:var(--ink-2); font-size:12px}
+
+/* stacked bar + flow */
+.stack{display:flex; height:26px; border-radius:2px; overflow:hidden; background:var(--track)}
+.stack i{display:block; height:100%}
+.leg{display:flex; flex-wrap:wrap; gap:4px 16px; font-size:11.5px; color:var(--ink-2)}
+.leg span{display:inline-flex; gap:6px; align-items:center; font-variant-numeric:tabular-nums}
+.fc-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:0}
+.fc-tbl tr.fc-po td:not(:first-child) .fc-c{background:#dff2f1;color:#1f6f6d}
+.fc-tbl tr.fc-hi td:not(:first-child) .fc-c{background:#f8dcc0;color:#8a4a0c}
+.fc-tbl tr.fc-fc td:not(:first-child) .fc-c{background:#fcecd8;color:#8a5a20}
+.fc-c{display:inline-block;min-width:24px;padding:1px 4px;border-radius:2px;font-weight:700}
+.fc-tbl tr.fc-gh td,.fc-tbl tr.fc-gh td:first-child{background:var(--tot)!important;color:var(--ink)!important;font-size:12px}
+.fc-tbl tr.fc-hi:not(.fc-gh) td:first-child{background:var(--fc-hi)!important;color:#fff!important}
+.fc-tbl tr.fc-fc:not(.fc-gh) td:first-child{background:var(--fc-fc)!important;color:#5a3a10!important}
+.fc-tbl tr.fc-fc:not(.fc-gh) td:first-child .sub{color:#7a5320!important}
+.fc-tbl tr.fc-hi:not(.fc-gh) td:first-child .sub{color:#fff3e6!important}
+.fc-tbl tr.fc-gh.fc-po td:first-child{border-left:4px solid var(--fc-po)}
+.fc-tbl tr.fc-gh.fc-hi td:first-child{border-left:4px solid var(--fc-hi)}
+.fc-tbl tr.fc-gh.fc-fc td:first-child{border-left:4px solid var(--fc-fc)}
+.fc-tbl td,.fc-tbl th{padding-left:5px;padding-right:5px}
+.leg em{width:11px; height:11px; border-radius:2px; display:inline-block; font-style:normal}
+.flow{display:grid; grid-template-columns:repeat(var(--n,5),minmax(0,1fr)); gap:0}
+.fl{padding:9px 12px; background:var(--row-b); border-right:2px solid var(--panel); min-width:0}
+.fl:first-child{border-radius:2px 0 0 2px}.fl:last-child{border-radius:0 2px 2px 0;border-right:0}
+.fl .a{font-size:11px; color:var(--ink-3)}
+.fl .b{font-size:13px; font-weight:700}
+.fl .c{font-size:12px; color:var(--ink-2); font-variant-numeric:tabular-nums}
+.fl.h{background:var(--th); color:#fff}
+.fl.h .a,.fl.h .c{color:rgba(255,255,255,.88)}
+
+/* progress */
+.pb{display:inline-block; vertical-align:middle; width:84px; height:8px; background:var(--track); border-radius:1px; overflow:hidden}
+.pb i{display:block; height:100%; background:var(--teal)}
+
+/* gantt */
+.gt{position:relative; min-width:760px}
+.gt-row{display:grid; grid-template-columns:150px minmax(0,1fr) 74px; align-items:center; border-bottom:1px solid var(--rule); min-height:38px}
+.gt-row.hd{min-height:24px; border-bottom:1px solid var(--rule)}
+.gt-l{font-weight:700; font-size:12.5px; line-height:1.25}
+.gt-l small{display:block; font-weight:400; font-size:11px; color:var(--ink-3)}
+.gt-t{position:relative; height:38px}
+.gt-row.hd .gt-t{height:24px}
+.gt-tk,.gt-b,.gt-today{font-style:normal}
+.gt-tk{position:absolute; top:0; bottom:0; border-left:1px solid var(--rule)}
+.gt-tk span{position:absolute; top:4px; left:4px; font-size:10.5px; color:var(--ink-3); white-space:nowrap}
+.gt-m{text-align:right; font-weight:700; font-size:12.5px; font-variant-numeric:tabular-nums}
+.gt-b{position:absolute; min-width:2px}
+.gt-b.p{top:13px; height:12px; background:var(--bar-dark); border-radius:1px}
+.gt-b.tr{top:16px; height:6px; background:var(--teal); border-radius:1px}
+.gt-b.w{top:8px; height:22px; border:1px dashed var(--ink-3); background:color-mix(in srgb,var(--teal) 9%,transparent); border-radius:2px}
+.gt-b.ar{top:9px; height:20px; width:3px; background:var(--teal-d)}
+.gt-b.dl{top:6px; height:26px; width:2px; background:var(--bad)}
+.gt-today{position:absolute; top:0; bottom:0; width:0; border-left:2px dashed var(--ink); opacity:.55; z-index:2}
+.gt-row.hd .gt-today::after{content:"오늘"; position:absolute; top:3px; left:4px; font-size:10.5px; font-weight:700; background:var(--panel); padding:0 3px; white-space:nowrap}
+
+/* capacity */
+.cap{display:grid; grid-template-columns:repeat(var(--n,7),minmax(0,1fr)); gap:10px; align-items:end; height:150px; border-bottom:1px solid var(--rule); position:relative}
+.cap .cb{display:flex; flex-direction:column; justify-content:flex-end; height:100%; align-items:center; font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums}
+.cap .cb i{display:block; width:62%; background:var(--teal); border-radius:1px 1px 0 0; margin-top:3px}
+.cap .cl{position:absolute; left:0; right:0; border-top:1px dashed var(--ink); opacity:.7}
+.cap .cl span{position:absolute; right:0; top:-17px; font-size:10.5px; background:var(--panel); padding:0 4px; font-weight:700}
+.capx{display:grid; grid-template-columns:repeat(var(--n,7),minmax(0,1fr)); gap:10px; font-size:11px; color:var(--ink-3); text-align:center}
+
+details{border:1px solid var(--panel-line); background:var(--panel); border-radius:3px}
+details>summary{cursor:pointer; padding:10px 14px; font-weight:700; font-size:13px; list-style:none; display:flex; gap:10px; align-items:center}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+"; display:inline-flex; width:18px; height:18px; align-items:center; justify-content:center; background:var(--blk); color:var(--blk-ink); border-radius:2px; font-size:13px; line-height:1}
+details[open]>summary::before{content:"–"}
+details>summary small{font-weight:400; color:var(--ink-3); font-size:12px}
+details>.dbody{padding:2px 14px 14px; display:flex; flex-direction:column; gap:10px}
+.foot{margin-top:14px; font-size:11.5px; color:var(--ink-3); display:flex; gap:4px 18px; flex-wrap:wrap}
+
+@media (max-width:1080px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .s3,.s4,.s5,.s6,.s7,.s8{grid-column:span 12}
+  .cols3{grid-template-columns:minmax(0,1fr)}
+  .bk{grid-template-columns:minmax(0,1fr)}
+  .bk .bi{grid-template-columns:minmax(0,1fr)}
+  .bk .bi .it:nth-last-child(-n+3){border-bottom:1px solid var(--rule)}
+  .bk .bi .it:last-child{border-bottom:0}
+}
+@media (max-width:560px){
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats{grid-template-columns:minmax(0,1fr)}
+  .flow{grid-template-columns:minmax(0,1fr)}
+  .fl{border-right:0; border-bottom:2px solid var(--panel)}
+  .banner .lead{border-right:0; padding-right:0}
+  .banner .dd{margin-left:0}
+  .who{margin-left:0}
+}
+/* 입금 당일 하이라이트 */
+tr.paid-today td{background:#fff3cf!important}
+tr.paid-today td:first-child{box-shadow:inset 4px 0 0 #e0a100}
+.today-pill{display:inline-block;font-size:10.5px;font-weight:700;color:#7a5200;background:#ffd666;border-radius:9px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+@media (prefers-color-scheme:dark){tr.paid-today td{background:#3a3115!important} .today-pill{background:#e0a100;color:#1a1400}}
+.home-link{font-size:12px;font-weight:700;color:var(--teal-text);text-decoration:none;border:1px solid var(--rule);border-radius:2px;padding:2px 9px;background:var(--panel);white-space:nowrap}
+.home-link:hover{border-color:var(--teal)}
+.ctl{display:flex; gap:8px 22px; flex-wrap:wrap; align-items:center}
+.ctl .lb{font-size:11.5px; color:var(--ink-3); font-weight:500; margin-right:8px}
+.ctl input[type=date]{font:inherit; font-size:12.5px; color:var(--ink); background:var(--panel); border:1px solid var(--rule); border-radius:2px; padding:4px 8px}
+.ctl input[type=date]:focus-visible{outline:2px solid var(--teal); outline-offset:2px}
+.calc{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; flex:1 1 360px}
+@media (max-width:560px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important; animation:none!important}}
+
+/* ===== 가독성 개편 (12/16) ===== */
+body{font-size:13.5px}
+.banner{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;background:var(--panel);color:var(--ink);border:1px solid var(--panel-line);border-left:4px solid #d0021b;border-radius:4px;padding:12px 16px}
+.banner .lead{color:#d0021b;border-right:0;padding:2px 0 0;font-size:13.5px;grid-row:span 2}
+.bn-list ul{margin:0;padding:0 0 0 16px;display:grid;gap:3px}
+.bn-list li{font-size:13.5px;line-height:1.55;color:var(--ink-2)}
+.bn-list li b{color:var(--ink)}
+.bn-list details{margin-top:4px}
+.bn-list summary{cursor:pointer;font-size:12.5px;color:var(--teal-text);font-weight:700}
+.bn-list details ul{margin-top:4px}
+.banner .dd{grid-column:2;margin-left:0;display:flex;flex-wrap:wrap;gap:6px;font-weight:500;white-space:normal}
+.bn-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;border:1px solid var(--rule);border-radius:14px;padding:3px 11px 3px 4px;background:var(--panel);color:var(--ink)}
+.bn-chip b{background:var(--ink);color:var(--panel);border-radius:10px;padding:1px 8px;font-size:12px}
+.bn-chip.hot{border-color:#f2b8b8;background:#fff6f6}
+.bn-chip.hot b{background:#d0021b;color:#fff}
+.tabs .tab{font-size:14px;padding:9px 16px}
+.subtabs{display:flex;gap:6px;margin:10px 0 2px}
+.subtabs[hidden]{display:none}
+.subtabs button{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--panel);color:var(--ink-2);border-radius:16px;padding:5px 14px;cursor:pointer}
+.subtabs button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+td:first-child{background:var(--panel)!important;color:var(--ink)!important;box-shadow:inset 3px 0 0 var(--teal)}
+tbody tr:nth-child(even) td:first-child{background:var(--row-b)!important}
+th:first-child{background:var(--th)!important;color:var(--th-ink)!important;box-shadow:none}
+tbody td:first-child{border-bottom-color:var(--rule)}
+tr.tot td:first-child,tr.emph td:first-child{background:var(--tot)!important;color:var(--ink)!important}
+td:first-child .sub{color:var(--ink-3)!important}
+.sub{font-size:12px}
+.ph h3{font-size:15px}
+.ph .meta{font-size:12.5px;color:var(--ink-2)}
+.note{font-size:12.5px}
+table{font-size:13px}
+.go-btn{display:inline-block;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;border-radius:3px;padding:8px 16px;font-size:13px}
+@media (prefers-color-scheme:dark){.bn-chip.hot{background:#2a1717;border-color:#5a2a2a}}
+</style>
+
+<div class="app">
+  <div class="top">
+    <div class="brand">
+<svg class="brand-mark" role="img" aria-label="ACE ENGINEERING" focusable="false" viewBox="0 0 128.32 8.93" xmlns="http://www.w3.org/2000/svg" overflow="hidden"><g><path d="M18.92 0.2 20.84 0.2 24.03 8.72 22.08 8.72 21.44 6.82 18.25 6.82 17.58 8.72 15.68 8.72 18.92 0.2ZM18.74 5.43 20.95 5.43 19.88 2.3 19.86 2.3 18.75 5.43Z" fill="currentColor"/><path d="M30.57 3.07C30.45 2.22 29.64 1.58 28.71 1.58 27.03 1.58 26.39 3.01 26.39 4.5 26.39 5.99 27.02 7.35 28.71 7.35 29.86 7.35 30.5 6.56 30.64 5.44L32.45 5.44C32.26 7.56 30.79 8.92 28.7 8.92 26.06 8.92 24.51 6.95 24.51 4.49 24.51 2.03 26.06-0.01 28.7-0.01 30.57-0.01 32.15 1.09 32.38 3.06L30.57 3.06Z" fill="currentColor"/><path d="M33.85 0.2 40.22 0.2 40.22 1.78 35.72 1.78 35.72 3.61 39.85 3.61 39.85 5.07 35.72 5.07 35.72 7.16 40.31 7.16 40.31 8.74 33.84 8.74 33.84 0.2Z" fill="currentColor"/><path d="M45.14 0.2 51.51 0.2 51.51 1.78 47.01 1.78 47.01 3.61 51.14 3.61 51.14 5.07 47.01 5.07 47.01 7.16 51.6 7.16 51.6 8.74 45.13 8.74 45.13 0.2Z" fill="currentColor"/><path d="M52.99 0.2 54.85 0.2 58.41 5.92 58.43 5.92 58.43 0.2 60.18 0.2 60.18 8.72 58.31 8.72 54.77 3.02 54.75 3.02 54.75 8.72 53 8.72 53 0.2Z" fill="currentColor"/><path d="M68.11 7.76C67.45 8.61 66.59 8.93 65.77 8.93 63.13 8.93 61.58 6.96 61.58 4.5 61.58 2.04 63.13 0 65.77 0 67.51 0 69.16 1.07 69.36 3.01L67.57 3.01C67.36 2.07 66.65 1.58 65.77 1.58 64.09 1.58 63.46 3.01 63.46 4.5 63.46 5.99 64.09 7.35 65.77 7.35 66.99 7.35 67.69 6.69 67.8 5.51L65.91 5.51 65.91 4.11 69.49 4.11 69.49 8.72 68.3 8.72 68.11 7.75Z" fill="currentColor"/><path d="M71.13 0.2 73 0.2 73 8.72 71.13 8.72 71.13 0.2Z" fill="currentColor"/><path d="M74.77 0.2 76.63 0.2 80.19 5.92 80.21 5.92 80.21 0.2 81.96 0.2 81.96 8.72 80.09 8.72 76.55 3.02 76.53 3.02 76.53 8.72 74.78 8.72 74.78 0.2Z" fill="currentColor"/><path d="M83.74 0.2 90.11 0.2 90.11 1.78 85.61 1.78 85.61 3.61 89.74 3.61 89.74 5.07 85.61 5.07 85.61 7.16 90.2 7.16 90.2 8.74 83.73 8.74 83.73 0.2Z" fill="currentColor"/><path d="M91.59 0.2 97.96 0.2 97.96 1.78 93.46 1.78 93.46 3.61 97.59 3.61 97.59 5.07 93.46 5.07 93.46 7.16 98.05 7.16 98.05 8.74 91.58 8.74 91.58 0.2Z" fill="currentColor"/><path d="M99.44 0.2 104.03 0.2C105.56 0.2 106.52 1.26 106.52 2.55 106.52 3.55 106.11 4.3 105.17 4.69L105.17 4.71C106.09 4.95 106.35 5.84 106.41 6.7 106.45 7.24 106.43 8.24 106.77 8.72L104.9 8.72C104.67 8.18 104.7 7.36 104.6 6.68 104.47 5.79 104.12 5.39 103.18 5.39L101.31 5.39 101.31 8.72 99.44 8.72 99.44 0.2ZM101.32 4.06 103.37 4.06C104.21 4.06 104.66 3.7 104.66 2.84 104.66 1.98 104.21 1.66 103.37 1.66L101.32 1.66 101.32 4.06Z" fill="currentColor"/><path d="M108.18 0.2 110.05 0.2 110.05 8.72 108.18 8.72 108.18 0.2Z" fill="currentColor"/><path d="M111.82 0.2 113.68 0.2 117.24 5.92 117.26 5.92 117.26 0.2 119.01 0.2 119.01 8.72 117.14 8.72 113.6 3.02 113.58 3.02 113.58 8.72 111.83 8.72 111.83 0.2Z" fill="currentColor"/><path d="M126.94 7.76C126.28 8.61 125.42 8.93 124.6 8.93 121.96 8.93 120.41 6.96 120.41 4.5 120.41 2.04 121.96 0 124.6 0 126.34 0 127.99 1.07 128.19 3.01L126.4 3.01C126.19 2.07 125.48 1.58 124.6 1.58 122.92 1.58 122.29 3.01 122.29 4.5 122.29 5.99 122.92 7.35 124.6 7.35 125.82 7.35 126.52 6.69 126.63 5.51L124.74 5.51 124.74 4.11 128.32 4.11 128.32 8.72 127.13 8.72 126.94 7.75Z" fill="currentColor"/></g><g><path d="M10.65 2.86 2.6 2.86C3.65 1.31 5 0.06 6.63 0.06 8.26 0.06 9.61 1.31 10.65 2.86Z" fill="#DC3832"/><path d="M12.15 5.66 1.1 5.66C1.14 5.58 1.17 5.49 1.21 5.4 1.44 4.88 1.71 4.33 2.01 3.8L2.12 3.62 11.11 3.62 11.22 3.8C11.52 4.33 11.79 4.88 12.02 5.4 12.06 5.49 12.1 5.57 12.13 5.66Z" fill="#009560"/><path d="M13.25 8.72 10.35 8.72C10.1 8.39 9.7 8.18 9.26 8.18L3.99 8.18C3.61 8.18 3.27 8.33 3.02 8.58 2.98 8.62 2.94 8.67 2.9 8.72L0 8.72C0 8.72 0.25 7.8 0.72 6.57L0.78 6.42 12.47 6.42 12.53 6.57C13.01 7.8 13.25 8.72 13.25 8.72Z" fill="#3F3F40"/></g></svg>
+    </div>
+    <span class="ttl">DC Cabinet 납기·PO 보드 <b style="color:#d0021b;font-size:13px">초안</b></span>
+    <a class="home-link" href="./" target="_top">← 첫 화면</a>
+    <div class="who">
+      <span>고객 <b>On Energy</b></span><span>공급사 <b>대홍전기</b></span><span>제품 <b>DC Cabinet</b></span>
+      <span class="asof">기준 <span id="today"></span> · Rev.06(11/09) · 일보(12/15) · MP Rev.7(12/14) · 8D(11/06) · 인보이스(11/13)</span>
+    </div>
+  </div>
+  <div class="banner" role="status">
+    <span class="lead">오늘 쟁점</span>
+    <span><b>2항차 104면 전량 출고 완료</b>(11/23~30 · 11/30 17면) · FAT · 외관검사 104면 100%. <b>확정 PO 수주량 568면</b>(대홍 12/09): 3항차 104 · 4항차 122 · 5항차 98 · 6항차 40. <b>3항차 출고 12/21~29 확정</b>(Master Plan 12/14 · 12/19 포장 착수 · IR Window 잔여분 홍콩 경유 12/23 입고). 지진 보강 미적용으로 <b>BASE 58개 불용재고</b>(숏블라스팅 완료). <b>3항차 출고 12/21~29 확정</b>(Master Plan 12/14 · IR Window 잔여분 홍콩 경유 12/23 입고 · 12/29 출고분 도착 2/27 → Delivery 2/28 여유 1일). On Energy FAT 12/22~23. <b>KTR</b> 480h 12/17 · 720h 12/28 · 1440h 27/01/25 (적/부 판정 불가 → “요구사항 충족” 표현 KTR 내부 협의 12/16). 3항차 FAT 73면 + Partial 31면. <b>외함 용접 각장 미달</b>(기준 3mm · 실제 약 1mm) → 태용 사유 회신 · 양산품 준수 요청. Warrenton 보강 시편 품평회(12/11): Stiffener 모따기 · 용접 필수 여부 확인 필요.</span>
+    <span class="dd" id="bnDd"></span>
+  </div>
+  <div class="bar">
+    <div class="tabs" role="tablist" aria-label="주제" id="tabs"></div>
+    <div class="subtabs" id="subtabs" role="group" aria-label="세부 화면" hidden></div>
+    <div class="tools">
+      <div><span class="lb">보기</span><div class="seg" id="views" role="group" aria-label="보기 방식"></div></div>
+      <div class="pjs-w"><span class="lb">프로젝트</span></div>
+      <div class="pjs" id="pjs" role="group" aria-label="프로젝트 필터"></div>
+    </div>
+  </div>
+  <main id="main"></main>
+  <div class="foot">
+    <span>출처: Master Plan Rev.06 (11/09) · 생산품질일보 11/06 · 11/09 · 11/10 · 11/11 · 11/12 · 11/13 ~ 12/15 · 대홍 8D 개선 대책서 3건 (11/06 제출) · Invoice Tracker (11/12) · PO 원문</span>
+    <span>D-day와 경과일은 페이지를 열 때마다 오늘 기준으로 다시 계산됩니다.</span>
+  </div>
+</div>
+<script>
+(function(){
+'use strict';
+/* ---------- helpers ---------- */
+function D(s){var p=s.split("-");return Date.UTC(+p[0],+p[1]-1,+p[2]);}
+function fmt(ms){var d=new Date(ms),p=function(n){return(n<10?"0":"")+n;};return d.getUTCFullYear()+"-"+p(d.getUTCMonth()+1)+"-"+p(d.getUTCDate());}
+function days(a,b){return Math.round((b-a)/864e5);}
+var _n=new Date(), T=Date.UTC(_n.getFullYear(),_n.getMonth(),_n.getDate());
+function dd(s){return Math.round((D(s)-T)/864e5);}
+function md(s){var p=s.split("-");return (+p[1])+"/"+(p[2]);}
+function mdp(s){var p=s.split("-");return p[1]+"-"+p[2];}
+function ddTxt(s){var n=dd(s);return n>0?("D-"+n):(n===0?"D-DAY":("+"+(-n)+"일"));}
+function fm(n){return Number(n).toLocaleString("en-US");}
+function usd(n){return "$"+fm(n);}
+function $(id){return document.getElementById(id);}
+
+/* ---------- master data ---------- */
+var PN={A9:"Abilene 9",A10:"Abilene 10",C1:"Childress 1",W1:"Warrenton 1",CF:"Coffee",SP:"예비 · 교체",GE:"GoldenEye",EG:"Eagle"};
+var PJ=[["all","전체"],["A9","Abilene 9"],["A10","Abilene 10"],["C1","Childress 1"],["W1","Warrenton 1"],["CF","Coffee"],["GE","GoldenEye"],["EG","Eagle"]];
+var ABBR={"Abilene #9":"A9","Abilene #10":"A10","Childress #1":"C1","Warrenton #1":"W1","Coffee":"CF","Spare":"SP"};
+var TABS=[["rev","매출"],["ov","개요"],["pj","프로젝트"],["fc","포캐스트"],["sch","일정"],["ms","마일스톤"],["cost","비용"],["prod","생산·품질"],["logi","물류·PO"],["risk","이슈"]];
+var REVV=[["ship","대홍전기 출고 기준"],["arr","MPS 도착 기준 (매출 인식)"]];
+var VIEWS=[["area","영역별"],["own","담당별"],["date","일정별"]];
+var TGRP=[["rev","매출 · 포캐스트",["rev","fc"]],["sch","일정 · 마일스톤",["sch","ms"]],["pj","프로젝트",["pj"]],["prod","생산 · 품질",["prod"]],["logi","PO · 물류 · 비용",["logi","cost"]],["risk","이슈",["risk"]]];
+var SUBN={rev:"매출 인식 계획",fc:"포캐스트 (10월 → 12월)",sch:"일정",ms:"마일스톤",logi:"PO · 물류",cost:"비용"};
+function grpOf(t){for(var i=0;i<TGRP.length;i++) if(TGRP[i][2].indexOf(t)>-1) return TGRP[i]; return TGRP[0];}
+var OWN=["ACE","대홍","On Energy"], OK={"ACE":"a","대홍":"d","On Energy":"c"};
+var AREA={sch:["일정",""],ms:["마일스톤","t-ms"],cost:["비용","t-cost"],q:["품질","t-q"],l:["물류","t-l"],risk:["계약·기타","t-l"]};
+
+var SH=[
+ {n:"1항차",q:100,prod:["2026-09-02","2026-10-28"],ship:"2026-10-30",win:"10/26~30",fatD:"2026-10-26",fat:"10/26~30",att:"On Energy · Crusoe",insp:["2026-10-12","2026-10-26"],fat60:2796000,cn:14,st:["good","출고 100/100면 완료 · FAT 후속 대응"],b:[["Abilene #9","B1",10,"2026-12-28","2027-01-03"],["Abilene #9","B2",40,"2026-12-28","2027-01-03"],["Abilene #10","B1",10,"2026-12-28","2027-01-03"],["Abilene #10","B2",40,"2026-12-28","2027-01-03"]]},
+ {n:"2항차",q:104,prod:["2026-10-05","2026-11-23"],ship:"2026-11-30",win:"11/23~30",fatD:"2026-11-26",fat:"11/26~27",att:"On Energy 감독관 · 대홍 실사",insp:["2026-11-10","2026-11-23"],fat60:3376920.6,cn:14,st:["good","출고 104/104면 완료 (11/30) · FAT · 외관검사 100% · FAT 60% 신규 단가 청구"],b:[["Abilene #10","B3",40,"2026-12-28","2027-01-31"],["Abilene #9","B3",40,"2026-12-28","2027-01-31"],["Childress #1","B1",17,"2027-01-25","2027-01-31"],["Coffee","B1",7,"2027-01-19","2027-01-31"]]},
+ {n:"3항차",q:104,prod:["2026-11-04","2026-12-21"],ship:"2026-12-29",win:"12/21~29",fatD:"2026-12-22",fat:"12/22~23 (화·수)",att:"On Energy · Client",insp:["2026-12-07","2026-12-20"],fat60:3370574.4,cn:13,st:["mid","외관검사 104면 · FAT 73면 + Partial 31면 · On Energy FAT 12/22~23 · 출고 12/21~29 확정 (MP 12/14 · IR Window 홍콩 경유 12/23 입고) · 자재 96% · 전장 85%"],b:[["Abilene #10","B4",40,"2027-02-22","2027-02-28"],["Abilene #9","B4",40,"2027-01-25","2027-02-28"],["Childress #1","B2",24,"2027-01-25","2027-02-28"]]},
+ {n:"4항차",q:122,prod:["2026-12-03","2027-01-18"],ship:"2027-01-22",win:"1/18~22",fatD:"2027-01-15",fat:"1/15 (금)",att:"On Energy",insp:["2027-01-04","2027-01-19"],fat60:3949781.4,cn:16,st:["off","자재 63% · 판금 5% · AB B5 80 + W1 37 + 예비 3 (A9 · A10 · Coffee) + 추가 PJT 미정 2 · 1/18~22"],b:[["Warrenton #1","B1",13,"2027-03-22","2027-03-24"],["Warrenton #1","B2",24,"2027-03-22","2027-03-24"],["Abilene #10","B5",40,"2027-03-22","2027-03-28"],["Abilene #9","B5",40,"2027-02-22","2027-03-28"],["Spare","A9 예비",1,"2027-03-22","2027-03-28"],["Spare","A10 예비",1,"2027-03-22","2027-03-28"],["Spare","CF 예비",1,"2027-03-22","2027-03-24"],["Spare","추가 미정",2,"2027-03-22","2027-03-28"]]},
+ {n:"5항차",q:98,prod:["2026-12-30","2027-02-14"],ship:"2027-02-19",win:"2/15~19",fatD:"2027-02-12",fat:"2/12 (금)",att:"On Energy",insp:["2027-01-27","2027-02-16"],fat60:3137038.8,cn:13,st:["off","대기 · 자재 2% · W1 B3 2/17 선출하 · C1 · W1 예비 2면"],b:[["Warrenton #1","B3",24,"2027-04-19","2027-04-23"],["Childress #1","B3",24,"2027-03-22","2027-04-25"],["Childress #1","B4",24,"2027-04-19","2027-04-25"],["Childress #1","B5",24,"2027-04-19","2027-04-25"],["Spare","C1 예비",1,"2027-04-19","2027-04-25"],["Spare","W1 예비",1,"2027-04-19","2027-04-23"]]},
+ {n:"6항차",q:40,prod:["2027-02-10","2027-03-13"],ship:"2027-03-19",win:"3/18~19",fatD:"2027-03-15",fat:"3/15 (월)",att:"On Energy",insp:["2027-03-03","2027-03-15"],fat60:1280424,cn:5,st:["off","대기"],b:[["Warrenton #1","B4",24,"2027-04-19","2027-05-23"],["Warrenton #1","B5",16,"2027-05-17","2027-05-23"]]}
+];
+SH.forEach(function(s){
+  s.m={}; s.order=[];
+  s.b.forEach(function(x){var k=ABBR[x[0]]; if(!(k in s.m)){s.m[k]=0; s.order.push(k);} s.m[k]+=x[2];});
+  s.deadline=Math.min.apply(null,s.b.map(function(x){return D(x[4]);}));
+  s.winStart=Math.min.apply(null,s.b.map(function(x){return D(x[3]);}));
+});
+var SHORT={A9:"A9",A10:"A10",C1:"C1",W1:"W1",CF:"CF"};
+
+var INV=[
+ {k:"A9",n:"Abilene 09",inv:"503-1912-10",po:"PO-000159",d:"2026-05-15",q:170,amt:7922000,dep:396100,sop:1980500,sum:2376600,paid:"2026-10-16"},
+ {k:"A10",n:"Abilene 10",inv:"503-2032-10",po:"PO-000167",d:"2026-05-15",q:170,amt:7922000,dep:396100,sop:1980500,sum:2376600,paid:"2026-10-23"},
+ {k:"C1",n:"Childress 1",inv:"503-2021-10",po:"PO-000175",d:"2026-05-15",q:113,amt:5265800,dep:263290,sop:1316450,sum:1579740,paid:"2026-10-16"},
+ {k:"W1",n:"Warrenton 1",inv:"503-2033-10",po:"PO-000184",d:"2026-05-15",q:101,amt:4706600,dep:235330,sop:1176650,sum:1411980,paid:"2026-10-16"},
+ {k:"CF",n:"Coffee",inv:"503-2113-10",po:"PO-000319",d:"2026-09-08",q:7,amt:326200,dep:16310,sop:81550,sum:97860,paid:"2026-10-16"},
+ {k:"EG",n:"Eagle",inv:"503-2114-10",po:"PO-000213",d:"2026-09-08",q:57,amt:2656200,dep:132810,sop:0,sum:132810,paid:"2026-10-16",sopLater:664050}
+];
+var REM=[
+ {k:"A9",n:"Abilene 09",fat:4753200,ddp:792200},
+ {k:"A10",n:"Abilene 10",fat:4753200,ddp:792200},
+ {k:"C1",n:"Childress 1",fat:3159480,ddp:526580},
+ {k:"W1",n:"Warrenton 1",fat:2823960,ddp:470660},
+ {k:"CF",n:"Coffee",fat:195720,ddp:32620},
+ {k:"EG",n:"Eagle",fat:1593720,ddp:265620}
+];
+
+/* ---------- action / issue items (drive 담당별 · 일정별 views) ---------- */
+var A9_10=["A9","A10"];
+var ITEMS=[
+ {t:["sch","prod"],a:"sch",o:"대홍",d:"2026-10-21",x:"IP55 방진 시험 입회 (KOMERI 울산) · 일보 품질란은 10/22로 표기, 확인 필요",s:"prog",p:["A9","A10"]},
+ {t:["sch","prod"],a:"sch",o:"대홍",d:"2026-10-23",x:"IP55 방수 시험 입회 (KOMERI 울산)",s:"open",p:["A9","A10"]},
+ {t:["sch","prod"],a:"sch",o:"대홍",d:"2026-10-26",x:"1항차 출고 100/100면 완료 (10/26~30, 10/30 20면) · 출하 레포트 제출",s:"done",p:["A9","A10"],k:1},
+ {t:["sch","prod"],a:"sch",o:"On Energy",d:"2026-10-26",x:"1항차 FAT 10/26~30 (4면) 종료 · Crusoe 10/28 화상 참관 · FAT Comment 대응 중 (46주차 11/09~15까지)",s:"prog",p:["A9","A10"],k:1},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2026-10-29",x:"Remain Audit 실시 (검사자 Eduardo Hisatugo) · Audit Comment 대응 중",s:"prog"},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2026-11-26",x:"2항차 FAT: 일정 미확정(11/16) → On Energy 감독관(한국인) 11/26~27 대홍 실사 및 FAT 실시 (11/27 일보)",s:"done",p:["A9","A10","C1","CF"],k:1},
+ {t:["sch","prod","logi"],a:"sch",o:"대홍",d:"2026-11-30",x:"2항차 104면 전량 출고 완료: 11/23~27 87면 (A9 101~140 · A10 141~180 중 37 · C1 181~190) + 11/30 17면 (A10 162 · 163 · 171 · C1 191~197 · Coffee 198~204) · FAT 104/104 · 외관검사 104면 완료 (계획 11/27 대비 3일 지연) (11/30 일보)",s:"done",p:["A9","A10","C1","CF"],k:1},
+ {t:["sch","prod","risk"],a:"sch",o:"대홍",d:"2026-12-29",x:"3항차 104면 (A9 40 · A10 40 · C1 24): 출고 <b>12/21~29 확정</b>(MP 12/14: 12/21 A9 20 · 12/22 A10 24 · 12/24 A9 8 · 12/28 A9 12 + A10 12 · 12/29 A10 4 + C1 24 · 포장 12/19~) · IR Window 잔여분 영국 → 홍콩 경유 · 입고 12/15 → 12/18 → 12/23 예상 · 집중 조립 인력 확보 · 백 판넬 선작업 · 12/29 출고 시 + 60일 = 2/27로 Delivery 2/28 대비 여유 1일 · On Energy FAT 12/22~23 · 외관검사 104면 완료 · FAT 73면 + Partial FAT 31면 · 외함 110/117면(11/29) · Master Plan 11/30 진척 자재 84% · 판금 95% · BUS 60% · 핀배선 54% · 전장 23% · 판금물 제작 완료(11/25) · 3항차 외관(용접·도장) 검사 49주차 · 외부 케이블 결선 토크 UL 라벨 Rev.24 12/8 입고 · 출고 12/21~24 (12/11 일보)",s:"prog",p:["A9","A10","C1"],k:1},
+ {t:["sch","logi"],a:"sch",o:"대홍",d:"2027-01-22",x:"4항차 117면: Warrenton 1 B2 24면 1/18~19 · B1 13면 1/20 (12/07 이동) + Abilene 9 · 10 B5 80면 1/19~22 출고 · Delivery 3/24 · 3/28 (Master Plan 11/30 · EST 11/27의 B5 보관안 대체)",s:"open",p:["A9","A10","W1"],k:1},
+ {t:["cost","prod","risk"],a:"cost",o:"ACE",d:"",x:"추가 PO 7대 (예비 5: Coffee · A9 · A10 · C1 · W1 각 1 + Coffee 교체 2) — 대홍 PO 미발주 → 대홍에 발주 필요 · 운송비 업데이트",s:"risk",k:1},
+ {t:["logi"],a:"l",o:"On Energy",d:"",x:"Coffee 교체 2대 인도지 미확정 (Texas) → 주소 확인 후 운송비 업데이트",s:"open",p:["CF"]},
+ {t:["ms","cost"],a:"ms",o:"ACE",d:"2026-11-30",x:"2항차 104대 FAT 60% 청구 (On Energy) — 감독관 FAT 11/26~27 실시 · 11/30 출고 완료 후",s:"open",p:["A9","A10","C1","CF"],k:1},
+ {t:["sch","logi"],a:"l",o:"ACE",d:"2026-11-12",x:"1항차 운송 내역: Abilene 9 2면 항공 (KJ242, 11/01, B/L 99436189510) · 해상 98면 MAERSK SALTORO 643E (B/L 279415278: AB9 48 + AB10 8 · B/L 279349770: AB10 42 + SPD 1)",s:"done",p:["A9","A10"]},
+ {t:["sch","logi","risk"],a:"sch",o:"ACE",d:"2026-12-08",x:"Warrenton 1 B1 13면 4항차 출고 확정 (12/07 일보): 3항차 117 → 104면 · 4항차 104 → 117면 (W1 B1 13 + B2 24 + AB B5 80) · W1 B1 1/20 출고 · Delivery 3/24 가정 · 보강부 도장 시편 12/11 준비",s:"done",p:["W1"],k:1},
+ {t:["risk","cost"],a:"risk",o:"대홍",d:"",x:"Warrenton 구조변경: W1 13면만 4항차 연기 확정(12/07) · Warrenton 외 프로젝트(Childress · Coffee 등)는 지진 보강 미적용 확정(12/08) · 기 제작 BASE 재고 재정리 공유 → 숏블라스팅 완료 BASE 58개 불용재고 (비용 귀속 협의 필요) · 구조 변경 추가 비용은 별도 협의 (12/09 일보)",s:"risk",p:["W1","C1","CF"],k:1},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"2026-11-26",x:"SIA 구조보강안(11/25) 대홍 검토 요청: Stiffener 3mm 32개(40mm gap 발생 · 설계 변경 확인) · 추가 Bolt Class 8.8 · Gusset 4.0mm · Fan Cover 2개 3.77mm",s:"prog",p:["W1"]},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2026-12-14",x:"3항차 FAT (월) → 출고 12/17~24 · 104면 (A9 40 · A10 40 · C1 24)",s:"open",p:["A9","A10","C1"]},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2027-01-15",x:"4항차 FAT (금) → 출고 1/18~20 · 40면 (W1 37 · Coffee 예비 1 · 교체 2)",s:"open",p:["W1","CF"]},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2027-02-12",x:"5항차 FAT (금) → 출고 2/15~19 · 98면 (W1 24 · C1 72 · 예비 2)",s:"open",p:["C1","W1"]},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2027-03-15",x:"6항차 FAT (월) → 출고 3/18~19 · 40면",s:"open",p:["W1"]},
+ {t:["sch","logi"],a:"l",o:"ACE",d:"2026-11-12",x:"1항차 출항 11/12 16:00 부산신항 (MAERSK SALTORO 643E, 11/11 선적) · 계획(11/04)보다 8일 늦음 · HBL HDLCS0050023 (503-1912) / HDLCS0050025 (503-2032) · Surrender B/L · CLP 고객 송부",s:"done",p:["A9","A10"],k:1},
+ {t:["sch","logi"],a:"l",o:"ACE",d:"2026-12-06",x:"1항차 Houston Bay Port 입항 예정 12/06 07:00 (MAERSK SALTORO 643E) → 통관 · MPS 인도 (Abilene 9 Lewisville 2 · Abilene 10 McKinney)",s:"open",p:["A9","A10"],k:1},
+ {t:["sch","logi"],a:"sch",o:"ACE",d:"2026-12-29",x:"1항차 도착 예정 12/28~29: 출고 10/26~30 + 60일 = 12/25~29 · 실제 출항(ATD) 11/12 + 46일 = 12/28 · 기한 1/3까지 5~6일 · 지연 없으면 약 7일 빨리 도착 (포워더 위인정 11/13 확인) · Houston 입항 12/06",s:"open",k:1,p:["A9","A10"]},
+ {t:["sch","ms"],a:"sch",o:"대홍",d:"2026-11-04",x:"3항차 생산 착수 · SPD 428EA 결론 필요",s:"open",p:["A9","A10","C1","W1"]},
+ {t:["sch","prod"],a:"sch",o:"ACE",d:"2026-10-20",x:"출고 서류 미팅 완료 (Shipping Mark·출고증·인수증)",s:"done"},
+ {t:["sch","prod"],a:"sch",o:"대홍",d:"2026-11-13",x:"2항차 샘플 부품 합동 검사(11/4) · Pilot Light(Green) 11/13 입고",s:"done",p:["A9","A10","C1","CF"]},
+ {t:["prod","cost"],a:"q",o:"ACE",d:"2026-11-05",x:"Prototype 4면 개보수 · 양산품 비교 완료(11/4) · 최종 도면 Rev.22 적용 시 20가지 변경, 대부분 신규제작·부품 교체 필요 · 비교 자료 Reporting ~11/05 → 고객 전달 · 요구 사양 확인 (11/04 일보)",s:"prog",p:["A9","A10"],k:1},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"2026-11-05",x:"1항차 고객 클레임 3건 (북미 인수 현장, 각 1EA, 귀책 대홍): ① 하부 내부 용접 불량 11/04 (S/N ACE-DCC-A-001) ② UL 명판 탈락 11/05 ③ 하부 스타와셔 이물 11/05 → 8D 개선 대책서 3건(국·영문) 11/06 제출 · 대책회의 11/06 (대홍·외함 제작업체) · 고객 현장 조치 Work Procedure 11/09 제출 · 공정·검사 개선 11/05~ 적용",s:"prog",p:["A9","A10"],k:1},
+ {t:["sch","prod","logi"],a:"sch",o:"On Energy",d:"2026-11-16",x:"고객 긴급 2면 항공 운송: 고객 요청으로 취소(11/16)",s:"done"},
+ {t:["sch","prod"],a:"sch",o:"On Energy",d:"",x:"추가 3면: 2항차 출고 취소 결정(11/20) · 총 564면 유지 · 프로젝트명 · 출고일 확인 대기",s:"open",k:1},
+ {t:["sch","prod"],a:"sch",o:"On Energy",d:"2026-11-11",x:"2항차(11월) 3면 추가 생산 → 대홍 생산·출고 가능 회신(11/9) · 고객 최종 컨펌 확인(11/11) · 대상 PJT·면수 반영 위해 PO/배치 확인 필요",s:"done",k:1},
+ {t:["sch","prod"],a:"sch",o:"대홍",d:"2026-11-26",x:"거래소 대홍전기 방문 11/26 11:30 · 준비 완료: 협력사 현판 부착(11/20) · 리허설 · 스크립트 수정 제출 · 현장 제품 배치 · 회의 테이블 · 안전보호구 · 식당 예약 (방문 결과는 일보에 없음)",s:"prog",k:1},
+ {t:["sch","prod"],a:"sch",o:"대홍",d:"2026-11-10",x:"ACE–대홍 주간회의 (현안 점검) · 주간 Master Plan 업데이트·공유 시작 — 출고 계획/실적 구분, 출고 제품 Serial Number 기재",s:"done"},
+ {t:["logi"],a:"l",o:"대홍",d:"2026-11-09",x:"출고 일정표 양식 보완: 계획·실적 구분 관리 · PJT별 · Batch별 · 개별 판넬 넘버 기록",s:"done"},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"",x:"클레임 납품품 처리: 현장 조치 Work Procedure(11/09 제출) 고객 승인·현장 적용 확인 · 용접 불량품 처리 범위 PM–고객 협의 · UL 명판 재부착 · 스타와셔 제거",s:"open",p:["A9","A10"],k:1},
+ {t:["prod"],a:"q",o:"대홍",d:"",x:"8D 유효성 검증: 개선 후 최초 3개 LOT 전수 확인 (용접 결함 · 명판 들뜸·탈락 · 금속 이물 0건, 기록 누락 0건) · 체크시트에 용접 누락(7번)·명판 안정화·하부 이물 검사 항목 추가",s:"open"},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-11-05",x:"8D 재발방지 교육: 용접 작업지도서 작업자·검사원 교육 11/05 실시 · 명판 부착·이물 관리 교육 예정",s:"prog"},
+ {t:["ms","cost"],a:"ms",o:"On Energy",d:"2026-10-16",x:"입금 5건 $5,598,990 (청구액의 70.2%)",s:"done",p:["A9","C1","W1","CF","EG"]},
+ {t:["ms","cost"],a:"ms",o:"On Energy",d:"2026-10-22",x:"Abilene 10 입금 완료 $2,376,600 → 9/21 청구분 6건 $7,975,590 전액 입금",s:"done",p:["A10"]},
+ {t:["ms","cost"],a:"ms",o:"On Energy",d:"2026-12-13",x:"1항차 FAT 60% 입금 기한 (Abilene 9 · 10 각 $1,398,000, 11/12 청구 Net 30)",s:"open",p:["A9","A10"],k:1},
+ {t:["ms","cost"],a:"ms",o:"ACE",d:"2026-11-12",x:"1항차 FAT 60% $2,796,000 청구 완료 (11/12) · Invoice 503-1912-11 (Abilene 9) · 503-2032-11 (Abilene 10) · 각 50면 × 현행 단가 $46,600",s:"done",k:1},
+ {t:["ms"],a:"ms",o:"ACE",d:"2026-12-15",x:"GoldenEye SOP 30% $1,621,680 청구 완료 (Invoice 503-2117-10 · 기한 1/14 · 기존 단가 기준)",s:"done",p:["GE"]},
+ {t:["ms"],a:"ms",o:"ACE",d:"2026-12-15",x:"Eagle SOP 25% $664,050 청구 완료 (Invoice 503-2114-11 · 기한 1/14 · 기존 단가 기준)",s:"done",p:["EG"]},
+ {t:["ms"],a:"ms",o:"대홍",d:"2026-09-03",x:"1항차 생산 착수 (SOP 기준일)",s:"done",p:["A9","A10"]},
+ {t:["ms","prod"],a:"ms",o:"대홍",d:"2026-10-10",x:"1항차 판금 완료 (계획 10/02, 8일 지연)",s:"done",p:["A9","A10"]},
+ {t:["ms","prod"],a:"ms",o:"대홍",d:"2026-10-09",x:"1항차 완성품조립 종료 계획 · 전장조립 100% 완료 (10/30 일보)",s:"done",p:["A9","A10"]},
+ {t:["ms","prod"],a:"ms",o:"대홍",d:"2026-11-07",x:"2항차 판금 완료 11/07 (Rev.06 계획 11/05, Rev.05 계획 10/23) · BUS 완료 11/02 · 외함조립 104/104면",s:"done",p:["A9","A10","C1","CF"],k:1},
+ {t:["ms"],a:"ms",o:"대홍",d:"2026-12-03",x:"4·5·6항차 생산 착수 12/03 · 12/30 · 2/10",s:"open"},
+ {t:["ms"],a:"ms",o:"On Energy",d:"2027-01-03",x:"1항차 납품 완료 기한 (출고 +60일 기준 여유 5일)",s:"open",p:["A9","A10"]},
+ {t:["ms","logi","risk"],a:"ms",o:"ACE",d:"2026-12-10",x:"GoldenEye 릴리스를 A-2 마일스톤에 편입 · deadline = 개시 −180일",s:"open",p:["GE"],k:1},
+ {t:["sch","ms"],a:"sch",o:"On Energy",d:"2026-12-15",x:"GoldenEye 릴리스 기한 · 취소수수료 면제 종료",s:"open",p:["GE"],k:1},
+ {t:["ms"],a:"ms",o:"On Energy",d:"2027-03-26",x:"GoldenEye FAT (Eagle PO 동일 날짜는 오기 가능성)",s:"open",p:["GE","EG"]},
+ {t:["cost"],a:"cost",o:"ACE",d:"2026-11-04",x:"차액 정산 원칙: 3rd MS는 현행 PO 금액으로 청구, 변경 PO 수령 후 단가 차액의 90%(MS 1~3)를 별도 인보이스 — 11/12 Ibeth 합의 · 변경 PO 수령 대기",s:"prog",k:1},
+ {t:["cost"],a:"cost",o:"ACE",d:"",x:"재견적: 변경 전후 차액 × 554면 구조로 제출",s:"open"},
+ {t:["cost","risk"],a:"cost",o:"ACE",d:"",x:"Mike 후속 메일에 정산 원칙 한 줄 포함",s:"open"},
+ {t:["cost"],a:"cost",o:"ACE",d:"2026-11-04",x:"SPD 428EA(4·5·6항차) 재견적 포함 여부 결정",s:"open"},
+ {t:["cost","prod"],a:"cost",o:"ACE",d:"",x:"설계 변경 3건 561면 적용 범위·비용",s:"open",k:1},
+ {t:["cost"],a:"cost",o:"ACE",d:"2026-11-05",x:"Prototype 4면 개보수 범위·비용 (Rev.22 20가지 변경, 대부분 신규제작) — 부담 주체 미정",s:"open",p:["A9","A10"]},
+ {t:["cost","logi"],a:"cost",o:"ACE",d:"",x:"1항차 항공운송 2면 (EPB 접점 교체 후 출고 완료) — 운임 부담 (DDP, 면당 중량 미확인)",s:"risk",p:["A9","A10"],k:1},
+ {t:["cost","prod"],a:"cost",o:"ACE",d:"",x:"도장 요구 ⑦ 연장 보증 범위 · 경영진 결정",s:"open"},
+ {t:["cost"],a:"cost",o:"ACE",d:"",x:"MSA 16.5 취소수수료 요율 확인",s:"open",p:["GE","EG"]},
+ {t:["cost","logi"],a:"cost",o:"ACE",d:"",x:"물류 견적 재산출 · 마진 상세 (물류팀 차주 공유)",s:"open"},
+ {t:["cost","prod"],a:"cost",o:"ACE",d:"",x:"FUSE 추가 입고 96EA(보충 12 + Coffee 84) 차수 결정",s:"open",p:["CF"]},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-10-21",x:"24V MCB 스펙 불일치: 고객 협의 완료, 4A 기준으로 출하 진행",s:"prog",p:["A9","A10"],k:1},
+ {t:["prod"],a:"q",o:"ACE",d:"2026-10-21",x:"MCB 오입고 재발방지 대책회의 실시 (ACE–대홍, 10/21 일보)",s:"done",p:["A9","A10"]},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"",x:"4A 기준 UL 인증서류 · Rev.20 도면 업데이트 (임준영 차장 요청)",s:"open",k:1},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"2026-10-22",x:"① 현재 생산·완성품 24V MCB 전수 확인 (C60BPR-D / 4A 기록) · 10/22 Major Component List 전수 조사",s:"prog",k:1},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"",x:"② 입고검사 강화: 발주서·BOM vs 입고품 Maker·Model·Rating",s:"open"},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"",x:"③ 생산·FAT Check Sheet에 Critical Component 대조 항목 추가",s:"open"},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"",x:"④ 변경관리: 최신 Revision 현장 적용 확인, 차이는 즉시 공유",s:"open"},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-11-30",x:"외함조립 누계 314면 (계획 327 · 96%) · 3항차 외함 110/117면 · 전장조립 누계 204면 (계획 204 · 100%) · 총 생산 564면 (561 + 3) (11/30 일보)",s:"prog"},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-10-30",x:"SPD 690개 수출 포장 후 출고 완료 (미국 배송) · 수출 포장 절차서 보완 완료 · 제습제 TDS 제출",s:"done",p:["A9","A10"]},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-11-17",x:"EPB 부적합 조치: 금도금 접점(ZBE-1016 · 1026) 11/17 입고 · 입고검사 이상 없음 · 2항차 전량 교체 완료(11/23) · 1항차용 미국 배송: 12/1 DHL 발송 → 12/2 도착 완료 (12/04 일보)",s:"done",p:["A9","A10"],k:1},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-10-22",x:"열차단판 조립 진행 · 케이블 타이 서포터 10/22 입고·조립 착수",s:"prog",p:["A9","A10"]},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"2026-10-22",x:"대홍전기 개선 요청 회의 (ACE 생산본부장 주관): 생산·품질 개선, 인원 충원 계획, 신규 사외 조립장 환경·전담 관리자, MCB 오입고 개선방안",s:"done",k:1},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-10-23",x:"UL 스티커 입고 예정 (오후) · 공장심사 시점엔 미부착",s:"open",p:["A9","A10"]},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-10-20",x:"IR WINDOW 40면분 입고 완료 (65면분은 10/08)",s:"done",p:["A9","A10"]},
+ {t:["prod","risk","logi"],a:"risk",o:"On Energy",d:"",x:"Warrenton PJT 구조보강(지진해석): 3항차 적용 요청 → 12/8 도면 배포 확정 시 1/20(4항차) 출고 가능 · 보강부(Frame 바닥) Stiffener로 협소구역 발생 → 분체도장 도막 형성 난해 · 프레임 시편 분체도장 · 액상 도료 도막 확인 및 생산 용이한 설계 개선 요청 · 도장 품질 테스트 분체도장 시편 12/11 준비 예정 · 3항차 판금 완료 · 4항차 펀칭 60% · Base 일부 숏블라스팅 · 도장 완료(12/2 확인) (12/04 일보)",s:"risk",p:["W1"],k:1},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"2026-12-02",x:"외함 용접 · 도장 불량 방문 조사: 외함 제작업체 태용엔지니어링 12/2 방문 실시 · 결과 공유 대기 (12/03 일보)",s:"prog",k:1},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-12-01",x:"Schneider Fuse 288개 12/1 입고 · Eaton Fuse 800개 12/8 입고 완료 (12/08 일보)",s:"done"},
+ {t:["prod","logi","risk"],a:"q",o:"대홍",d:"2026-11-25",x:"외부 케이블 결선 토크 UL 라벨 Rev.24: 3항차 적용 긴급 발주 완료(11/25) · 12/8 입고 확인 (12/08 일보)",s:"done",p:["A9","A10","C1"]},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-11-30",x:"도장 Retouch Procedure & 조치 결과 Report 11/30 제출 완료 · 최신 DC Cabinet 중량 계근 49주차 확인 예정 (12/03 일보)",s:"prog"},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"2026-12-11",x:"Warrenton 지진 보강 구조 도장 품질 테스트: 프레임 시편 분체도장 · 액상 도료 도막 확인 · 시편 품평회 실시(12/11) · Inner side upper channel Frame 시편 2개 도막 측정 Report 완료 · Stiffener 모따기 적용 및 해당부 용접 필수 여부 확인 필요(용접 · 도장 품질 직결) → 시편 결과 정리 후 양산 적용 검토 (12/11 일보)",s:"prog",p:["W1"],k:1},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"2026-12-07",x:"DC Fuse 애자 다이 도막 크랙: 체결 후 크랙 발생분 + 미체결분 전량 교체 완료 (12/07 일보)",s:"done"},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"2026-12-07",x:"Eaton DC Fuse 고장품 보수 요청: Fuse Striker 돌출 1개 확인 · 대리점 반출 완료(12/11) (12/11 일보)",s:"prog"},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-12-07",x:"2항차 출고분 Report 제출: FAT Procedure · 도금 성적서 · Modbus Test 사진 (12/07 일보)",s:"done",p:["A9","A10","C1","CF"]},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"",x:"용접 · 도장 NCR 대응: 8D Report 1차 제출(12/9) → 김형우 감독관 미팅(12/10) → Comment 반영해 재작성 · 2차 12/16 제출 예정 · 출장은 고객 요청 시 대응 (12/15 일보)",s:"prog",k:1},
+ {t:["prod"],a:"q",o:"ACE",d:"2026-12-07",x:"ACE 품질 인원 충원: 문정환 차장 대홍 상주 · 업무 교육 (12/07 일보)",s:"done"},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"2026-12-11",x:"태용엔지니어링 · 대홍 공정/품질 미팅(12/11): 외함 용접 각장 기준 3mm인데 실제 약 1mm로 미달 → 태용 사유 확인 후 회신 · 양산품 각장 준수 요청 · 외함 검사 Comment(용접 Spatter · 핀홀 다발) 공유 (12/11 일보)",s:"risk",k:1},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-12-10",x:"Prototype DC Cabinet 통전 테스트 완료 · 결과 전기개발팀 전달(12/10) · Fuse 교체 수량 확정되면 PR 발행 요청 (12/15 일보)",s:"done"},
+ {t:["prod","sch"],a:"sch",o:"대홍",d:"2026-12-15",x:"Master Plan 12/14 수량 현황: 기존 계약 561 + Spare 5(PO 발행 12/15 · Coffee 자재 · 제작 완료 · Warrenton DC Fuse 발주 필요) = 566 · 추가 PJT 미정 2(자재 · 제작 완료) · V2.1 시험용 2(DC Fuse 발주 필요) = 570 · Lab용 신규 4(DC Fuse 발주 필요) = 총 574면",s:"prog",k:1},
+ {t:["risk","sch"],a:"risk",o:"On Energy",d:"2026-12-18",x:"FEOC 규정 대응: Fuse · Sensor · Aux breaker 중국산 → 대체 소싱 검토 (Sam L / Jay, 12/18) · 단가 · 일정 영향 가능 (Dec26 ACE Update)",s:"risk",k:1},
+ {t:["cost","risk"],a:"cost",o:"ACE",d:"",x:"Eagle · GoldenEye 단가: 온에너지 가격표 본품 $44,637 + 관세 $6,905 + 운임 TBD (현 PO $46,600) → 운임 $1,809 가정 시 $53,351 · 합계 약 +$1.17M · CO 필요 (Dec26 ACE Update)",s:"open",p:["EG","GE"],k:1},
+ {t:["sch"],a:"sch",o:"On Energy",d:"2026-12-18",x:"온에너지 Action Item: V2 · V3 전환 시점(12/10) · V2 Re-rate · 구조 Re-rate · MSA(12/18, Sam L / Val Lee) (Dec26 ACE Update)",s:"open"},
+ {t:["prod","sch"],a:"sch",o:"대홍",d:"2026-12-08",x:"Master Plan Rev.7(12/08) 총 568면 = 기존 561 + 추가 7: 4항차 122면(A9 · A10 · Coffee spare 각 1 + 추가 PJT 미정 2) · 5항차 98면(Childress · Warrenton spare 각 1). 별도: V2.1 시험용 2면(Childress 선 사용) · Lab용 신규 4면(확정 아님). ※ 우리 PO는 Coffee 교체 2면 — Rev.7 '추가 PJT 미정 2'와 같은 건인지 확인 필요",s:"prog",k:1},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-11-30",x:"11/26 출고 20면 열쇠 동봉 누락 → 11/30 출고분 191번 Cabinet에 동봉·고박 · 해외사업팀 통해 고객 연락 요청",s:"prog",p:["A10","C1"]},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-11-19",x:"UL 명판 탈락 대책: 명판 11/13 입고 · 부착력 테스트(11/16~17, 테이프 + 실리콘 시편 6개) · 실리콘 Dowsil LDC 7091 입고검사 · 도포 작업 방법 확정 → 2항차 적용",s:"done"},
+ {t:["prod","logi"],a:"q",o:"대홍",d:"2026-12-07",x:"Eaton Fuse 800개 12/8 입고 완료 · 최신 DC Cabinet 중량 계근",s:"prog"},
+ {t:["prod"],a:"q",o:"대홍",d:"2026-11-18",x:"DC Fuse 교체 매뉴얼 작성 · 고객 전달",s:"done"},
+ {t:["prod","risk"],a:"q",o:"ACE",d:"2026-12-17",x:"KTR 도장 내구성 시험: C3H 480h 결과 부적합 (스크라이브 부식 기준 1.5mm · 박리 Dolly Test) → AkzoNobel이 시험 문제 제기 · 일정 변경: 480h 12/16 → 12/17 · 720h 12/23 → 12/28 · 1440h 2027-01-22 → 01-25 · 보고서형 Report: 적/부 판정 불가 → “요구사항 충족함” 표현 가능 여부 KTR 내부 협의(12/16) · 건당 약 600만 원 (12/15 일보)",s:"risk",k:1},
+ {t:["prod","logi"],a:"q",o:"ACE",d:"2026-10-30",x:"Schneider DC Fuse 168개 첫 입고 · 수입검사 입회, 바코드 정보 확인 (10/30 일보)",s:"done"},
+ {t:["prod","risk"],a:"q",o:"대홍",d:"2026-11-06",x:"자재 오입고 방지: 전담 검사자 1명 · 라인검사 2명 추가 배치 현장 확인(11/4) · 입고검사성적서 전수 검사 ~11/06",s:"prog",p:["A9","A10"],k:1},
+ {t:["prod"],a:"q",o:"ACE",d:"",x:"도장 11개 요구 회신 (ISO 12944-5)",s:"risk",k:1},
+ {t:["prod"],a:"q",o:"ACE",d:"",x:"⑪ 도장 수행 장소 사실 확인 (대홍 설비 또는 외주)",s:"open"},
+ {t:["prod"],a:"q",o:"ACE",d:"",x:"AkzoNobel TDS/PDS 확보 (AL109K · MA10DK)",s:"open"},
+ {t:["prod"],a:"q",o:"ACE",d:"",x:"FAT 비대상 96면 검사 기준 · Check Sheet 사전 승인",s:"open"},
+ {t:["prod"],a:"q",o:"ACE",d:"",x:"승인된 ABB 480V 차단기가 지연 MCCB 대체인지 확인",s:"open"},
+ {t:["prod"],a:"q",o:"대홍",d:"",x:"MCCB·SPD·FAN 입고 확인 (품목표는 9/14 기준)",s:"open",p:["A9","A10"]},
+ {t:["prod"],a:"q",o:"대홍",d:"",x:"설계 생산배포 0% 표기 확인 (기입 누락 추정)",s:"open"},
+ {t:["logi"],a:"l",o:"ACE",d:"",x:"변경 주소 기준 리드타임 재산출 (30~33일 유지 여부)",s:"open"},
+ {t:["logi"],a:"l",o:"ACE",d:"2026-12-27",x:"제품 손상 대응 절차 확정 (통보 시한·검수·사진)",s:"open"},
+ {t:["logi"],a:"l",o:"ACE",d:"",x:"DC Cabinet 면당 중량 (53′ 밴 상한 5,500 lb/면)",s:"open"},
+ {t:["logi"],a:"l",o:"대홍",d:"2026-10-26",x:"출고 차량 배차 Scope (DDP 공장 구간 부담 주체)",s:"open"},
+ {t:["logi"],a:"l",o:"ACE",d:"",x:"Coffee 인도지 Douglas, GA — 별건 견적 · 컨테이너 분리",s:"open",p:["CF"]},
+ {t:["logi"],a:"l",o:"On Energy",d:"",x:"Coffee 7면 조기 도착(약 3개월) MPS 보관 수용",s:"open",p:["CF"]},
+ {t:["logi"],a:"l",o:"On Energy",d:"",x:"GoldenEye SHIP TO ‘TBD-Texas’ 확정",s:"open",p:["GE"]},
+ {t:["logi"],a:"l",o:"대홍",d:"2027-06-04",x:"GoldenEye B1 출고 (6/5 토 → 직전 금요일)",s:"open",p:["GE"]},
+ {t:["sch","logi"],a:"sch",o:"ACE",d:"2026-12-11",x:"GoldenEye · Eagle 대홍 출고일 정정 (12/11): Delivery Date − 6주 → − 67일(운송 60일 + 여유 7일) · 7개 배치 모두 24~33일 앞당김 · GoldenEye B1 6/04 → 5/11 · Eagle B1 11/05 → 10/12 · Eagle B3는 연말 휴무 회피로 12/17 · 대홍 마스터플랜 반영 요청 필요",s:"done",p:["GE","EG"]},
+ {t:["logi"],a:"l",o:"대홍",d:"2027-10-12",x:"Eagle B1 출고 10/12 (Delivery Date 12/18 − 운송 60일 − 여유 7일 · 12/11 정정: 기존 11/05는 Delivery − 6주라 도착이 기한보다 17일 늦음)",s:"open",p:["EG"]},
+ {t:["logi"],a:"l",o:"대홍",d:"",x:"컨테이너 71 → 73대 (목적지 분리 시 +2)",s:"open"},
+ {t:["logi","risk"],a:"l",o:"ACE",d:"",x:"Kati #2 신규 건 수량·납기·사양 수령",s:"open"},
+ {t:["risk"],a:"risk",o:"ACE",d:"",x:"배치 수량 기준 통일 (납기표 vs 대홍 생산계획)",s:"open",p:["C1","W1"]},
+ {t:["risk"],a:"risk",o:"ACE",d:"",x:"Coffee 납기: PO(1/19~2/12) vs 출고일정표(1/31) 분리",s:"open",p:["CF"]},
+ {t:["risk"],a:"risk",o:"대홍",d:"",x:"Warrenton 선행분 Delivery on Site 2026-02-22 → 2027-02-22 정정 (Master Plan 11/30: W1 B1 3항차 · 2/22)",s:"done",p:["W1"]},
+ {t:["risk"],a:"risk",o:"On Energy",d:"",x:"Mike 리드타임·캐파 예약 파라미터 회신 대기",s:"open"},
+ {t:["risk"],a:"risk",o:"ACE",d:"",x:"회신 문구 ‘transit: up to 60 days’ 로 표기",s:"open"},
+ {t:["risk"],a:"risk",o:"On Energy",d:"",x:"Start Delivery Date 를 관리 대상으로 보는지 (232면)",s:"open"},
+ {t:["risk"],a:"risk",o:"ACE",d:"",x:"Eagle PO FAT 날짜 2027-03-26 복사 오기 확인",s:"open",p:["EG"]}
+];
+var STAT={done:["good","완료"],prog:["mid","진행"],risk:["bad","위험"],open:["off","대기"]};
+var DAILY=[
+ ["1항차","2026-10-26","Abilene 9 16",16,16],["","2026-10-27","Abilene 9 24",24,40],["","2026-10-28","Abilene 9 10 · Abilene 10 6",16,56],["","2026-10-29","Abilene 10 24",24,80],["","2026-10-30","Abilene 10 20",20,100],
+ ["2항차","2026-11-23","Abilene 9 16",16,16],["","2026-11-24","Abilene 9 24",24,40],["","2026-11-25","Abilene 10 16",16,56],["","2026-11-26","Abilene 10 21",21,77],["","2026-11-27","Childress 1 10",10,87],["","2026-11-30","Abilene 10 3 · Childress 1 7 · Coffee 7",17,104],
+ ["3항차","2026-12-21","Abilene 9 20 (238~257)",20,20],["","2026-12-22","Abilene 10 24 (258~281)",24,44],["","2026-12-24","Abilene 9 8 (218~225)",8,52],["","2026-12-28","Abilene 9 12 · Abilene 10 12",24,76],["","2026-12-29","Abilene 10 4 · Childress 1 24",28,104],
+ ["4항차","2027-01-18","Abilene 9 24",24,24],["","2027-01-19","Abilene 9 16 · Abilene 10 8",24,48],["","2027-01-20","Abilene 10 24",24,72],["","2027-01-21","Abilene 10 8 · Warrenton 1 13 · 예비 3 (A9 · A10 · Coffee)",24,96],["","2027-01-22","Warrenton 1 24 · 추가 PJT 미정 2",26,122],
+ ["5항차","2027-02-15","Warrenton 1 16",16,16],["","2027-02-16","Warrenton 1 8 · Childress 1 16",24,40],["","2027-02-17","Childress 1 16",16,56],["","2027-02-18","Childress 1 24",24,80],["","2027-02-19","Childress 1 16 · C1 · W1 예비 2",18,98],
+ ["6항차","2027-03-18","Warrenton 1 16",16,16],["","2027-03-19","Warrenton 1 24",24,40]
+];
+var state={pr:"new",tab:"rev",ru:"qty",rt:"ship",rv:"arr",view:"area",proj:"all",tr:"ship",slip:0,cd:"2026-11-23"};
+
+/* ---------- small builders ---------- */
+function pv(it){return state.proj==="all"||!it.p||!it.p.length||it.p.indexOf(state.proj)>-1;}
+function shHas(s){return state.proj==="all"||s.m[state.proj]>0;}
+function shQ(s){return state.proj==="all"?s.q:(s.m[state.proj]||0);}
+/* 운송 기준: ship = 대홍전기 출고일 +60일 · sail = 출항일(출고 다음 주 수요일) +53일 */
+/* 포워더 기준 (위인정 11/13): 출고 +60일 = Stuffing·CY 7 + 출항 전 지연 5~7 + 해상 30 + 도착·하역 지연 7 + Transloading·delivery 7~9
+   계획 출항일(ETD) +53일 = Stuffing 7일 제외 · 실제 출항일(ATD) +46일 = Stuffing 7일 + 출항 전 지연 5~7일 제외 · 지연이 없으면 약 7일 빨리 도착 */
+function arrOf(t,m){if(m!=="sail") return t+60*864e5; var a=actSail(t); return a?D(a[2])+46*864e5:sail(t)+53*864e5;}
+function trTxt(m){return m==="sail"?"출항 +53일 · 실제 출항 +46일":"출고 +60일";}
+function arrive(s){return arrOf(D(s.ship),state.tr);}
+/* 여유 = 배치별 (자기 마지막 출고일 → 도착) vs 배치 납기 중 최소 — Warrenton 1 선출하 반영 */
+function marginOf(s,sl){sl=sl||0; var m=null;
+  s.b.forEach(function(x){if(!x[4]) return; var r=(typeof PJREL!=="undefined"&&PJREL[(ABBR[x[0]]||x[0])+" "+x[1]])||null, t=(r?D(r[1]):D(s.ship))+sl*864e5, g=days(arrOf(t,state.tr),D(x[4])); if(m===null||g<m) m=g;});
+  return m===null?days(arrive(s),s.deadline):m;}
+function lateOf(s){return days(s.winStart,arrive(s));}
+function chipO(o){return '<span class="own o-'+OK[o]+'">'+o+'</span>';}
+function stDot(kind,label){return '<span class="st st-'+kind+'"><i>'+(kind==="off"?"○":"●")+'</i>'+label+'</span>';}
+function tag(a){var x=AREA[a];return '<span class="tag '+x[1]+'">'+x[0]+'</span>';}
+function panel(a,title,meta,body,span,cls){
+  return '<section class="panel s'+(span||12)+(cls?" "+cls:"")+'"><div class="ph">'+(a?tag(a):"")+'<h3>'+title+'</h3>'+(meta?'<div class="meta">'+meta+'</div>':"")+'</div>'+body+'</section>';
+}
+function tbl(head,rows,o){
+  o=o||{}; var num=o.num||[], ctr=o.ctr||[];
+  function k(i){return num.indexOf(i)>-1?"n":(ctr.indexOf(i)>-1?"c":"");}
+  var h='<thead><tr>'+head.map(function(x,i){return '<th'+(num.indexOf(i)>-1?' class="n"':"")+'>'+x+'</th>';}).join("")+'</tr></thead>';
+  var b='<tbody>'+rows.map(function(r){
+    var c=r.c||r, cls=r.cls||"";
+    return '<tr'+(cls?' class="'+cls+'"':"")+'>'+c.map(function(v,i){var kk=k(i);return '<td'+(kk?' class="'+kk+'"':"")+'>'+v+'</td>';}).join("")+'</tr>';
+  }).join("")+'</tbody>';
+  return '<div class="scroll"><table>'+h+b+'</table></div>';
+}
+function nw(t){return '<span style="white-space:nowrap">'+t+'</span>';}
+function note(t){return '<p class="note">'+t+'</p>';}
+function marg(n){return '<b class="'+(n<=7?"c-bad":"c-good")+'">'+n+'일</b>';}
+function codes(s){return s.order.map(function(k){return k+" "+s.m[k];}).join(" · ");}
+function pjText(p){
+  if(!p||!p.length) return "";
+  return p.length>2?p.join("·"):p.map(function(k){return PN[k];}).join(" · ");
+}
+
+/* ---------- item rows & alternative views ---------- */
+function itemEl(it,noOwner){
+  var d=it.d, n=d?dd(d):null, ddt="", ddc="";
+  if(d){
+    if(it.s==="done"){ddt="완료";}
+    else if(n<0){ddt="+"+(-n)+"일 경과"; ddc="late";}
+    else{ddt=ddTxt(d); if(n<=5) ddc="now";}
+  }
+  var st=STAT[it.s], pt=pjText(it.p);
+  var mt='<span><b>'+AREA[it.a][0]+'</b></span><span>'+(d?md(d):"일자 미정")+'</span>'+(pt?'<span>'+pt+'</span>':"")+stDot(st[0],st[1]);
+  return '<div class="it'+(it.k?" k":"")+(noOwner?" no-o":"")+'">'+(noOwner?"":chipO(it.o))+'<div class="tx">'+it.x+'</div><div class="dd '+ddc+'">'+ddt+'</div><div class="mt">'+mt+'</div></div>';
+}
+function cmp(a,b){
+  var da=(a.s==="done"?"z":"a")+(a.d||"9999"), db=(b.s==="done"?"z":"a")+(b.d||"9999");
+  if(da!==db) return da<db?-1:1;
+  return (b.k||0)-(a.k||0);
+}
+function itemsFor(tab){
+  return ITEMS.filter(function(i){return tab==="ov"?i.k:(tab==="risk"?(i.k||i.s==="risk"||i.t.indexOf("risk")>-1):i.t.indexOf(tab)>-1);}).filter(pv);
+}
+function tabName(t){for(var i=0;i<TABS.length;i++) if(TABS[i][0]===t) return TABS[i][1]; return "";}
+function ownerView(tab){
+  var items=itemsFor(tab);
+  if(!items.length) return panel(null,tabName(tab)+" · 담당별","",'<div class="empty">선택한 프로젝트에 해당하는 항목이 없습니다.</div>',12);
+  var cols=OWN.map(function(o){
+    var L=items.filter(function(i){return i.o===o;}).sort(cmp);
+    var open=L.filter(function(i){return i.s!=="done";}).length, rk=L.filter(function(i){return i.s==="risk";}).length;
+    return '<div><div class="col-h">'+chipO(o)+'<span class="c">'+open+'건 진행·대기'+(rk?' · <b class="c-bad">위험 '+rk+'</b>':"")+'</span></div><div class="rows">'+(L.length?L.map(function(i){return itemEl(i,true);}).join(""):'<div class="empty">해당 없음</div>')+'</div></div>';
+  }).join("");
+  return panel(null,tabName(tab)+" · 담당별 해야 할 일","총 "+items.length+"건",'<div class="cols3">'+cols+'</div>',12);
+}
+var BK=[
+  ["이번 주","~ 10/25",function(d){return d<="2026-10-25";}],
+  ["FAT·출고 주","10/26 ~ 10/31",function(d){return d>"2026-10-25"&&d<="2026-10-31";}],
+  ["11월","",function(d){return d>"2026-10-31"&&d<="2026-11-30";}],
+  ["12월","",function(d){return d>"2026-11-30"&&d<="2026-12-31";}],
+  ["2027년 이후","",function(d){return d>"2026-12-31";}]
+];
+function dateView(tab){
+  var items=itemsFor(tab).slice().sort(cmp), html="";
+  if(!items.length) return panel(null,tabName(tab)+" · 일정별","",'<div class="empty">선택한 프로젝트에 해당하는 항목이 없습니다.</div>',12);
+  BK.forEach(function(b){
+    var L=items.filter(function(i){return i.d&&b[2](i.d);});
+    if(L.length) html+='<div class="bk"><div class="bl">'+b[0]+(b[1]?'<small>'+b[1]+'</small>':"")+'</div><div class="bi">'+L.map(function(i){return itemEl(i);}).join("")+'</div></div>';
+  });
+  var U=items.filter(function(i){return !i.d;});
+  if(U.length) html+='<div class="bk"><div class="bl">일자 미정<small>기한 확정 필요</small></div><div class="bi">'+U.map(function(i){return itemEl(i);}).join("")+'</div></div>';
+  return panel(null,tabName(tab)+" · 일정 순서로 보기","총 "+items.length+"건",html,12);
+}
+
+/* ---------- gantt ---------- */
+function gantt(){
+  var rows=SH.filter(shHas);
+  if(!rows.length) return '<div class="empty">이 프로젝트는 아직 항차에 배정되지 않았습니다. 출고 계획은 물류·PO 탭에 있습니다.</div>';
+  var A=D("2026-09-01"), B=D("2027-06-01"), W=B-A;
+  function x(ms){return Math.max(0,Math.min(100,(ms-A)/W*100));}
+  var ticks="", head="", mm=[];
+  for(var i=0;i<9;i++){var y=2026+Math.floor((8+i)/12), m=(8+i)%12; mm.push([Date.UTC(y,m,1),y,m+1]);}
+  mm.forEach(function(t){ticks+='<i class="gt-tk" style="left:'+x(t[0]).toFixed(2)+'%"></i>';
+    head+='<i class="gt-tk" style="left:'+x(t[0]).toFixed(2)+'%"><span>'+(t[2]===9||t[2]===1?String(t[1]).slice(2)+".":"")+t[2]+'월</span></i>';});
+  var tdy=(T>=A&&T<=B)?'<i class="gt-today" style="left:'+x(T).toFixed(2)+'%"></i>':"";
+  var h='<div class="gt-row hd"><div></div><div class="gt-t">'+head+tdy+'</div><div class="gt-m mut" style="font-weight:500;font-size:11px">여유</div></div>';
+  rows.forEach(function(s){
+    var ar=arrive(s), lt=lateOf(s), mg=marginOf(s);
+    h+='<div class="gt-row"><div class="gt-l">'+s.n+'<small>'+shQ(s)+'면 · '+codes(s)+'</small></div><div class="gt-t">'+ticks+tdy
+      +'<i class="gt-b w" style="left:'+x(s.winStart).toFixed(2)+'%;width:'+(x(s.deadline)-x(s.winStart)).toFixed(2)+'%" title="요구 납품 창 '+fmt(s.winStart)+' ~ '+fmt(s.deadline)+'"></i>'
+      +'<i class="gt-b p" style="left:'+x(D(s.prod[0])).toFixed(2)+'%;width:'+(x(D(s.prod[1])+864e5)-x(D(s.prod[0]))).toFixed(2)+'%" title="생산 '+s.prod[0]+' ~ '+s.prod[1]+'"></i>'
+      +'<i class="gt-b tr" style="left:'+x(D(s.ship)).toFixed(2)+'%;width:'+(x(ar)-x(D(s.ship))).toFixed(2)+'%" title="출고 '+s.ship+' → 도착 '+fmt(ar)+'"></i>'
+      +'<i class="gt-b ar" style="left:'+x(ar).toFixed(2)+'%" title="도착 '+fmt(ar)+'"></i>'
+      +'<i class="gt-b dl" style="left:'+x(s.deadline).toFixed(2)+'%" title="납품 기한 '+fmt(s.deadline)+'"></i></div>'
+      +'<div class="gt-m">'+marg(mg)+(lt>1?'<small class="c-bad" style="display:block;font-size:10.5px">개시 +'+lt+'일</small>':"")+'</div></div>';
+  });
+  var leg='<div class="leg" style="margin-top:8px"><span><em style="background:var(--bar-dark)"></em>생산</span><span><em style="background:var(--teal)"></em>해상 운송</span><span><em style="background:var(--teal-d)"></em>도착일</span><span><em style="border:1px dashed var(--ink-3)"></em>요구 납품 창</span><span><em style="background:var(--bad)"></em>납품 기한</span></div>';
+  return '<div class="scroll"><div class="gt">'+h+'</div></div>'+leg;
+}
+function trSeg(){
+  return '<div class="seg" role="group" aria-label="운송 기준">'+[["ship","출고일 기준 +60일"],["sail","출항일 기준 +53일 (실제 출항 +46일)"]].map(function(v){return '<button data-tr="'+v[0]+'" aria-pressed="'+(state.tr===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
+}
+
+/* ---------- TAB: 개요 ---------- */
+function tabOv(){
+  var kp='<div class="kpis">'
+   +'<div class="kpi"><span class="l">1항차 FAT</span><span class="v">후속 대응</span><span class="s">10/26~30 · 4면 · Crusoe 10/28 화상 · Audit 10/29</span></div>'
+   +'<div class="kpi"><span class="l">1항차 FAT 60% 청구 (11/12)</span><span class="v">$2.80<small>M</small></span><span class="s">A9 · A10 각 50면 · 기한 12/13 · 9/21 청구분 $7.98M 입금 완료</span></div>'
+   +'<div class="kpi"><span class="l">1항차 출고 완료</span><span class="v">100<small>면</small></span><span class="s">전량 (10/26~30) · 10/30 20면 · 출하 레포트 제출</span></div>'
+   +'<div class="kpi"><span class="l">2항차 출고</span><span class="v">104<small>면</small></span><span class="s">전량 완료 11/30 · 3항차 104면 외관검사 80면</span></div>'
+   +'<div class="kpi"><span class="l">확정 생산</span><span class="v">561<small>면</small></span><span class="s">+ GoldenEye 116 · Eagle 57</span></div>'
+   +'<div class="kpi"><span class="l">1항차 도착 여유</span><span class="v">'+marginOf(SH[0])+'<small>일</small></span><span class="s">'+trTxt(state.tr)+' 기준</span></div>'
+   +'</div>';
+  var up=ITEMS.filter(function(i){return pv(i)&&i.d&&i.s!=="done"&&i.s!=="risk"&&dd(i.d)>=0&&(i.a==="sch"||i.a==="ms");}).sort(cmp).slice(0,6);
+  var iss=ITEMS.filter(function(i){return pv(i)&&i.k&&i.s!=="done"&&(i.s==="risk"||i.a!=="sch");}).sort(function(a,b){
+    var ra=a.s==="risk"?0:1, rb=b.s==="risk"?0:1; if(ra!==rb) return ra-rb; return cmp(a,b);}).slice(0,7);
+  var shs=SH.filter(shHas);
+  var rows=shs.map(function(s){
+    return [s.n+'<span class="sub">'+codes(s)+'</span>', shQ(s)+(state.proj!=="all"?'<span class="sub">항차 '+s.q+'</span>':""), s.win, s.fat+'<span class="sub">'+s.att+'</span>', md(fmt(arrive(s))), marg(marginOf(s)), stDot(s.st[0],s.st[1])];
+  });
+  if(rows.length>1) rows.push({cls:"tot",c:["합계",shs.reduce(function(a,s){return a+shQ(s);},0),"","","","",""]});
+  var snap=rows.length?tbl(["항차","면수","출고","FAT · 입회","도착 ("+trTxt(state.tr)+")","여유","상태"],rows,{num:[1,4,5]}):'<div class="empty">이 프로젝트는 아직 항차에 배정되지 않았습니다.</div>';
+  return kp+'<div class="grid">'
+    +panel("sch","다가오는 일정","오늘 이후 · 위험 항목은 오른쪽",'<div class="rows">'+(up.length?up.map(function(i){return itemEl(i);}).join(""):'<div class="empty">예정된 일정이 없습니다.</div>')+'</div>',5)
+    +panel("risk","지금 풀어야 할 핵심 이슈","핵심 "+iss.length+"건",'<div class="rows">'+(iss.length?iss.map(function(i){return itemEl(i);}).join(""):'<div class="empty">해당 항목이 없습니다.</div>')+'</div>',7)
+    +panel("sch","항차 현황","출고·FAT·도착·여유 한눈에 · "+trSeg(),snap,12)
+    +'</div>';
+}
+
+/* ---------- TAB: 일정 ---------- */
+/* 일정 탭: 프로젝트 × 항차 제작 · 출고 (Master Plan Rev.06 · PJREL) */
+var PJNOTE={CF:"도착지 Douglas GA",GE:"릴리스 기한 12/15 경과 · SOP 30% 12/15 청구 → 확정 여부 확인",EG:"PO 접수, 대홍 생산계획에 아직 없음"};
+function mdr(a,b){var A=new Date(a),B=new Date(b);if(a===b) return md(fmt(a));return md(fmt(a))+"~"+(A.getUTCMonth()===B.getUTCMonth()?B.getUTCDate():md(fmt(b)));}
+function pjSchTable(){
+  var L=pjBatches().filter(function(o){return state.proj==="all"||o.k===state.proj;});
+  var nextSh=null; SH.forEach(function(s){if(!nextSh&&D(s.ship)>=T) nextSh=s.n;});
+  var rows=[];
+  PJORD.forEach(function(k){
+    var a=L.filter(function(o){return o.k===k;}); if(!a.length) return;
+    var tot=a.reduce(function(t,o){return t+o.q;},0), first=true;
+    if(!a[0].plan){
+      var y=function(ms){var d=new Date(ms);return String(d.getUTCFullYear()).slice(2)+"/"+(d.getUTCMonth()+1)+"/"+("0"+d.getUTCDate()).slice(-2);};
+      var qs=a.map(function(o){return o.q;}), same=qs.every(function(q){return q===qs[0];});
+      rows.push(['<b>'+PN[k]+'</b> ('+tot+')',(same?a.length+"배치 × "+qs[0]:qs.join(" · ")),'<span class="mut">미정</span>',a.map(function(o,i){return i===0||new Date(o.r0).getUTCFullYear()!==new Date(a[i-1].r0).getUTCFullYear()?y(o.r0):md(fmt(o.r0));}).join(" · "),stDot("off",PJNOTE[k]||"대기")]);
+      return;
+    }
+    var shs=[]; a.forEach(function(o){if(shs.indexOf(o.sh)<0) shs.push(o.sh);});
+    shs.forEach(function(n){
+      var g=a.filter(function(o){return o.sh===n;}), q=g.reduce(function(t,o){return t+o.q;},0);
+      var r0=Math.min.apply(null,g.map(function(o){return o.r0;})), r1=Math.max.apply(null,g.map(function(o){return o.r1;}));
+      if(n==="미배정"){rows.push([first?'<b>'+PN[k]+'</b> ('+tot+')':"","미배정 · "+q,'<span class="mut">—</span>','<span class="mut">대홍 미발주 · 항차 미정</span>',stDot("off","미배정")]); first=false; return;}
+      var shipped=g.every(function(o){return o.act||o.r1<T;}), s=SH.filter(function(x){return x.n===n;})[0];
+      var st=shipped?stDot("good","출고 완료"):(n===nextSh?stDot("mid","FAT "+s.fat.replace(/ \(.\)/,"")):(g[0].p0<=T?stDot("mid","제작 중"):stDot("off","대기")));
+      if(PJNOTE[k]) st+='<span class="sub">'+PJNOTE[k]+'</span>';
+      rows.push([first?'<b>'+PN[k]+'</b> ('+tot+')':"",n+" · "+q,mdr(g[0].p0,g[0].p1),mdr(r0,r1),st]);
+      first=false;
+    });
+  });
+  return rows.length?tbl(["프로젝트 (총 면수)","항차 · 면수","제작 기간","대홍전기 출고일","상태"],rows,{}):'<div class="empty">해당 프로젝트가 없습니다.</div>';
+}
+function tabSch(){
+  var rows=SH.filter(shHas).map(function(s){
+    return [s.n, shQ(s)+(state.proj!=="all"?'<span class="sub">항차 '+s.q+'</span>':""), s.win, s.fat+'<span class="sub">'+s.att+'</span>', '<b>'+ddTxt(s.fatD)+'</b>', md(fmt(arrive(s))), marg(marginOf(s))];
+  });
+  if(rows.length>1) rows.push({cls:"tot",c:["합계",SH.filter(shHas).reduce(function(a,s){return a+shQ(s);},0),"","","","",""]});
+  var MAJOR=[
+   ["대홍","2026-10-08","Modbus 통신 테스트","대홍전기 · 완료","done"],
+   ["대홍","2026-10-20","UL 초도 생산 공장검사 (10:30)","24V MCB 불일치 지적 · 고객 협의 완료, 4A 기준 · 전수조사에서 EPB 부적합 추가 발견","prog"],
+   ["대홍","2026-10-21","IP55 방진 테스트 입회","KOMERI 울산 · 일보 품질란은 10/22로 표기, 확인 필요","prog"],
+   ["대홍","2026-10-23","IP55 방수 테스트 입회","KOMERI 울산 · 일보 기준","open"],
+   ["On Energy","2026-10-26","1항차 FAT 10/26~30","4면 · Crusoe 10/28 화상 참관 · 차주 Comment 후속 대응","prog"],
+   ["대홍","2026-10-26","1항차 출고 100면 10/26~30","대홍전기 · 100/100면 출고 완료 (10/30)","done"],
+   ["On Energy","2026-10-29","On Energy Remain Audit","검사자 Eduardo Hisatugo · 실시 · Audit Comment 대응","prog"]
+  ];
+  var mj=MAJOR.map(function(m){var n=dd(m[1]),t=m[4]==="done"?"완료":(n<0?"+"+(-n)+"일 경과":ddTxt(m[1])),st=STAT[m[4]];
+    return '<div class="it">'+chipO(m[0])+'<div class="tx">'+m[2]+'</div><div class="dd '+(n<0&&m[4]!=="done"?"late":(n<=5&&m[4]!=="done"?"now":""))+'">'+t+'</div><div class="mt"><span>'+md(m[1])+'</span><span>'+m[3]+'</span>'+stDot(st[0],st[1])+'</div></div>';}).join("");
+  var daily=tbl(["항차","출고일","프로젝트 · 수량","일계","항차 누계"],DAILY.map(function(r){return [r[0]||'&nbsp;',r[1],r[2],r[3],r[4]];}).concat([{cls:"tot",c:["합계","","",DAILY.reduce(function(t,r){return t+(+r[3]||0);},0)+'<span class="sub">+ 예비 · 교체 '+STQ+' 미배정</span>',""]}]),{num:[3,4]});
+  return '<div class="grid">'
+   +panel("sch","항차 타임라인","운송 기준 "+trSeg(),gantt(),12)
+   +panel("sch","프로젝트별 제작 · 출고 일정","Master Plan Rev.06 (11/09) · 제작 기간 = 항차 완성품조립 계획 · 출고일 = 대홍전기 일자별 출고 계획",pjSchTable(),12)
+   +panel("sch","항차별 출고 · FAT · 도착",(state.proj==="all"?"":PN[state.proj]+" 포함 항차만"),
+      rows.length?tbl(["항차","면수","출고 창","FAT · 입회","FAT D-day","도착 ("+trTxt(state.tr)+")","여유"],rows,{num:[1,4,5,6]}):'<div class="empty">이 프로젝트는 아직 항차에 배정되지 않았습니다.</div>',7)
+   +panel("sch","다가오는 일정 · 30일","오늘 이후 · 일정 · 마일스톤 항목에서 자동",'<div class="rows">'+(function(){var up=ITEMS.filter(function(i){return pv(i)&&i.d&&i.s!=="done"&&dd(i.d)>=0&&dd(i.d)<=30&&(i.a==="sch"||i.a==="ms"||i.t.indexOf("sch")>-1);}).sort(cmp).slice(0,10);return up.length?up.map(function(i){return itemEl(i);}).join(""):'<div class="empty">30일 안에 예정된 일정이 없습니다.</div>';})()+'</div>',5)
+   +'</div>'
+   +'<details style="margin-top:14px"><summary>항차별 일자별 출고표 <small>16 · 24 · 16 · 24대 패턴, 컨테이너 8unit 단위 · 561면</small></summary><div class="dbody">'+daily
+   +note("출고 창 마지막 날이 항차 출고일입니다. 3항차만 일자표 마지막 날(12-24)과 항차표 Factory Release(12-25)가 하루 어긋납니다. Factory Release → Delivery on Site는 전 구간 65일(운송 60일 + 버퍼 5일)입니다.")+'</div></details>';
+}
+
+/* ---------- TAB: 마일스톤 ---------- */
+function tabMs(){
+  var TOT=28798800, paid=7975590, sopLater=664050, fat=17279280, ddp=2879880;
+  var seg=[[paid,"b1","입금 확인",paid],[sopLater,"b3","SOP 예정 (Eagle)",sopLater],[fat,"b4","Ready for Delivery 60%",fat],[ddp,"b5","Delivery Completion 10%",ddp]];
+  var bar='<div class="stack" role="img" aria-label="6개 PO 합계 $28.80M 결제 진행">'+seg.map(function(s){return '<i style="width:'+(s[0]/TOT*100).toFixed(2)+'%;background:var(--'+s[1]+')" title="'+s[2]+' '+usd(s[3])+'"></i>';}).join("")+'</div>'
+    +'<div class="leg">'+seg.map(function(s){return '<span><em style="background:var(--'+s[1]+')"></em>'+s[2]+' <b>'+usd(s[3])+'</b> ('+(s[0]/TOT*100).toFixed(1)+'%)</span>';}).join("")+'</div>';
+  var flow='<div class="flow" style="--n:4">'
+    +'<div class="fl h"><div class="a">Deposit 5% · PO 수락 시</div><div class="b">'+usd(1439940)+'</div><div class="c">청구 9/21 · 입금 완료(6건)</div></div>'
+    +'<div class="fl h"><div class="a">SOP 25% · 첫 Delivery 28주 전</div><div class="b">'+usd(7199700)+'</div><div class="c">청구 '+usd(6535650)+' · Eagle '+usd(664050)+' 청구 12/15</div></div>'
+    +'<div class="fl"><div class="a">Ready for Delivery 60% · FAT 완료</div><div class="b">'+usd(fat)+'</div><div class="c">항차별 FAT 6회 (10/26 ~ 2027-03-15)</div></div>'
+    +'<div class="fl"><div class="a">Delivery Completion 10% · DDP 인도</div><div class="b">'+usd(ddp)+'</div><div class="c">승인 인보이스 후 +120~150일</div></div></div>';
+  var pay=panel("ms","결제 마일스톤 진행","6개 PO 합계 "+usd(TOT)+" · 지급은 인보이스 승인 +30일",bar+flow,12);
+
+  var mrows=INV.filter(function(r){return state.proj==="all"||state.proj===r.k;}).map(function(r){
+    var rem=REM.filter(function(x){return x.k===r.k;})[0];
+    var dep=r.paid?stDot("good",usd(r.dep))+'<span class="sub">입금 '+md(r.paid)+'</span>':stDot("mid",usd(r.dep))+'<span class="sub">청구 · 10/22 입금 예정</span>';
+    var sop=r.sopLater?stDot("mid",usd(r.sopLater))+'<span class="sub">청구 12/15 · 기한 1/14</span>':(r.paid?stDot("good",usd(r.sop))+'<span class="sub">입금 '+md(r.paid)+'</span>':stDot("mid",usd(r.sop))+'<span class="sub">청구 · 10/22 입금 예정</span>');
+    var c=[r.n+'<span class="sub">'+r.po+'</span>',usd(r.amt),dep,sop,stDot("off",usd(rem.fat))+'<span class="sub">항차별 FAT</span>',stDot("off",usd(rem.ddp))+'<span class="sub">DDP 인도 후</span>'];
+    if(r.paid&&D(r.paid)===T){c[c.length-1]+='<span class="today-pill">오늘 입금</span>'; return {cls:"paid-today",c:c};}
+    return r.paid?c:{cls:"emph",c:c};
+  });
+  if(state.proj==="all") mrows.push({cls:"tot",c:["6개 PO 합계",usd(TOT),usd(1439940),usd(7199700),usd(fat),usd(ddp)]});
+  if(state.proj==="all"||state.proj==="GE") mrows.push(["GoldenEye"+'<span class="sub">PO-000327 · 릴리스 대기</span>',usd(5405600),'<span class="mut">— (PO 시 0%)</span>',stDot("mid",usd(1621680))+'<span class="sub">SOP 30% · 청구 12/15 · 기한 1/14</span>',stDot("off",usd(3243360))+'<span class="sub">FAT 2027-03-26</span>',stDot("off",usd(540560))+'<span class="sub">DDP 인도 후</span>']);
+  var mat=panel("ms","프로젝트별 마일스톤","● 입금  ● 청구  ○ 예정"+(state.proj==="all"?"":" · "+PN[state.proj]),mrows.length?tbl(["프로젝트 · PO","PO 금액","Deposit 5%","SOP 25%","FAT 60%","DDP 10%"],mrows,{num:[1,2,3,4,5]}):'<div class="empty">해당 프로젝트의 결제 일정이 없습니다.</div>',12);
+
+  function cell(d){var n=dd(d);return n<0?stDot("good",md(d)):md(d);}
+  function rng(a,b){return (dd(b)<0?stDot("good",md(a)+"~"+md(b)):md(a)+"~"+md(b));}
+  var grows=SH.filter(shHas).map(function(s){
+    return [s.n+'<span class="sub">'+shQ(s)+'면 · '+codes(s)+'</span>',cell(s.prod[0]),rng(s.insp[0],s.insp[1]),s.fat+'<span class="sub">'+s.att+'</span>',s.win,md(fmt(arrive(s)))+'<span class="sub">'+trTxt(state.tr)+' 기준</span>',md(fmt(s.deadline))+'<span class="sub">여유 '+marginOf(s)+'일</span>'];
+  });
+  var gr=panel("ms","항차별 생산 · 검사 · 인도 이정표","● 경과  ·  운송 기준 "+trSeg(),grows.length?tbl(["항차","생산 착수","검사 · FAT (ACE)","고객 FAT","출고","도착","납품 기한"],grows,{}):'<div class="empty">이 프로젝트는 아직 항차에 배정되지 않았습니다.</div>',12);
+  return '<div class="grid">'+pay+mat+gr+'</div>';
+}
+
+/* ---------- TAB: 비용 ---------- */
+function tabCost(){
+  var re=panel("cost","재견적 포지션","원가는 확정, 가격은 열려 있음",
+    '<div class="stats"><div class="stat"><div class="l">변경분 자재 발주</div><div class="v">554면</div><div class="s">100% 원가 확정</div></div><div class="stat"><div class="l">청구 단가 (9/21)</div><div class="v">$46,600</div><div class="s">기존 단가 / 면</div></div><div class="stat"><div class="l">차액 정산 방식</div><div class="v c-bad">미정</div><div class="s">문서 확보 필요</div></div></div>'
+    +'<ol class="steps">'
+    +'<li><div><b>차액 정산 원칙을 문서로 확보</b><span>재견적 제출 시 “차액은 FAT 60% 또는 Change Order에서 정산” 명시</span></div></li>'
+    +'<li><div><b>변경 전후 차액 구조로 제출</b><span>변경 항목 · 전 단가 · 후 단가 · 차액 × 554면</span></div></li>'
+    +'<li><div><b>Mike 후속 파라미터 메일에 정산 원칙 한 줄</b><span>GoldenEye는 이미 단독 수락(9/2) — 남은 통로는 이 메일뿐</span></div></li>'
+    +'<li><div><b>SPD 428EA를 재견적 범위에 넣을지 결정</b><span>4·5·6항차 미발주 · 3항차 착수(11/04) 전 결론</span></div></li></ol>'
+    +note("<b>레버리지는 상대에게 있습니다.</b> 자재가 554면 전량 발주돼 협상이 길어져도 ACE가 멈출 수 있는 것이 없습니다. 그래서 재견적은 단독으로 올리지 말고, 상대가 먼저 보내기로 한 리드타임·캐파 파라미터 메일에 묶어야 합니다."),5);
+  var rows=INV.filter(function(r){return state.proj==="all"||state.proj===r.k;}).map(function(r){
+    var c=[r.n+'<span class="sub">'+r.inv+'</span>',r.q,usd(r.amt),usd(r.dep),r.sop?usd(r.sop):"—",usd(r.sum),r.paid?stDot("good","입금 "+md(r.paid)):stDot("mid","입금 예정 10/22")];
+    if(r.paid&&D(r.paid)===T){c[c.length-1]+='<span class="today-pill">오늘 입금</span>'; return {cls:"paid-today",c:c};}
+    return r.paid?c:{cls:"emph",c:c};
+  });
+  if(state.proj==="all") rows.push({cls:"tot",c:["합계",618,usd(28798800),usd(1439940),usd(6535650),usd(7975590),usd(7975590)+" 입금"]});
+  var inv=panel("cost","청구 · 입금 (2026-09-21 청구)","지급기한 10/21 · 6건 모두 입금 완료 (Abilene 10은 10/23) · 기존 단가 $46,600/면",rows.length?tbl(["프로젝트 · Invoice","면수","PO 금액","Deposit 5%","SOP 25%","청구 합계","입금"],rows,{num:[1,2,3,4,5]}):'<div class="empty">해당 프로젝트의 청구 내역이 없습니다.</div>',7);
+  var EXP=[
+   ["사양변경 차액 (554면)",nw("ACE"),"재견적 제출 전","미산정"],
+   ["설계 변경 3건 (561면)",nw("ACE"),"3항차 착수 전 11/04","범위·비용 미정"],
+   ["SPD 428EA (4·5·6항차)",nw("ACE"),"11/04","428EA 미발주"],
+   ["항공 운송 (1항차 일부 2면)",nw("ACE"),"긴급 2면은 11/16 고객 취소","면당 중량 미확인"],
+   ["연장 보증 (도장 요구 ⑦)",nw("ACE 경영진"),"재견적과 함께","하자 충당 미정"],
+   ["취소수수료 (GoldenEye · Eagle)",nw("ACE"),"릴리스 이후","MSA 16.5 요율 미확인"],
+   ["물류 견적 재산출",nw("물류팀"),"차주","마진 상세 포함"]
+  ];
+  var ex=panel("cost","금액이 아직 정해지지 않은 항목","7건",tbl(["항목","담당","시점","상태"],EXP,{}),5);
+  var rr=REM.filter(function(r){return state.proj==="all"||state.proj===r.k;}).map(function(r){return [r.n,usd(r.fat),usd(r.ddp),usd(r.fat+r.ddp),"항차별 FAT 완료 시"];});
+  if(state.proj==="all") rr.push({cls:"tot",c:["소계",usd(17279280),usd(2879880),usd(20159160),""]});
+  if(state.proj==="all"||state.proj==="GE") rr.push({cls:"emph",c:["GoldenEye (릴리스 대기)",usd(3243360),usd(540560),usd(3783920),"SOP 30% "+usd(1621680)+" (12/15 청구 · 기한 1/14) 별도 · FAT 2027-03-26"]});
+  var rem=panel("cost","앞으로 청구할 금액","FAT 60% · DDP 10%",rr.length?tbl(["프로젝트","FAT 60%","DDP 10%","합계","청구 조건"],rr,{num:[1,2,3]}):'<div class="empty">해당 없음</div>',7);
+  var link=panel("cost","청구 · 입금","",'<p class="note" style="font-size:13px">인보이스 발행 · 기한 · 입금 현황은 <b>INVOICE TRACKER</b>에서 관리합니다. (이 탭의 9/21 청구표와 남은 청구액 표는 INVOICE TRACKER와 중복이라 뺐습니다)</p><p><a class="go-btn" href="invoice.html" target="_top">INVOICE TRACKER 열기 →</a></p>',7);
+  return '<div class="grid">'+re+ex+link+'</div>'
+    +'<div class="foot" style="margin-top:10px"><span>GoldenEye는 PO 116면(29대 × 4배치) 기준 $5,405,600 · 트래커의 113면은 정정본으로 전달됨</span></div>';
+}
+
+/* ---------- TAB: 생산·품질 ---------- */
+function pbar(p){return '<span class="pb"><i style="width:'+p+'%"></i></span> <b class="num">'+p+'%</b>';}
+function tabProd(){
+  var PR=[
+ ["1항차 판금","제관·도장·포밍",100,"08-15~10-02","완료 10-06 · 4일 지연","bad"],
+ ["1항차 BUS","제작 및 도금",100,"08-17~09-18","완료 10-03","good"],
+ ["1항차 전장조립","완성품조립",100,"09-12~10-25","완료 10-28","good"],
+ ["1항차 검사 · FAT","FAT 10/26~30",100,"10-12~10-26","종료 10-29 · Comment 대응 중","mid"],
+ ["1항차 출고","",100,"10-26~10-30","완료 10-30 · 100/100면","good"],
+ ["2항차 판금","제관·도장·포밍",100,"09-18~11-05","완료 11-07 · 2일 지연","bad"],
+ ["2항차 BUS","제작 및 도금",100,"09-18~10-16","완료 11-02 · 17일 지연","bad"],
+ ["2항차 외함조립","",100,"","완료 · 104/104면","good"],
+ ["2항차 핀배선","",100,"09-17~10-21","완료 (전장 완료로 갈음)","good"],
+ ["2항차 자재입고","",100,"09-21~11-15","완료 · EPB 접점 11/17","good"],
+ ["2항차 전장조립","11/23 일보",100,"10-05~11-23","104/104면 완료 11/21","good"],
+ ["2항차 검사 · FAT","11/30 일보",100,"11-10~11-23","FAT 104/104 · 외관검사 104면 완료","good"],
+ ["2항차 출고","11/30 일보",100,"11-23~11-27","104/104면 완료 11/30 (3일 지연)","good"],
+ ["3항차 자재입고","MP 12/14",96,"10-17~12-10","진행","mid"],
+ ["3항차 판금","제관·도장·포밍",95,"10-16~11-27","판금물 제작 완료 (11/25 일보) · MP 95%","mid"],
+ ["3항차 BUS","제작 및 도금",86,"10-16~11-20","착수 11-03 · 계획 종료 경과","bad"],
+ ["3항차 핀배선","",85,"10-22~11-21","착수 11-13 · 계획 종료 경과","bad"],
+ ["3항차 외함조립","12/07 일보",100,"","3항차 104면분 완료 (W1 13면 4항차 이동)","good"],
+ ["3항차 전장조립","완성품조립",85,"11-04~12-17","착수 11-18 · MP 12/14","mid"],
+ ["4항차 자재입고","MP 12/14",78,"11-15~12-28","진행","mid"],
+ ["4항차 판금","제관 · 도장 · 포밍",37,"11-13~12-24","MP 12/14 (12/08 5%)","bad"],
+ ["4항차 핀배선","핀 · 압착",24,"11-23~12-19","MP 12/14","bad"],
+ ["4항차 전장조립","완성품조립",5,"12-03~01-18","MP 12/14","mid"]
+];
+  var prog=panel("q","항차별 공정 진척","Master Plan Rev.06 (11/09) · 2·3항차 실적은 11/30 일보 · Master Plan 11/30",tbl(["항차 · 공정","진척","계획","상태"],PR.map(function(r){return [r[0]+(r[1]?'<span class="sub">'+r[1]+'</span>':""),pbar(r[2]),r[3],stDot(r[5],r[4])];}),{}),7,"rs2");
+  var daily=panel("q","생산품질일보 12/15","51주차 · 확정 수주 568면 · 51주차 외함 0/24 · 전장 20/24 · FAT 13/34",
+    '<div class="stats"><div class="stat"><div class="l">3항차 FAT</div><div class="v">73<small>면</small></div><div class="s">+ Partial 31면 · 12/15 13면 · 누계 277/297 (94%)</div></div><div class="stat"><div class="l">외함조립 누계</div><div class="v">338<small>면</small></div><div class="s">계획 342 · 99%</div></div><div class="stat"><div class="l">3항차 출고</div><div class="v">12/21<small>~29</small></div><div class="s">12/21~24 → 12/29 변경 검토</div></div></div>'
+    +tbl(["12/15 진행","일정","내용"],[
+      ["3항차 출고",'<b class="c-bad">~12-29 검토</b>',"12/21~24 → 12/21~29 · IR Window 잔여분 영국 → 홍콩 경유 · 입고 12/15 → 12/18 → 12/23 예상 · 집중 조립 인력 확보 · 백 판넬 선작업 · 12/29 출고 시 Delivery 2/28 대비 여유 1일"],
+      ["On Energy FAT","12-22~23","3항차 출고 전 Comment confirmation"],
+      ["KTR 도장시험",'<b class="c-bad">480h 12-17</b>',"720h 12/28 · 1440h 2027-01-25 (각 1~5일 지연) · 적/부 판정 불가 → “요구사항 충족함” 표현 가능 여부 KTR 내부 협의(12/16) · 건당 약 600만 원"],
+      ["3항차 검사 · FAT",'<b class="c-good">외관 104 완료</b>',"FAT 73면 + Partial FAT 31면 · 누계 FAT 277/297 (94%)"],
+      ["용접 · 도장 NCR","8D 2차 12-16","1차 Comment 반영 재작성 · 12/16 제출 예정"],
+      ["Warrenton 보강 시편","결과 정리","Stiffener 모따기 · 용접 필수 여부 확인 요청 → 다음 주 양산 적용 검토"],
+      ["Rerating 시험","일정 수립","Ver.2.1 Rerating: Chamber 준비 · DC Cabinet 시료 2면(Eaton · Schneider) 제작 일정 수립"],
+      ["Prototype","PR 발행 요청","통전 테스트 완료 · Fuse 교체 수량 확정 시 PR 발행"],
+      ["Master Plan","확정 후 송부","3항차 출고일정 확정 후 Rev. 송부"],
+      ["외함 용접 각장","사유 회신 대기","기준 3mm · 실제 약 1mm (12/11 태용 미팅)"]],{}),5);
+  var ins=panel("q","검사 · 서류","10월 말",tbl(["구분","일정","상태","비고"],[
+    ["UL 공장검사","10/20",stDot("good","조치"),"MCB 4A 기준 갱신 · EPB 접점 11/17 입고 · 2항차 교체 완료 · 1항차분 미국 12/2 도착 · UL 라벨 Rev.24(토크) 3항차 적용"],
+    ["IP55 방진","10/21",stDot("mid","입회"),"KOMERI 울산 · 일보 품질란은 10/22 표기"],
+    ["IP55 방수","10/23",stDot("off","대기"),"KOMERI 울산 · 일보 기준"],
+    ["서류 미팅","10/20",stDot("good","완료"),"수출포장 · Shipping Mark · 출고증"],
+    ["Remain Audit","10/29",stDot("good","실시"),"Eduardo Hisatugo · Audit Comment 대응 중"],
+    ["KTR 도장시험","10/08~27/01/25",stDot("bad","480h 부적합"),"C3H 480h 부적합(스크라이브 부식 · 박리) → 재시험 12/17 · 720h 12/28 · 1440h 2027-01-25 (12/15 일정 변경)"]],{}),5);
+  var PAINT=[
+   ["1","180 µm DFT 불가 사유","기술 설명","ACE · 대홍"],["2","벤더 자료 AL109K · MA10DK","문서","AkzoNobel"],["3","ISO 12944-5 Table B.2 미달","기술 근거","ACE · AkzoNobel"],
+   ["4","시험 결과 부재","시험","ACE"],["5","시험 범위 (현장 실적 없으면 촉진시험)","시험","ACE"],["6","AkzoNobel 장기 현장 실적","확인","AkzoNobel"],
+   ["7","연장 보증 범위","상업 조건","ACE 경영진"],["8","제3자 시험성적서","문서","ACE"],["9","적용 지침 (표면처리 · 온습도)","문서","AkzoNobel"],
+   ["10","공정 관리 입증","공정","ACE · 대홍"],["11","도장 수행 장소","사실 확인","ACE"]];
+  var paint=panel("q","도장 사양 — On Energy 요구 11개","ISO 12944-5",tbl(["#","요구 항목","유형","확보처"],PAINT,{}),6,"rs2");
+  var mat=panel("q","자재 — 1항차 미입고 (9/14 기준표)","일정 갱신 필요",tbl(["입고 예정","품목","상태"],[
+    ["09-08","SPD RAYCAP 35-G-HV-M",stDot("bad","예정일 경과 · 미확인")],
+    ["09-17","FAN",stDot("off","확인 필요")],
+    ["09-25","MCCB BJL26015LU · 100면분",stDot("off","확인 필요")],
+    ["09-30","AIR FILTER 2종 (554면 전량)",stDot("off","확인 필요")],
+    ["10-07","IR WINDOW 2종",stDot("good","65면 10/08 · 40면 10/20 입고")]],{}),6);
+  var short=panel("q","자재 — 발주 수량 부족","4건",tbl(["품목","필요","주문","차이"],[
+    ["SPD RAYCAP 35-G-HV-M","1,108","680",'<b class="c-bad">−428</b>'],
+    ["6항차 자재 배정","40","35",'<b class="c-bad">−5</b>'],
+    ["TCP/RTU 컨버터 (1항차)","100","42",'<b class="c-bad">−58</b>'],
+    ["Coffee 7면분 자재","7","—","미반영"]],{num:[1,2,3]}),6);
+  var mcb=panel("q","24V MCB 스펙 불일치 — 재발방지 요청 4가지","10/21 메일 (남종현) · 고객 협의 완료 → DC cabinet V2는 4A 기준으로 출하",
+    note("일보(10/21)에서는 MCB 오입고로 분류하고 ACE–대홍 재발방지 대책회의를 실시했습니다. 발주 사양과 실제 입고품이 달랐는데도 <b>입고검사 · 생산 조립 · 자체검사/FAT에서 사전에 발견하지 못한 점</b>이 핵심입니다. 출하가 다수 임박해 MCB 변경으로 끝내지 말고 생산·품질 관리체계를 점검해 달라는 요청입니다.")
+    +tbl(["#","조치","세부 내용","담당"],[
+      ["①","현재 생산·완성품 전수 확인","설치된 24V MCB 모델명·정격을 실제 제품 기준으로 확인 · C60BPR-D / 4A 적용 여부 확인·기록",nw("대홍")],
+      ["②","입고검사 강화","발주서·BOM과 입고품의 Maker / Model No. / Rating 개별 대조 · 외관·동일 계열이 아닌 정확한 P/N 기준",nw("대홍")],
+      ["③","생산·FAT Check Sheet 보완","Critical Component의 도면·BOM vs 설치품 Model No.·Rating 대조 항목 추가 · 최초 조립품과 양산품 동일 적용",nw("대홍")],
+      ["④","이력·변경관리","BOM·도면 변경 시 최신 Revision 현장 적용 확인 · 승인도면과 설치품 차이는 즉시 설계·인증 담당자에게 공유",nw("대홍")],
+      {cls:"emph",c:["UL","4A 기준 UL 인증서류 · Rev.20 도면 업데이트","DC cabinet V2 제품 기준 · 임준영 차장에게 요청",nw("ACE")]}],{}),12);
+  return '<div class="grid">'+mcb+prog+daily+ins+paint+mat+short+'</div>';
+}
+
+/* ---------- TAB: 물류·PO ---------- */
+function tabLogi(){
+  var cols=["A9","A10","C1","W1","CF","SP"];
+  var rows=SH.filter(shHas).map(function(s){return [s.n,s.ship.slice(5),cols.map(function(k){return s.m[k]?s.m[k]:'<span class="mut">—</span>';}),shQ(s)].reduce(function(a,v){return a.concat(v);},[]);});
+  var stm={}; STORE.forEach(function(x){stm[x[0]]=(stm[x[0]]||0)+x[2];});
+  if(STQ&&(state.proj==="all"||stm[state.proj])) rows.push(["미배정","대홍 미발주"].concat(cols.map(function(k){return stm[k]?stm[k]:'<span class="mut">—</span>';})).concat([state.proj==="all"?STQ:(stm[state.proj]||0)]));
+  var ctot=cols.map(function(k){return SH.reduce(function(t,s){return t+(s.m[k]||0);},0)+(stm[k]||0);});
+  var comp=panel("l","항차 구성 (프로젝트별 면수)","Master Plan Rev.06 출고일정 (11/30) · A9 Abilene 9 · A10 Abilene 10 · C1 Childress 1 · W1 Warrenton 1 · CF Coffee · 예비 = 추가 PO 7대",
+    rows.length?tbl(["항차","출고","A9","A10","C1","W1","CF","예비","합계"],rows.concat(state.proj==="all"?[{cls:"tot",c:["합계",""].concat(ctot).concat([ctot.reduce(function(a,b){return a+b;},0)])}]:[]),{num:[2,3,4,5,6,7,8]}):'<div class="empty">이 프로젝트는 아직 항차에 배정되지 않았습니다. GoldenEye 116면은 릴리스 대기입니다.</div>',6);
+  var lead=panel("l","구간 리드타임","포워더 기준 (11/13) · 출고 +60일 · ETD +53일 · ATD +46일",
+    '<div class="flow" style="--n:5"><div class="fl h"><div class="a">Stuffing · CY 반입</div><div class="b">7일</div><div class="c">출고 → 부산</div></div><div class="fl h"><div class="a">출항 전 지연</div><div class="b">5~7일</div><div class="c">선박 일정</div></div><div class="fl h"><div class="a">해상 Transit</div><div class="b">30일</div><div class="c">부산 → Houston</div></div><div class="fl h"><div class="a">도착 · 하역 지연</div><div class="b">7일</div><div class="c">도착항</div></div><div class="fl h"><div class="a">Transloading · Delivery</div><div class="b">7~9일</div><div class="c">→ MPS</div></div></div>'
+    +note("최근 선박 일정 지연과 도착지 하역 지연(각 약 7일)이 잦아 포함한 값입니다. ETD 기준은 Stuffing 7일, ATD 기준은 Stuffing 7일 + 출항 전 지연을 뺍니다. 지연이 없으면 약 7일 빨리 도착합니다. 1항차: 출고 10/26~30 +60일 = 12/25~29, ATD 11/12 +46일 = 12/28.")
+    +'<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="stat"><div class="l">긴급 항공 운송 2면</div><div class="v">취소</div><div class="s">11/16 고객 요청으로 취소</div></div><div class="stat"><div class="l">53′ dry van 상한</div><div class="v">5,500<small>lb/면</small></div><div class="s">44,000 lb ÷ 8unit</div></div></div>',6);
+  /* 인도지: A9 · C1 · C1 예비 · W1 예비 → Lewisville 2 / A10 · W1 · A9·A10 예비 → McKinney / Coffee · Coffee 예비 → Douglas / Coffee 교체 → 미정(Texas) */
+  var DM={A9:"L",C1:"L","C1 예비":"L","W1 예비":"L",A10:"M",W1:"M","A9 예비":"M","A10 예비":"M",CF:"D","CF 예비":"D","CF 교체":"X"};
+  var dsum=function(list){var o={M:0,L:0,D:0,X:0}; list.forEach(function(x){var k=ABBR[x[0]]||x[0], d=DM[k==="SP"?x[1]:k]||"X"; o[d]+=+x[2]||0;}); return o;};
+  var cont=function(o){return ["M","L","D","X"].reduce(function(t,k){return t+Math.ceil(o[k]/8);},0);};
+  var DEST=SH.map(function(s){var o=dsum(s.b); return [s.n,o.M,o.L,o.D,o.X,s.q,Math.ceil(s.q/8),cont(o)];});
+  var so=dsum(STORE.map(function(x){return [x[0]==="SP"?"Spare":({A9:"Abilene #9",A10:"Abilene #10"})[x[0]],x[1],x[2]];})); if(STQ) DEST.push(["미배정 (예비)",so.M,so.L,so.D,so.X,STQ,Math.ceil(STQ/8),cont(so)]);
+  var dt=[1,2,3,4,5,6,7].map(function(i){return DEST.reduce(function(t,r){return t+r[i];},0);});
+  var dst=panel("l","인도지별 면수 · 컨테이너","Master Plan 11/30 · 혼적 "+dt[5]+"대 → 목적지 분리 "+dt[6]+"대 (8unit/컨테이너)",tbl(["항차","McKinney","Lewisville 2","Douglas GA","미정","합계","혼적","분리"],DEST.map(function(r){return r.map(function(v,i){return i>0&&i<5&&v===0?'<span class="mut">—</span>':v;});}).concat([{cls:"tot",c:["합계"].concat(dt)}]),{num:[1,2,3,4,5,6,7]}),7);
+  var addr=panel("l","최종 인도지와 물류팀 미답변","MPS 2곳 + 별건 1곳",tbl(["시설","주소","대상 · 면수"],[
+    ["McKinney (Mars)","400 Harry McKillop Blvd, McKinney, TX 75069","Abilene 10 · Warrenton 1 · 271"],
+    ["Lewisville 2","2555 S. Valley Pkwy, Lewisville, TX 75067","Abilene 9 · Childress 1 · 283"],
+    ["Coffee (별건)","745 Brantley Blvd, Douglas, GA 31535","Coffee · 7"]],{})
+    +'<ol class="steps"><li><div><b>제품 손상 발견 시 대응 절차</b><span>통보 시한 · 검수 주체 · 사진 요건 — 1항차 도착(12/27~29) 전 확정</span></div></li><li><div><b>변경 주소 기준 견적 재산출</b><span>30~33일이 변경 전 주소 기준인지 확인</span></div></li><li><div><b>마진 관련 상세</b><span>재견적과 한 번에 낼지 나눠 낼지 결정</span></div></li></ol>',5);
+  var po=panel("l","신규 PO 3건","접수 완료 · 확정 561면 + 173면 = 734면",tbl(["프로젝트","PO","수량","단계","납품 구간","인도지","FAT","결제 · 취소 조건"],[
+    ["Coffee","PO-000319","7","2항차 편입 (생산 26-10~11)","2027-01-19 ~ 02-12","Douglas, GA","2026-11-18","표준 MSA · Deposit·SOP 청구 완료"],
+    ["GoldenEye","PO-000327","116 (29×4)",stDot("mid","릴리스 대기 12/15"),"2027-06-09 ~ 2028-04-16","TBD-Texas","2027-03-26","SOP 30% · 릴리스 전 취소수수료 0%"],
+    ["Eagle","PO-000213","57 (11·23·23)","PO 접수","2027-11-12 ~ 2028-03-01","Lewisville 2","2027-03-26 (오기 가능성)","Deposit 입금 · SOP 25% 청구 12/15"],
+    {cls:"tot",c:["합계","","180","","","","",""]}],{num:[2]}),12);
+  var SEQ=[["2027-05-11","GoldenEye B1",29,"2027-06-09","2027-07-17"],["2027-08-10","GoldenEye B2",29,"2027-08-31","2027-10-16"],["2027-10-12","Eagle B1",11,"2027-11-12","2027-12-18"],["2027-11-10","GoldenEye B3",29,"2027-12-09","2028-01-16"],["2027-11-18","Eagle B2",23,"2027-12-19","2028-01-24"],["2027-12-17","Eagle B3",23,"2028-01-25","2028-03-01"],["2028-02-09","GoldenEye B4",29,"2028-03-08","2028-04-16"]];
+  var seq=panel("l","GoldenEye · Eagle 대홍전기 출고 순서","출고 = Delivery Date − 60일 − 여유 7일 · 주말이면 직전 금요일 · Eagle B3는 연말 휴무 회피로 12/17 · 출항 = 출고 다음 주 수요일",tbl(["대홍전기 출고","배치","수량","납품 개시","Delivery Date","출항","도착 예상","여유"],SEQ.map(function(r){var t0=D(r[0])+state.slip*864e5,f=sail(t0),ea=arrOf(t0,state.tr);return r.concat([mdw(f),mdw(ea),marg(days(ea,D(r[4])))]);}).filter(function(r){return state.proj==="all"||(state.proj==="GE"&&r[1].indexOf("Golden")===0)||(state.proj==="EG"&&r[1].indexOf("Eagle")===0);}).concat(state.proj==="all"?[{cls:"tot",c:["합계","",173,"","","","",""]}]:[]),{num:[2]}),7);
+  /* monthly load */
+  var load={};
+  SH.forEach(function(s){var a=D(s.prod[0]),b=D(s.prod[1]),n=days(a,b)+1,per=s.q/n;for(var k=0;k<n;k++){var d=new Date(a+k*864e5),key=d.getUTCFullYear()+"-"+((d.getUTCMonth()+1)<10?"0":"")+(d.getUTCMonth()+1);load[key]=(load[key]||0)+per;}});
+  var keys=Object.keys(load).sort(), CAP=150, top=CAP*1.2;
+  var bars='<div class="cap" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div class="cb" title="'+k+' 제작 '+v+'면"><span>'+v+'</span><i style="height:'+(v/top*100*0.82).toFixed(1)+'%"></i></div>';}).join("")+'<div class="cl" style="bottom:'+(CAP/top*100*0.82).toFixed(1)+'%"><span>캐파 150</span></div></div>'
+    +'<div class="capx" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div>'+k.replace("2026-","26.").replace("2027-","27.").replace(/\.0/,".")+'월<br>잔여 '+Math.max(0,CAP-v)+'</div>';}).join("")+'</div>';
+  var cap=panel("l","월별 제작 물량과 캐파 150면","잔여 = 150 − 확정 부하",bars+note("26년 11~12월이 가장 빡빡합니다. 이 구간에 hold 물량을 얹으면 확정 수주의 버퍼가 줄어듭니다."),5);
+  return '<div class="grid">'+etaPanel()+comp+lead+dst+addr+po+seq+cap+'</div>';
+}
+
+/* ---------- 대홍전기 출고 → 출항 → 도착 예상 ---------- */
+var WD=["일","월","화","수","목","금","토"], PRE=7; /* 운송 기준: 출고 +60일 = 출항 +53일 (출고→출항 7일) */
+function mdw(ms){var d=new Date(ms);return (d.getUTCMonth()+1)+"/"+d.getUTCDate()+"("+WD[d.getUTCDay()]+")";}
+/* 출항 = 대홍전기 출고일이 속한 주의 다음 주 수요일 */
+/* 실제 출항 (선사 확인분) — [대홍전기 출고 시작, 출고 끝, 실제 출항일, 선명, 도착항, 도착항 입항 예정] */
+var ACTSAIL=[["2026-10-26","2026-10-30","2026-11-12","MAERSK SALTORO 643E","Houston Bay Port","2026-12-06"]];
+function actSail(t){for(var i=0;i<ACTSAIL.length;i++){var a=ACTSAIL[i]; if(t>=D(a[0])&&t<=D(a[1])) return a;} return null;}
+function sail(t){var a=actSail(t); if(a) return D(a[2]); var dow=new Date(t).getUTCDay(), mon=t-((dow+6)%7)*864e5; return mon+9*864e5;}
+function span2(a,b){return a===b?mdw(a):mdw(a)+" ~ "+mdw(b);}
+function shipSpan(n){
+  var cur="",a=null,b=null;
+  DAILY.forEach(function(r){if(r[0])cur=r[0]; if(cur===n){var t=D(r[1]); if(a===null||t<a)a=t; if(b===null||t>b)b=t;}});
+  return [a,b];
+}
+function slipFor(a){return a>T?state.slip:0;}
+function calcRes(){
+  var v=state.cd; if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)) return '<div class="stat" style="grid-column:1/-1"><div class="s">대홍전기 출고일을 선택하면 출항·도착 예상일이 계산됩니다.</div></div>';
+  var s0=D(v), sl=sail(s0);
+  return '<div class="stat"><div class="l">출항 (다음 주 수)</div><div class="v">'+mdw(sl)+'</div><div class="s">'+fmt(sl)+'</div></div>'
+   +[[actSail(s0)?"실제 출항 +46일":"출항 +53일",arrOf(s0,"sail")],["출고 +60일",s0+60*864e5]].map(function(x){
+    return '<div class="stat"><div class="l">도착 · '+x[0]+'</div><div class="v">'+mdw(x[1])+'</div><div class="s">'+fmt(x[1])+'</div></div>';
+  }).join("");
+}
+function etaPanel(){
+  var rows=[];
+  SH.filter(shHas).forEach(function(s){
+    var sp=shipSpan(s.n), a=sp[0], b=sp[1]; if(a===null) return;
+    var sl=slipFor(a), as=a+sl*864e5, bs=b+sl*864e5, fa=sail(as), fb=sail(bs), ea=arrOf(as,state.tr), eb=arrOf(bs,state.tr);
+    var mg=marginOf(s,sl);
+    var stt=eb<=T?stDot("good","도착 완료"):(fa<=T?stDot("mid","운송 중"):(as<=T?stDot("mid","출항 대기"):stDot("off","출고 전")));
+    rows.push([s.n+'<span class="sub">'+codes(s)+'</span>',
+      span2(as,bs)+(sl?'<span class="sub c-bad">+'+sl+'일 지연</span>':""),
+      span2(fa,fb)+(actSail(as)?'<span class="sub"><b>실제 출항</b> · '+actSail(as)[3]+' · '+actSail(as)[4].split(" ")[0]+' '+md(actSail(as)[5])+' 입항</span>':""),
+      '<b>'+span2(ea,eb)+'</b>',
+      mdw(s.deadline),
+      marg(mg),
+      stt]);
+  });
+  var seg1=trSeg();
+  var seg2='<div class="seg" role="group" aria-label="출고 지연">'+[[0,"계획대로"],[3,"+3일"],[7,"+7일"],[14,"+14일"],[30,"+30일"]].map(function(v){return '<button data-slip="'+v[0]+'" aria-pressed="'+(state.slip===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
+  var ctl='<div class="ctl"><div><span class="lb">운송 기준</span>'+seg1+'</div><div><span class="lb">출고 지연 시뮬레이션</span>'+seg2+'</div></div>';
+  var tb=rows.length?tbl(["항차 · 프로젝트","대홍전기 출고","출항 (실제 · 계획은 다음 주 수)","도착 예상","인도 기한","여유","상태"],rows,{ctr:[6]}):'<div class="empty">이 프로젝트는 아직 항차에 배정되지 않았습니다. GoldenEye · Eagle은 아래 순서표에서 확인하세요.</div>';
+  var calc='<div class="ctl" style="align-items:flex-start;margin-top:2px"><div><label class="lb" for="cdate">대홍전기 출고일을 직접 입력</label><br><input type="date" id="cdate" value="'+state.cd+'"></div><div class="calc" id="cres">'+calcRes()+'</div></div>';
+  var dl=SH.filter(shHas).length?'<details style="margin-top:2px"><summary>일자별 대홍전기 출고 → 출항 → 도착 예상 <small>하루 단위 · 위에서 고른 운송 기준·지연 반영</small></summary><div class="dbody">'
+    +tbl(["항차","대홍전기 출고","프로젝트 · 수량","항차 누계","출항","도착 예상"],DAILY.map(function(r,i){
+      var cur="";for(var k=i;k>=0;k--){if(DAILY[k][0]){cur=DAILY[k][0];break;}}
+      var sh=SH.filter(function(x){return x.n===cur;})[0]; if(sh&&!shHas(sh)) return null;
+      var t=D(r[1])+slipFor(shipSpan(cur)[0])*864e5, f=sail(t);
+      return [r[0]||'&nbsp;',mdw(t),r[2],r[4],mdw(f),'<b>'+mdw(arrOf(t,state.tr))+'</b>'];
+    }).filter(Boolean),{num:[3]})+'</div></details>':"";
+  return panel("l","대홍전기 출고 · 출항 · 도착 예상","출항 = 실제 출항일(ATD), 없으면 출고 다음 주 수요일(ETD) · 도착 = "+(state.tr==="sail"?"ATD + 46일 / ETD + 53일":"출고일 + 60일"),ctl+tb+calc+dl+note("포워더 기준(11/13): 출고일 +60일 = Stuffing·CY 반입 7 + 출항 전 지연 5~7 + 해상 30 + 도착·하역 지연 7 + Transloading·delivery 7~9일. 계획 출항일(ETD) 기준은 Stuffing 7일을 뺀 +53일, 실제 출항일(ATD)이 확인된 항차는 출항 전 지연까지 뺀 +46일입니다. 지연이 실제로 없으면 약 7일 빨리 도착합니다. 고른 기준이 이 표와 항차 현황·간트·여유 KPI·GoldenEye·Eagle 순서표에 함께 적용됩니다."),12);
+}
+
+/* ---------- TAB: 이슈 ---------- */
+function tabRisk(){
+  var iss=ITEMS.filter(function(i){return pv(i)&&i.k&&i.s!=="done";}).sort(function(a,b){var ra=a.s==="risk"?0:1,rb=b.s==="risk"?0:1;if(ra!==rb)return ra-rb;return cmp(a,b);});
+  var pri=panel("risk","우선순위 이슈","핵심 "+iss.length+"건 · 전체는 ‘담당별 · 일정별’ 보기",'<div class="rows">'+(iss.length?iss.map(function(i){return itemEl(i);}).join(""):'<div class="empty">해당 항목이 없습니다.</div>')+'</div>',7,"rs2");
+  var mis=panel("risk","문서 간 불일치","",tbl(["항목","한쪽 문서","다른 문서","판정"],[
+    ["Childress 1","납기표 13/25/25/25/25","대홍 17/24/24/24/24",stDot("bad","전 배치 상이")],
+    ["Warrenton 1","납기표 13/22/22/22/22","대홍 13/24/24/24/16",stDot("bad","B2~B5 상이")],
+    ["Abilene 9 · 10","B1 10+10 / B2~B5 각 40","동일",stDot("good","8/31 해소")],
+    ["Coffee 납기","출고표 2027-01-31","PO 01-19 ~ 02-12",stDot("good","11/11 Rev.06 기준 1/31 적용")],
+    ["Warrenton 1 납기","Rev.06 2/22 · 3/24 · 4/23 (B1 2026 표기는 2027로 정정)","PO 3/28 · 4/25 · 4/25",stDot("good","11/11 Rev.06 기준 적용")],
+    ["3항차 Factory Release","일자표 12-24","항차표 12-25",stDot("mid","하루 차이")]],{}),5);
+  var cl=panel("risk","GoldenEye PO — 확보되지 않은 조항","PO 원문 A-2",tbl(["항목","판정"],[
+    ["납기 연장 (Buyer 지연 시)",stDot("mid","부분 확보 — 릴리스에 걸리지 않음")],
+    ["릴리스가 A-2 마일스톤인가",stDot("bad","공백")],
+    ["릴리스 미이행 시 처리",stDot("bad","없음")],
+    ["릴리스 전 자재 발주 금지",stDot("bad","없음")],
+    ["취소수수료 요율",stDot("off","MSA 16.5 확인 필요")]],{}),5);
+  var par='<details style="margin-top:14px"><summary>후속 파라미터 초안 <small>Mike 회신 전 정렬용 · release 기준 리드타임과 캐파 예약</small></summary><div class="dbody">'
+    +'<div class="flow" style="--n:5"><div class="fl h"><div class="a">Firm release</div><div class="b">기산점</div></div><div class="fl"><div class="a">자재 수급 3개월</div><div class="b">release +3개월</div><div class="c">제작 착수 (SOP)</div></div><div class="fl"><div class="a">제작 1개월</div><div class="b">release +4개월</div><div class="c">출고</div></div><div class="fl"><div class="a">운송 up to 60일</div><div class="b">release +6개월</div><div class="c">납품 개시</div></div><div class="fl"><div class="a">release deadline</div><div class="b">개시 −180일</div><div class="c">GoldenEye B1 → 2026-12-10</div></div></div>'
+    +'<ol class="steps"><li><div><b>월 제작 캐파 150면을 문서에 명시</b><span>예약 한도 협의의 기준선</span></div></li><li><div><b>hold 물량의 월별 예약 한도</b><span>해당 월 잔여 캐파의 일정 비율(예: 50%)까지</span></div></li><li><div><b>예약 유효기간 = release deadline</b><span>미이행 시 자동 해제, 재예약은 그 시점 잔여 캐파 기준</span></div></li><li><div><b>표준 리드타임 내 납기 요청은 case-by-case</b><span>자재 발주 승인서 또는 부분 선수금을 조건으로</span></div></li></ol>'
+    +tbl(["월","26-09","26-10","26-11","26-12","27-01","27-02","27-03","27-04~"],[["확정 부하",76,97,120,122,99,36,4,0],["잔여 (150 기준)",74,53,30,28,51,114,146,150]],{num:[1,2,3,4,5,6,7,8]})+'</div></details>';
+  var ref='<details style="margin-top:10px"><summary>참고 자료 <small>FUSE · 사내 일보 교차 확인 · 계산 기준</small></summary><div class="dbody">'
+    +note("<b>FUSE (ACE 사급)</b> 실보유 404EA (08-14 입고 16 → 08-20 불출 12 → 08-27 입고 400). 추가 입고 필요 96EA = 단락시험 보충 12 + Coffee 84. Eaton 5,436 + Schneider 1,212 소요에 더해지며 Eaton은 5항차 누적 여유 0입니다. 10/30 Schneider DC Fuse 168개가 첫 입고됐습니다 (수입검사 입회).")
+    +note("<b>사내 생산일보 교차 확인 (9/08)</b> DC Cabinet은 대홍 외주 생산이라 ACE 함안·칠서 일보에는 없습니다. 환경안전팀 ‘페인트 이슈사항 보고서’(9/09)는 도장 요구 ①·⑩ 회신 자료의 출발점일 수 있고, ABB Audit 결과는 ABB 480V 차단기 공급 조건과 연결될 수 있습니다.")
+    +note("<b>계산 기준</b> 도착일 = 출고일 + 운송일. 여유 = 해당 항차 배치 중 가장 이른 Delivery Date − 도착일. 월별 생산은 대홍 생산일정을 일할 배분했습니다.")+'</div></details>';
+  return '<div class="grid">'+pri+mis+cl+'</div>'+par+ref;
+}
+
+/* ---------- shell ---------- */
+/* ---------- TAB: 매출 (최종 인도월 = 매출 인식 시점, 대시보드 데이터 기준) ---------- */
+var UNITP=46600, FXR=1250; /* UNITP = 기존 단가 (현행 PO, 삭제하지 않음) */
+/* 변경 단가 (대당, 해상 기준) — [단가, 상태] · A9·A10은 CO #003·#004 확정, C1 CCO #003($6,028,663)·W1 CCO #006($5,388,451)은 11/19 승인(본품 $44,637 + 운송 $1,809 + 관세 $6,905), CF CCO #001($384,034)은 11/06 승인(본품 $44,637 + 운송 $3,320 + 관세 $6,905), Eagle·GoldenEye는 TBD라 기존 단가 */
+var UPN={A9:[54215,"CO 확정"],A10:[54215,"CO 확정"],C1:[53351,"CCO #003 확정"],W1:[53351,"CCO #006 확정"],CF:[54862,"CCO #001 확정"],SP:[54245,"프로젝트별 평균 (추가 PO)"],EG:[46600,"TBD · 기존"],GE:[46600,"TBD · 기존"]};
+function prCell(k){var n=UPN[k]; if(!n) return '<span class="mut">—</span>'; return (n[0]>UNITP?'<b>$'+fm(n[0])+'</b>':'$'+fm(n[0]))+'<span class="sub">'+n[1]+(n[0]>UNITP?' · 기존 $'+fm(UNITP):'')+'</span>';}
+function upr(k){return state.pr==="old"?UNITP:((UPN[k]||[UNITP])[0]);}
+var MK=["2611","2612","2701","2702","2703","2704","2705","2706","2707","2708","2709","2710","2711","2712","281Q","282Q"];
+var MKL={"2611":"26.11","2612":"26.12","281Q":"28.1Q","282Q":"28.2Q"};
+MK.forEach(function(k){if(!MKL[k]) MKL[k]="27."+(+k.slice(2));});
+/* 프로젝트 · PO · 수량 · 단계 — 모두 이 보드의 인보이스 · PO 데이터 */
+var REVROWS=[
+ ["A9","Abilene 9","PO-000159",170,"확정"],["A10","Abilene 10","PO-000167",170,"확정"],["C1","Childress 1","PO-000175",113,"확정"],
+ ["W1","Warrenton 1","PO-000184",101,"확정"],["CF","Coffee","PO-000319",7,"확정"],["SP","예비 · 교체","추가 PO",7,"확정"],
+ ["EG","Eagle","PO-000213",57,"PO 접수 · 마스터플랜 미반영"],["GE","Golden Eye","PO-000327",116,"릴리스 대기 12/15"]
+];
+var GESEQ=[["2027-05-11","GE","GoldenEye B1",29],["2027-08-10","GE","GoldenEye B2",29],["2027-11-10","GE","GoldenEye B3",29],["2028-02-09","GE","GoldenEye B4",29],["2027-10-12","EG","Eagle B1",11],["2027-11-18","EG","Eagle B2",23],["2027-12-17","EG","Eagle B3",23]];
+function mkOf(ms){var d=new Date(ms),y=d.getUTCFullYear(),m=d.getUTCMonth()+1; if(y<=2026) return m>=12?"2612":"2611"; if(y===2027) return "27"+(m<10?"0":"")+m; return (y===2028&&m<=3)?"281Q":"282Q";}
+/* 인식월(도착 시점) = 항차(배치)의 마지막 대홍전기 출고일 + 운송일 / 출고월 = 마지막 대홍전기 출고일이 속한 달 */
+function skOf(ms){var d=new Date(ms),m=d.getUTCMonth()+1; return String(d.getUTCFullYear()).slice(2)+(m<10?"0":"")+m;}
+function skLabel(k){return k.slice(0,2)+"."+(+k.slice(2));}
+function revPlan(){
+  var P=[], A={}, S={}; REVROWS.forEach(function(r){A[r[0]]={};S[r[0]]={};});
+  function add(q,k,m,ship,ar,qty){q[k][m]=(q[k][m]||0)+qty;}
+  SH.forEach(function(sh){
+    var sp=shipSpan(sh.n); if(sp[0]===null) return;
+    var e=arrOf(sp[1],state.rt), mk=mkOf(e), sk=skOf(sp[1]);
+    sh.order.forEach(function(k){add(A,k,mk,0,0,sh.m[k]); add(S,k,sk,0,0,sh.m[k]);});
+    P.push({n:sh.n,sub:codes(sh),ship:sp[1],arr:e,mk:mk,sk:sk,q:sh.q,usd:sh.order.reduce(function(t,k){return t+sh.m[k]*upr(k);},0)});
+  });
+  var stq={}; STORE.forEach(function(x){var e=D(x[4]); add(A,x[0],mkOf(e),0,0,x[2]); add(S,x[0],skOf(D("2026-12-31")),0,0,x[2]); stq[x[0]]=(stq[x[0]]||0)+x[2];});
+  if(STQ) P.push({n:"예비 · 교체 (항차 미배정 · 가정)",sub:Object.keys(stq).map(function(k){return k+" "+stq[k];}).join(" · "),ship:D("2026-12-31"),arr:D("2027-03-28"),mk:mkOf(D("2027-03-28")),sk:skOf(D("2026-12-31")),q:STQ,usd:Object.keys(stq).reduce(function(t,k){return t+stq[k]*upr(k);},0)});
+  GESEQ.forEach(function(g){var sh=D(g[0]), e=arrOf(sh,state.rt), mk=mkOf(e), sk=skOf(sh); add(A,g[1],mk,0,0,g[3]); add(S,g[1],sk,0,0,g[3]); P.push({n:g[2],sub:"",ship:sh,arr:e,mk:mk,sk:sk,q:g[3],usd:g[3]*upr(g[1])});});
+  P.sort(function(x,y){return x.arr-y.arr;});
+  return {A:A,S:S,P:P};
+}
+function revVal(q,u,k){
+  if(!q) return '<span class="mut">–</span>';
+  if(u==="qty") return fm(q);
+  return money(q*upr(k),u);
+}
+function money(usd,u){if(!usd) return '<span class="mut">–</span>'; return u==="krw"?(usd*FXR/1e8).toFixed(1):(usd/1e6).toFixed(2);}
+function tabRev(){
+  var u=state.ru, view=state.rv, PL=revPlan(), R=view==="ship"?PL.S:PL.A;
+  var rows=REVROWS.filter(function(r){return state.proj==="all"||r[0]===state.proj;});
+  /* 열 구성: 도착 기준은 26.12~28.2Q, 출고 기준은 첫 출고월~마지막 출고월을 월 단위로 */
+  var cols,lab;
+  if(view==="ship"){
+    var ks=PL.P.map(function(p){return p.sk;}).sort(), c0=ks[0], c1=ks[ks.length-1]; cols=[]; lab=skLabel;
+    var y=+c0.slice(0,2), m=+c0.slice(2);
+    while(true){var k=(y<10?"0":"")+y+(m<10?"0":"")+m; cols.push(k); if(k===c1||cols.length>40) break; m++; if(m>12){m=1;y++;}}
+  } else { cols=null; lab=function(k){return MKL[k];}; }
+  var tot={},totU={},tq=0,tU=0;
+  rows.forEach(function(r){tq+=r[3]; tU+=r[3]*upr(r[0]); Object.keys(R[r[0]]).forEach(function(k){tot[k]=(tot[k]||0)+R[r[0]][k]; totU[k]=(totU[k]||0)+R[r[0]][k]*upr(r[0]);});});
+  if(!cols) cols=MK.filter(function(k){return k!=="2611"||tot[k]>0;});
+  function ysum(p,o){var a=0; o=o||tot; Object.keys(o).forEach(function(k){if(k.slice(0,2)===p) a+=o[k];}); return a;}
+  var y26=ysum("26"), y27=ysum("27"), y28=ysum("28");
+  /* KPI는 항상 MPS 도착 시점(매출 인식) 기준 */
+  var totA={},totAU={}; rows.forEach(function(r){Object.keys(PL.A[r[0]]).forEach(function(k){totA[k]=(totA[k]||0)+PL.A[r[0]][k]; totAU[k]=(totAU[k]||0)+PL.A[r[0]][k]*upr(r[0]);});});
+  function ysumA(p,o){var a=0; o=o||totA; Object.keys(o).forEach(function(k){if(k.slice(0,2)===p) a+=o[k];}); return a;}
+  var a26=ysumA("26"), a27=ysumA("27"), a28=ysumA("28");
+  var conf=rows.filter(function(r){return r[4]==="확정";}).reduce(function(a,r){return a+r[3];},0), hold=tq-conf;
+  var usdM=function(v){return "$"+(v/1e6).toFixed(2)+"M";}, krw=function(v){return (v*FXR/1e8).toFixed(1)+"억원";};
+  var tOld=rows.reduce(function(t,r){return t+r[3]*UNITP;},0), tNew=rows.reduce(function(t,r){return t+r[3]*((UPN[r[0]]||[UNITP])[0]);},0);
+  var p1=PL.P.filter(function(p){return p.n==="1항차";})[0];
+  var kp='<div class="kpis">'
+   +'<div class="kpi"><span class="l">총 수량</span><span class="v">'+fm(tq)+'<small>면</small></span><span class="s">확정 '+fm(conf)+' + 마스터플랜 미반영 '+fm(hold)+'</span></div>'
+   +'<div class="kpi"><span class="l">매출 규모 ('+(state.pr==="old"?"기존 단가 $46,600":"변경 단가")+')</span><span class="v">'+usdM(tU).replace("M","")+'<small>M</small></span><span class="s">'+(state.pr==="old"?"변경 단가 적용 시 "+usdM(tNew)+" (+"+usdM(tNew-tOld)+")":"기존 단가 "+usdM(tOld)+" 대비 +"+usdM(tNew-tOld))+'</span></div>'
+   +'<div class="kpi"><span class="l">2026년 인식 (MPS 도착)</span><span class="v">'+fm(a26)+'<small>면</small></span><span class="s">'+usdM(ysumA("26",totAU))+(p1?' · 1항차 도착 '+mdw(p1.arr):"")+'</span></div>'
+   +'<div class="kpi"><span class="l">2027년 인식 (MPS 도착)</span><span class="v">'+fm(a27)+'<small>면</small></span><span class="s">'+usdM(ysumA("27",totAU))+'</span></div>'
+   +'<div class="kpi"><span class="l">2028년 이후</span><span class="v">'+fm(a28)+'<small>면</small></span><span class="s">'+usdM(ysumA("28",totAU))+' · Eagle · GoldenEye</span></div>'
+   +'<div class="kpi"><span class="l">현재 인식 완료</span><span class="v">0<small>면</small></span><span class="s">1항차 100면 출고 완료 · 도착 대기</span></div>'
+   +'</div>';
+  var segU='<div class="seg" role="group" aria-label="단위">'+[["qty","수량 (면)"],["usd","매출 USD (백만)"],["krw","매출 억원 @1,250"]].map(function(v){return '<button data-ru="'+v[0]+'" aria-pressed="'+(u===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
+  var segP='<div class="seg" role="group" aria-label="단가">'+[["new","변경 단가"],["old","기존 단가 $46,600"]].map(function(v){return '<button data-pr="'+v[0]+'" aria-pressed="'+(state.pr===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
+  var segR='<div class="seg" role="group" aria-label="운송 기준">'+[["ship","출고일 기준 +60일"],["sail","출항일 기준 +53일 (실제 출항 +46일)"]].map(function(v){return '<button data-rt="'+v[0]+'" aria-pressed="'+(state.rt===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
+  var ctl='<div class="ctl"><div><span class="lb">단위</span>'+segU+'</div>'+(u==="qty"?"":'<div><span class="lb">단가</span>'+segP+'</div>')+(view==="ship"?"":'<div><span class="lb">운송 기준 (대홍전기 출고 → 도착)</span>'+segR+'</div>')+'</div>';
+  var head=["PJT","PO","변경 단가","수량"].concat(cols.map(lab));
+  var body=rows.map(function(r){
+    return [r[1]+(r[4]==="확정"?"":'<span class="sub">'+r[4]+'</span>'),r[2],prCell(r[0]),fm(r[3])].concat(cols.map(function(k){return revVal(R[r[0]][k]||0,u,r[0]);}));
+  });
+  var cum=0, cumU=0, cumRow=["누계 "+(u==="qty"?"(면)":(u==="usd"?"(USD 백만)":"(억원)")),"","",""], cumPct=["누계 (%)","","",""];
+  var sumf=function(q,usd){return q?(u==="qty"?fm(q):money(usd,u)):'<span class="mut">–</span>';};
+  cols.forEach(function(k){cum+=(tot[k]||0); cumU+=(totU[k]||0); cumRow.push(sumf(cum,cumU)); cumPct.push(u==="qty"?(tq?(cum/tq*100).toFixed(0)+"%":"–"):(tU?(cumU/tU*100).toFixed(0)+"%":"–"));});
+  body.push({cls:"tot",c:["합계","","",fm(tq)].concat(cols.map(function(k){return sumf(tot[k]||0,totU[k]||0);}))});
+  body.push({cls:"emph",c:cumRow}); body.push({cls:"emph",c:cumPct});
+  var ttl=view==="ship"?"대홍전기 출고월별 물량":"최종 인도월별 매출 인식 계획";
+  var sub=view==="ship"?"대홍전기 출고 기준 · 항차 마지막 출고일이 속한 달":"MPS 도착(매출 인식) 기준 · "+(state.pr==="old"?"기존 단가 $46,600/면":"프로젝트별 변경 단가")+" · 환율 1,250원";
+  var nt=view==="ship"
+    ?"출고월 = 항차(배치) 마지막 <b>대홍전기 출고일</b>이 속한 달입니다. 출고 계획은 이 보드의 항차 일정(1항차 실적, 2~6항차 계획)과 GoldenEye · Eagle 출고 순서표(Delivery Date − 60일)를 그대로 씁니다. 금액은 고른 단가로 환산한 참고값이며 매출 인식은 ‘MPS 도착 기준’ 보기에서 확인하세요."
+    :"매출 인식 = <b>MPS 도착</b> 시점(11/30 확인). 인식월 = 항차 마지막 <b>"+(state.rt==="sail"?"출항일 + 53일 (실제 출항 확인분은 + 46일)":"대홍전기 출고일 + 60일")+"</b>이 속한 달입니다 (포워더 기준: 해상 30일 + 하역·Transloading·MPS 배송 포함). 금액은 "+(state.pr==="old"?"수량 × 기존 단가 $46,600":"수량 × 프로젝트별 변경 단가 (A9·A10·C1·W1·Coffee CO 확정, 예비·교체는 프로젝트별 평균, Eagle·GoldenEye는 기존 단가)")+"입니다. 항공 운임 · 추가 자재는 넣지 않았습니다.";
+  var main=panel(null,ttl,sub,ctl+tbl(head,body,{num:[2,3].concat(cols.map(function(_,i){return i+4;}))})+note(nt),12);
+  var mx=Math.max.apply(null,cols.map(function(k){return tot[k]||0;}).concat([1])), top=mx*1.18;
+  var cf={},hd={}; cols.forEach(function(k){cf[k]=0;hd[k]=0;});
+  rows.forEach(function(r){cols.forEach(function(k){var q=R[r[0]][k]||0; if(r[4]==="확정") cf[k]+=q; else hd[k]+=q;});});
+  var bars='<div class="cap" style="--n:'+cols.length+';height:170px">'+cols.map(function(k){
+    var t=cf[k]+hd[k];
+    return '<div class="cb" title="'+lab(k)+' 확정 '+cf[k]+' · 미반영 '+hd[k]+'">'+(t?'<span>'+t+'</span>':"")
+      +(hd[k]?'<i style="height:'+(hd[k]/top*100*0.82).toFixed(1)+'%;background:var(--b4)"></i>':"")
+      +(cf[k]?'<i style="height:'+(cf[k]/top*100*0.82).toFixed(1)+'%"></i>':"")+'</div>';}).join("")+'</div>'
+    +'<div class="capx" style="--n:'+cols.length+'">'+cols.map(function(k){return '<div>'+lab(k)+'</div>';}).join("")+'</div>'
+    +'<div class="leg" style="margin-top:6px"><span><em style="background:var(--teal)"></em>확정 (1~6항차)</span><span><em style="background:var(--b4)"></em>마스터플랜 미반영 (GoldenEye · Eagle)</span></div>';
+  var chart=panel(null,view==="ship"?"월별 출고 물량":"월별 인식 물량","면 · 막대 위 숫자는 합계",bars,7);
+  var YR=[["2026",y26],["2027",y27],["2028 이후",y28]];
+  var ys=panel(null,view==="ship"?"연도별 출고":"연도별 인식","합계 "+fm(tq)+"면",tbl(["연도","면수","USD (백만)","억원","비중"],YR.map(function(y){var v=ysum(y[0]==="2028 이후"?"28":y[0].slice(2),totU); return [y[0],fm(y[1]),(v/1e6).toFixed(2),(v*FXR/1e8).toFixed(1),tU?(v/tU*100).toFixed(0)+"%":"–"];}).concat([{cls:"tot",c:["합계",fm(tq),(tU/1e6).toFixed(2),(tU*FXR/1e8).toFixed(1),"100%"]}]),{num:[1,2,3,4]}),5);
+  var plRows=PL.P.filter(function(p){return state.proj==="all"||(p.sub?p.sub.indexOf(state.proj+" ")>-1:(state.proj==="GE"?p.n.indexOf("Golden")===0:(state.proj==="EG"&&p.n.indexOf("Eagle")===0)));}).map(function(p){
+    return [p.n+(p.sub?'<span class="sub">'+p.sub+'</span>':""),mdw(p.ship),'<b>'+skLabel(p.sk)+'</b>',mdw(p.arr),'<b>'+MKL[p.mk]+'</b>',fm(p.q),(p.usd/1e6).toFixed(2)];});
+  var sch=panel(null,"항차별 출고 · 인식 일정","MPS 도착 = "+(state.rt==="sail"?"출항일 + 53일 (실제 출항 + 46일)":"마지막 출고일 + 60일"),tbl(["항차 · 배치","대홍전기 출고","출고월","도착 예상","인식월","면수","USD (백만)"],plRows,{num:[5,6]}),7);
+  var lastY=p1?days(p1.ship,D("2026-12-31")):0, slack=p1?days(p1.arr,D("2026-12-31")):0;
+  var prs=rows.map(function(r){var n=(UPN[r[0]]||[UNITP,""]); return [r[1],"$"+fm(UNITP),"<b>$"+fm(n[0])+"</b>",n[1],fm(r[3]),usdM(r[3]*UNITP),usdM(r[3]*n[0]),(n[0]>UNITP?'<b class="c-good">+'+usdM(r[3]*(n[0]-UNITP))+'</b>':'<span class="mut">—</span>')];});
+  prs.push({cls:"tot",c:["합계","","","",fm(tq),usdM(tOld),usdM(tNew),'<b class="c-good">+'+usdM(tNew-tOld)+'</b>']});
+  var price=panel(null,"단가 — 기존 vs 변경","대당 · 해상 기준 · 항공 운임 · 관세 구성은 INVOICE TRACKER",tbl(["PJT","기존 단가","변경 단가","상태","수량","기존 매출","변경 매출","증액"],prs,{num:[1,2,4,5,6,7]}),12);
+  var chk=panel(null,"확인 필요","초안 가정",'<ol class="steps">'
+    +'<li><div><b>2026년 연말 컷오프</b><span>1항차 마지막 출고 '+(p1?mdw(p1.ship):"")+' → '+trTxt(state.rt)+' = '+(p1?mdw(p1.arr):"")+(slack>=0?' · 12/31까지 '+slack+'일 여유':' · 연도 경과')+' (출고 후 '+lastY+'일 안에 도착하지 못하면 2026년 인식 0면)</span></div></li>'
+    +'<li><div><b>인식 시점 — 확정</b><span>MPS 도착 기준 (11/30 확인)</span></div></li>'
+    +'<li><div><b>단가</b><span>A9 · A10 $54,215, C1 · W1 $53,351, Coffee $54,862 모두 CO 확정 (Coffee 11/06 · C1·W1 11/19 승인). 예비·교체 7대는 별도 PO 확인 필요. Eagle · GoldenEye는 TBD라 기존 $46,600</span></div></li>'
+    +'<li><div><b>미반영 173면</b><span>GoldenEye 116(릴리스 기한 12/15 경과 · SOP 30% 12/15 청구 → 확정 여부 확인) · Eagle 57은 대홍 마스터플랜에 없음</span></div></li></ol>',5);
+  return kp+'<div class="grid">'+main+chart+ys+sch+chk+price+'</div>';
+}
+
+/* ---------- TAB: 프로젝트별 생산 · 출고 계획 (Master Plan Rev.06 · 출고일정 · Panel No.) ---------- */
+/* 배치별 대홍전기 출고 계획: [첫 출고일, 마지막 출고일, S/N 시작, S/N 끝, 실적(1)] — Rev.06 Daily Factory Release Schedule */
+var PJREL={
+ "A9 B1":["2026-10-26","2026-10-27",1,10,1],"A9 B2":["2026-10-26","2026-10-28",11,50,1],
+ "A10 B1":["2026-10-28","2026-10-29",51,60,1],"A10 B2":["2026-10-29","2026-10-30",61,100,1],
+ "A9 B3":["2026-11-23","2026-11-24",101,140,1],"A10 B3":["2026-11-25","2026-11-30",141,180,1],
+ "C1 B1":["2026-11-27","2026-11-30",181,197,1],"CF B1":["2026-11-30","2026-11-30",198,204,1],
+ "W1 B1":["2027-01-21","2027-01-21",205,217,0],"A9 B4":["2026-12-21","2026-12-28",218,257,0],
+ "A10 B4":["2026-12-22","2026-12-29",258,297,0],"C1 B2":["2026-12-29","2026-12-29",298,321,0],
+ "W1 B2":["2027-01-22","2027-01-22",322,345,0],"A9 B5":["2027-01-18","2027-01-19",346,385,0],
+ "A10 B5":["2027-01-19","2027-01-21",386,425,0],"W1 B3":["2027-02-15","2027-02-16",426,449,0],
+ "C1 B3":["2027-02-16","2027-02-17",450,473,0],"C1 B4":["2027-02-17","2027-02-18",474,497,0],
+ "C1 B5":["2027-02-18","2027-02-19",498,521,0],"W1 B4":["2027-03-18","2027-03-19",522,545,0],
+ "W1 B5":["2027-03-19","2027-03-19",546,561,0],
+ "SP A9 예비":["2027-01-21","2027-01-21",565,565,0],"SP A10 예비":["2027-01-21","2027-01-21",566,566,0],"SP CF 예비":["2027-01-21","2027-01-21",562,562,0],"SP 추가 미정":["2027-01-22","2027-01-22",563,564,0],"SP C1 예비":["2027-02-19","2027-02-19",0,0,0],"SP W1 예비":["2027-02-19","2027-02-19",0,0,0]
+};
+/* 항차 미배정 (Master Plan 11/30): 추가 PO 예비 · 교체 7대 — 대홍 미발주 · 출고 항차 미정 — [코드, 배치, 수량, 납품 개시, Delivery, S/N 시작, S/N 끝] */
+var STORE=[];
+var STQ=STORE.reduce(function(t,x){return t+x[2];},0);
+/* GoldenEye · Eagle: [프로젝트, 배치, 수량, 대홍전기 출고(Delivery Date − 67일: 운송 60일 + 여유 7일), 납품 개시, Delivery Date] — 마스터플랜 미반영 */
+var PJX=[
+ ["GE","B1",29,"2027-05-11","2027-06-09","2027-07-17"],["GE","B2",29,"2027-08-10","2027-08-31","2027-10-16"],
+ ["GE","B3",29,"2027-11-10","2027-12-09","2028-01-16"],["GE","B4",29,"2028-02-09","2028-03-08","2028-04-16"],
+ ["EG","B1",11,"2027-10-12","2027-11-12","2027-12-18"],["EG","B2",23,"2027-11-18","2027-12-19","2028-01-24"],
+ ["EG","B3",23,"2027-12-17","2028-01-25","2028-03-01"]
+];
+var PJORD=["A9","A10","C1","W1","CF","SP","GE","EG"];
+var PJPO={A9:"PO-000159",A10:"PO-000167",C1:"PO-000175",W1:"PO-000184",CF:"PO-000319",SP:"추가 PO 7대 · 대홍 미발주",GE:"PO-000327",EG:"PO-000213"};
+var PJTO={SP:"각 프로젝트 · Coffee 교체는 Texas 미정",A9:"Lewisville 2, TX",A10:"McKinney, TX",C1:"Lewisville 2, TX",W1:"McKinney, TX",CF:"Douglas, GA",GE:"TBD-Texas",EG:"Lewisville 2, TX"};
+function pjBatches(){
+  var L=[];
+  SH.forEach(function(s){
+    s.b.forEach(function(x){
+      var k=ABBR[x[0]]||x[0], r=PJREL[k+" "+x[1]]||[s.ship,s.ship,0,0,0];
+      L.push({k:k,b:x[1],q:+x[2]||0,sh:s.n,p0:D(s.prod[0]),p1:D(s.prod[1]),fat:s.fat,r0:D(r[0]),r1:D(r[1]),sn:r[2]?[r[2],r[3]]:null,act:!!r[4],st:D(x[3]),dl:D(x[4]),plan:1});
+    });
+  });
+  STORE.forEach(function(x){L.push({k:x[0],b:x[1],q:x[2],sh:"미배정",p0:D("2026-12-03"),p1:D("2027-01-18"),fat:"",r0:D("2026-12-31"),r1:D("2026-12-31"),sn:x[5]?[x[5],x[6]]:null,act:false,st:D(x[3]),dl:D(x[4]),plan:1,store:1});});
+  PJX.forEach(function(x){L.push({k:x[0],b:x[1],q:x[2],sh:"미배정",p0:null,p1:null,fat:"",r0:D(x[3]),r1:D(x[3]),sn:null,act:false,st:D(x[4]),dl:D(x[5]),plan:0});});
+  L.forEach(function(o){if(o.store){o.ar=null;o.mg=null;return;} o.ar=arrOf(o.r1,state.tr); o.mg=days(o.ar,o.dl);});
+  return L.sort(function(a,b){return PJORD.indexOf(a.k)-PJORD.indexOf(b.k)||a.r0-b.r0;});
+}
+function pjSt(o){
+  if(o.store) return stDot("off","항차 미배정 · 대홍 미발주");
+  if(o.act||o.r1<T) return o.ar<=T?stDot("good","도착"):stDot("good","출고 완료");
+  if(!o.plan) return stDot("off","생산 계획 미수립");
+  if(o.p0<=T) return stDot("mid","생산 중");
+  return stDot("off","생산 전");
+}
+function snTx(sn){if(!sn) return '<span class="mut">—</span>'; var p=function(n){return ("00"+n).slice(-3);}; return 'A-'+p(sn[0])+(sn[1]!==sn[0]?'~'+p(sn[1]):"");}
+function tabPj(){
+  var all=pjBatches(), L=all.filter(function(o){return state.proj==="all"||o.k===state.proj;});
+  var ks=PJORD.filter(function(k){return L.some(function(o){return o.k===k;});});
+  /* 요약 */
+  var tq=0,td=0;
+  var sum=ks.map(function(k){
+    var a=L.filter(function(o){return o.k===k;}), q=a.reduce(function(t,o){return t+o.q;},0), dn=a.filter(function(o){return !o.store&&(o.act||o.r1<T);}).reduce(function(t,o){return t+o.q;},0);
+    var pl=a.filter(function(o){return o.plan;}), nx=a.filter(function(o){return !o.store&&!(o.act||o.r1<T);})[0];
+    var mgs=a.filter(function(o){return o.mg!==null;}).map(function(o){return o.mg;}), mg=mgs.length?Math.min.apply(null,mgs):null, sto=a.filter(function(o){return o.store;}).reduce(function(t,o){return t+o.q;},0), nst=a.filter(function(o){return !o.store;});
+    tq+=q; td+=dn;
+    return [PN[k]+'<span class="sub">'+PJPO[k]+'</span>', prCell(k), a.length, fm(q), dn?stDot("good",dn+"면"):'<span class="mut">0</span>', fm(q-dn),
+      pl.length?md(fmt(Math.min.apply(null,pl.map(function(o){return o.p0;}))))+" ~ "+md(fmt(Math.max.apply(null,pl.map(function(o){return o.p1;})))):'<span class="mut">미수립</span>',
+      nx?mdw(nx.r0)+'<span class="sub">'+ddTxt(fmt(nx.r0))+' · '+nx.b+' '+nx.q+'면</span>':stDot("good","전량 출고"),
+      (nst.length?mdw(Math.max.apply(null,nst.map(function(o){return o.r1;}))):'<span class="mut">—</span>')+(sto?'<span class="sub">+ 미배정 '+sto+'면 (예비)</span>':""), mdw(Math.max.apply(null,a.map(function(o){return o.dl;}))), mg===null?'<span class="mut">—</span>':marg(mg), PJTO[k]];
+  });
+  if(ks.length>1) sum.push({cls:"tot",c:["합계","",L.length,fm(tq),td+"면",fm(tq-td),"","","","","",""]});
+  var sumP=panel("l","프로젝트별 요약","Master Plan Rev.06 (11/09) · 여유 = "+trTxt(state.tr)+" 도착 vs Delivery Date",
+    tbl(["프로젝트 · PO","변경 단가","배치","총 면수","출고 완료","남은 면수","생산 (완성품조립)","다음 출고","마지막 출고","최종 Delivery","최소 여유","인도지"],sum,{num:[2,3,5]}),12);
+  /* 배치별 상세 */
+  var rows=[], prev="";
+  L.forEach(function(o){
+    var first=o.k!==prev; prev=o.k;
+    rows.push({cls:first?"":"",c:[(first?'<b>'+PN[o.k]+'</b>':''),o.b,o.q,snTx(o.sn),o.sh,
+      o.plan?md(fmt(o.p0))+" ~ "+md(fmt(o.p1)):'<span class="mut">미수립</span>',
+      o.fat||'<span class="mut">—</span>',
+      o.store?'<span class="mut">항차 미배정</span>':(o.r0===o.r1?mdw(o.r0):mdw(o.r0)+" ~ "+mdw(o.r1))+(o.act?'<span class="sub">실적</span>':(o.plan?"":'<span class="sub">Delivery − 67일</span>')),
+      o.store?'<span class="mut">—</span>':mdw(sail(o.r1)),o.store?'<span class="mut">—</span>':'<b>'+mdw(o.ar)+'</b>',mdw(o.st),mdw(o.dl),o.store?'<span class="mut">—</span>':marg(o.mg),pjSt(o)]});
+  });
+  var det=panel("l","배치별 생산 · 출고 계획","S/N = ACE-DCC-A-### · 생산 = 해당 항차 완성품조립 계획 · 출고 = 대홍전기 일자별 출고 계획",
+    tbl(["프로젝트","배치","면수","S/N","항차","생산","FAT","대홍전기 출고","출항","도착 예상","납품 개시","Delivery","여유","상태"],rows,{num:[2,12],ctr:[13]})
+    +note("Master Plan Rev.7 출고일정(12/09 수정) 기준: 3항차 104면(Abilene 9 · 10 B4 80 + Childress 1 B2 24, 12/21~24), 4항차 122면(Abilene 9 · 10 B5 80 + Warrenton 1 B1 13 · B2 24 + 예비 3 + 추가 PJT 미정 2, 1/18~22), 5항차 98면(Childress · Warrenton 예비 2 포함), 6항차 40면 · 합계 568면. Warrenton B1 13면은 지진 보강 반영으로 4항차(1/20) 출고로 확정됐습니다. 추가 PO 7면 전량 항차 배정 완료 (Rev.7). GoldenEye · Eagle은 대홍 마스터플랜에 없어 생산 계획이 없고, 출고일은 Delivery Date − 60일 가정입니다. 이 가정으로는 "+trTxt(state.tr)+" 운송 시 Delivery를 맞출 수 없어 여유가 음수로 나옵니다."),12);
+  /* 간트: 확정 5개 프로젝트 */
+  var G=L.filter(function(o){return o.plan&&!o.store;}), gk=ks.filter(function(k){return G.some(function(o){return o.k===k;});}), gantt2="";
+  if(gk.length){
+    var A=D("2026-09-01"), B=D("2027-06-01"), W=B-A;
+    var x=function(ms){return Math.max(0,Math.min(100,(ms-A)/W*100));};
+    var ticks="", head="";
+    for(var i=0;i<9;i++){var y=2026+Math.floor((8+i)/12), m=(8+i)%12, t=Date.UTC(y,m,1);
+      ticks+='<i class="gt-tk" style="left:'+x(t).toFixed(2)+'%"></i>';
+      head+='<i class="gt-tk" style="left:'+x(t).toFixed(2)+'%"><span>'+(m===8||m===0?String(y).slice(2)+".":"")+(m+1)+'월</span></i>';}
+    var tdy=(T>=A&&T<=B)?'<i class="gt-today" style="left:'+x(T).toFixed(2)+'%"></i>':"";
+    var h='<div class="gt-row hd"><div></div><div class="gt-t">'+head+tdy+'</div><div class="gt-m mut" style="font-weight:500;font-size:11px">최소 여유</div></div>';
+    gk.forEach(function(k){
+      var a=G.filter(function(o){return o.k===k;}), q=a.reduce(function(t,o){return t+o.q;},0);
+      var bars="", seen={};
+      a.forEach(function(o){
+        if(!seen[o.sh]){seen[o.sh]=1; bars+='<i class="gt-b p" style="left:'+x(o.p0).toFixed(2)+'%;width:'+(x(o.p1+864e5)-x(o.p0)).toFixed(2)+'%;opacity:.55" title="'+o.sh+' 생산 '+fmt(o.p0)+' ~ '+fmt(o.p1)+'"></i>';}
+        bars+='<i class="gt-b tr" style="left:'+x(o.r1).toFixed(2)+'%;width:'+(x(o.ar)-x(o.r1)).toFixed(2)+'%" title="'+o.b+' '+o.q+'면 출고 '+fmt(o.r1)+' → 도착 '+fmt(o.ar)+'"></i>'
+          +'<i class="gt-b ar" style="left:'+x(o.ar).toFixed(2)+'%" title="'+o.b+' 도착 '+fmt(o.ar)+'"></i>'
+          +'<i class="gt-b dl" style="left:'+x(o.dl).toFixed(2)+'%" title="'+o.b+' Delivery '+fmt(o.dl)+'"></i>';
+      });
+      h+='<div class="gt-row"><div class="gt-l">'+PN[k]+'<small>'+q+'면 · '+a.map(function(o){return o.b;}).join(" ")+'</small></div><div class="gt-t">'+ticks+tdy+bars+'</div><div class="gt-m">'+marg(Math.min.apply(null,a.map(function(o){return o.mg;})))+'</div></div>';
+    });
+    gantt2='<div class="scroll"><div class="gt">'+h+'</div></div><div class="leg" style="margin-top:8px"><span><em style="background:var(--bar-dark);opacity:.55"></em>생산 (항차 완성품조립)</span><span><em style="background:var(--teal)"></em>출고 → 도착</span><span><em style="background:var(--teal-d)"></em>도착일</span><span><em style="background:var(--bad)"></em>Delivery Date</span></div>';
+  }
+  var ganttP=gantt2?panel("l","프로젝트별 생산 · 출고 타임라인","확정 5개 프로젝트 · 배치별 · "+trTxt(state.tr)+" 기준",gantt2,12):"";
+  /* 월별 출고 매트릭스 */
+  var mk0=function(ms){var d=new Date(ms);return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2);};
+  var mk=function(ms,o){return o&&o.store?"9999-미배정":mk0(ms);};
+  var cols=[]; L.forEach(function(o){var k=mk(o.r1,o); if(cols.indexOf(k)<0) cols.push(k);}); cols.sort();
+  var lab=function(k){return k==="9999-미배정"?"미배정":k.slice(2,4)+"."+(+k.slice(5));};
+  var tot={}, mrows=ks.map(function(k){
+    var r={}; L.filter(function(o){return o.k===k;}).forEach(function(o){var c=mk(o.r1,o); r[c]=(r[c]||0)+o.q; tot[c]=(tot[c]||0)+o.q;});
+    return [PN[k]].concat(cols.map(function(c){return r[c]?fm(r[c]):'<span class="mut">–</span>';})).concat([fm(L.filter(function(o){return o.k===k;}).reduce(function(t,o){return t+o.q;},0))]);
+  });
+  var cum=0;
+  if(ks.length>1) mrows.push({cls:"tot",c:["합계"].concat(cols.map(function(c){return tot[c]?fm(tot[c]):'<span class="mut">–</span>';})).concat([fm(tq)])});
+  mrows.push({cls:"emph",c:["누계"].concat(cols.map(function(c){cum+=(tot[c]||0); return fm(cum);})).concat([""])});
+  var mat=panel("l","월별 대홍전기 출고 계획 (면)","배치 마지막 출고일이 속한 달 · GoldenEye · Eagle은 가정",
+    tbl(["프로젝트"].concat(cols.map(lab)).concat(["합계"]),mrows,{num:cols.map(function(_,i){return i+1;}).concat([cols.length+1])}),12);
+  return '<div class="grid">'+sumP+det+ganttP+mat+'</div>';
+}
+
+/* ---------- TAB: 포캐스트 (On Energy Dec26 ACE Update · 12/08 미팅, Sam Lavieri) ---------- */
+/* [구분 po 발주 완료 | hi High confidence | fc Forecast, 이름, 대시보드 코드, 도착지, 납품 시작, 납품 종료, 수량, {YYMM: 현장 도착 수량}]
+   FC = 12월 포캐스트 · FCOLD = 10월 포캐스트(2026.10.12, 비교용) · 원본 오류 보정: 21행 두 번째 'Kin2' → Kit2 · 31~33행 날짜로 바뀐 이름 → Mar1~3 */
+var FC=[
+ ["po", "Coffee #1", "CF", "GA", "2027-01-19", "2027-02-12", 7, {"2701": 4, "2702": 3}],
+ ["po", "Abilene #10", "A10", "TX (MPS)", "2026-12-28", "2027-03-28", 170, {"2612": 6, "2701": 59, "2702": 53, "2703": 52}],
+ ["po", "Abilene #9", "A9", "TX (MPS)", "2026-12-28", "2027-03-28", 170, {"2612": 6, "2701": 59, "2702": 53, "2703": 52}],
+ ["po", "Childress #1", "C1", "TX (MPS)", "2027-01-25", "2027-04-25", 113, {"2701": 8, "2702": 35, "2703": 39, "2704": 31}],
+ ["po", "Warrenton #1", "W1", "TX (MPS)", "2027-02-01", "2027-05-23", 101, {"2702": 25, "2703": 28, "2704": 27, "2705": 21}],
+ ["po", "Eagle #1", "EG", "TX (MPS)", "2027-11-12", "2028-03-01", 57, {"2711": 9, "2712": 16, "2801": 16, "2802": 15, "2803": 1}],
+ ["po", "Goldeneye #1", "GE", "TX (MPS)", "2027-06-09", "2028-04-16", 116, {"2706": 8, "2707": 12, "2708": 12, "2709": 11, "2710": 12, "2711": 11, "2712": 12, "2801": 12, "2802": 11, "2803": 12, "2804": 3}],
+ ["hi", "Mon1", "", "", "2027-08-11", "2027-09-08", 11, {"2708": 8, "2709": 3}],
+ ["hi", "Cof2", "", "", "2027-09-21", "2027-10-19", 11, {"2709": 4, "2710": 7}],
+ ["hi", "Fai1", "", "", "2027-10-10", "2027-11-09", 16, {"2710": 11, "2711": 5}],
+ ["hi", "Kin1", "", "", "2027-10-23", "2027-12-27", 48, {"2710": 6, "2711": 22, "2712": 20}],
+ ["hi", "Kin2", "", "", "2027-11-14", "2028-01-14", 40, {"2711": 10, "2712": 20, "2801": 10}],
+ ["hi", "Kit2", "", "", "2028-02-15", "2028-06-04", 74, {"2802": 9, "2803": 21, "2804": 20, "2805": 21, "2806": 3}],
+ ["fc", "Kat2", "", "", "2027-10-24", "2028-01-09", 54, {"2710": 5, "2711": 21, "2712": 22, "2801": 6}],
+ ["fc", "Has1", "", "", "2028-03-19", "2028-09-11", 108, {"2803": 7, "2804": 18, "2805": 19, "2806": 18, "2807": 19, "2808": 19, "2809": 8}],
+ ["fc", "Chi2", "", "", "2028-03-31", "2028-09-23", 108, {"2804": 18, "2805": 19, "2806": 18, "2807": 19, "2808": 19, "2809": 15}],
+ ["fc", "Spu1", "", "", "2028-04-16", "2028-10-01", 96, {"2804": 8, "2805": 18, "2806": 17, "2807": 18, "2808": 18, "2809": 17}],
+ ["fc", "War2", "", "", "2028-04-16", "2028-10-01", 96, {"2804": 8, "2805": 18, "2806": 17, "2807": 18, "2808": 18, "2809": 17}],
+ ["fc", "Cla1", "", "", "2028-04-20", "2028-10-04", 116, {"2804": 7, "2805": 22, "2806": 21, "2807": 22, "2808": 22, "2809": 21, "2810": 1}],
+ ["fc", "Cla2", "", "", "2028-04-20", "2028-10-04", 116, {"2804": 7, "2805": 22, "2806": 21, "2807": 22, "2808": 22, "2809": 21, "2810": 1}],
+ ["fc", "Woo1", "", "", "2028-07-05", "2028-10-12", 55, {"2807": 14, "2808": 17, "2809": 17, "2810": 7}],
+ ["fc", "Mar1", "", "", "2028-05-03", "2028-10-22", 101, {"2805": 16, "2806": 18, "2807": 18, "2808": 18, "2809": 18, "2810": 13}],
+ ["fc", "Mar2", "", "", "2028-05-03", "2028-10-22", 101, {"2805": 16, "2806": 18, "2807": 18, "2808": 18, "2809": 18, "2810": 13}],
+ ["fc", "Mar3", "", "", "2028-05-03", "2028-10-22", 101, {"2805": 16, "2806": 18, "2807": 18, "2808": 18, "2809": 18, "2810": 13}],
+ ["fc", "Has2", "", "", "2028-06-14", "2028-12-07", 108, {"2806": 10, "2807": 19, "2808": 19, "2809": 18, "2810": 19, "2811": 18, "2812": 5}],
+ ["fc", "Chi3", "", "", "2028-07-01", "2028-12-24", 108, {"2807": 18, "2808": 19, "2809": 18, "2810": 19, "2811": 18, "2812": 16}],
+ ["fc", "Spu2", "", "", "2028-07-19", "2029-01-03", 96, {"2807": 7, "2808": 18, "2809": 17, "2810": 18, "2811": 17, "2812": 18}],
+ ["fc", "Woo2", "", "", "2028-10-04", "2029-01-11", 55, {"2810": 15, "2811": 17, "2812": 17}],
+ ["fc", "Cor1", "", "", "2028-09-10", "2029-03-01", 101, {"2809": 12, "2810": 18, "2811": 18, "2812": 18}]
+];
+var FCOLD=[
+ ["po","Coffee #1","CF","GA","2027-01-19","2027-02-12",7,{"2701":4,"2702":3}],
+ ["po","Abilene #10","A10","TX (MPS)","2026-12-28","2027-03-28",170,{"2612":6,"2701":59,"2702":53,"2703":52}],
+ ["po","Abilene #9","A9","TX (MPS)","2026-12-28","2027-03-28",170,{"2612":6,"2701":59,"2702":53,"2703":52}],
+ ["po","Childress #1","C1","TX (MPS)","2027-01-25","2027-04-25",113,{"2701":8,"2702":35,"2703":39,"2704":31}],
+ ["po","Warrenton #1","W1","TX (MPS)","2027-02-01","2027-05-23",101,{"2702":25,"2703":28,"2704":27,"2705":21}],
+ ["po","Eagle #1","EG","TX (MPS)","2027-11-12","2028-03-01",57,{"2711":9,"2712":16,"2801":16,"2802":15,"2803":1}],
+ ["po","Goldeneye #1","GE","TX (MPS)","2027-06-09","2028-04-16",116,{"2706":8,"2707":12,"2708":12,"2709":11,"2710":12,"2711":11,"2712":12,"2801":12,"2802":11,"2803":12,"2804":3}],
+ ["hi","Chi2","","TX (MPS)","2027-10-02","2028-03-26",108,{"2710":18,"2711":18,"2712":19,"2801":19,"2802":18,"2803":16}],
+ ["hi","Has1","","TX (MPS)","2027-10-18","2028-04-07",108,{"2710":8,"2711":19,"2712":19,"2801":19,"2802":18,"2803":19,"2804":6}],
+ ["hi","Spu1","","TX (MPS)","2027-10-18","2028-04-11",96,{"2710":7,"2711":16,"2712":17,"2801":17,"2802":16,"2803":17,"2804":6}],
+ ["hi","Chi3","","TX (MPS)","2027-12-31","2028-06-24",108,{"2801":19,"2802":18,"2803":19,"2804":18,"2805":19,"2806":15}],
+ ["hi","War2","","TX (MPS)","2028-01-15","2028-07-01",96,{"2801":9,"2802":17,"2803":18,"2804":17,"2805":18,"2806":17}],
+ ["fc","Mon1","","NE","2027-05-03","2027-05-31",11,{"2705":11}],
+ ["fc","Fai1","","MO","2027-05-03","2027-06-02",16,{"2705":15,"2706":1}],
+ ["fc","Cof2","","GA","2027-05-24","2027-06-21",11,{"2705":3,"2706":8}],
+ ["fc","Kin1","","TX (MPS)","2027-05-28","2027-07-26",41,{"2705":2,"2706":21,"2707":18}],
+ ["fc","Kin2","","TX (MPS)","2027-07-27","2027-09-03",33,{"2707":3,"2708":27,"2709":3}],
+ ["fc","Woo1","","TX (MPS)","2028-01-18","2028-04-02",55,{"2801":10,"2802":21,"2803":23,"2804":1}],
+ ["fc","Woo2","","TX (MPS)","2028-04-19","2028-07-03",55,{"2804":8,"2805":23,"2806":22,"2807":2}],
+ ["fc","Has2","","TX (MPS)","2028-01-10","2028-07-04",108,{"2801":13,"2802":18,"2803":19,"2804":18,"2805":19,"2806":18,"2807":3}]
+];
+var FCG={po:["발주 완료 (NTP)","var(--fc-po)","fc-po"],hi:["수주 예정 · High confidence","var(--fc-hi)","fc-hi"],fc:["수주 예정 · Forecast","var(--fc-fc)","fc-fc"]};
+var FCNM={"Chi2":"Childress 2","Has1":"Haskell 1","Spu1":"Spur 1","Chi3":"Childress 3","War2":"Warrenton 2","Mon1":"Mon 1","Fai1":"Fai 1","Cof2":"Coffee 2","Kin1":"Kin 1","Kin2":"Kin 2","Woo1":"Woo 1","Woo2":"Woo 2","Has2":"Haskell 2","Kat2":"Kat 2","Kit2":"Kit 2 (원본: Kin2 중복)","Cla1":"Cla 1","Cla2":"Cla 2","Mar1":"Mar 1 (원본: 날짜로 표시)","Mar2":"Mar 2 (원본: 날짜로 표시)","Mar3":"Mar 3 (원본: 날짜로 표시)","Spu2":"Spur 2","Cor1":"Cor 1"};
+var FCRANK={po:3,hi:2,fc:1};
+function fcOld(n){for(var i=0;i<FCOLD.length;i++) if(FCOLD[i][1]===n) return FCOLD[i]; return null;}
+function fcMon(a,b){return (D(b)-D(a))/864e5/30.44;}
+function fcDiff(r){var o=fcOld(r[1]); if(!o) return {t:"new",txt:"신규"}; var p=[]; if(o[0]!==r[0]) p.push(FCRANK[r[0]]>FCRANK[o[0]]?"등급 ↑ ("+FCG[o[0]][0].replace("수주 예정 · ","")+" → "+FCG[r[0]][0].replace("수주 예정 · ","")+")":"등급 ↓ ("+FCG[o[0]][0].replace("수주 예정 · ","")+" → "+FCG[r[0]][0].replace("수주 예정 · ","")+")"); var m=Math.round(fcMon(o[4],r[4])); if(m) p.push("시작 "+(m>0?"+":"")+m+"개월 ("+o[4].slice(2,7).replace("-",".")+" → "+r[4].slice(2,7).replace("-",".")+")"); if(o[6]!==r[6]) p.push("수량 "+o[6]+" → "+r[6]+" ("+(r[6]>o[6]?"+":"")+(r[6]-o[6])+")"); return p.length?{t:(o[0]!==r[0]?(FCRANK[r[0]]>FCRANK[o[0]]?"up":"down"):(m>0?"late":m<0?"early":"chg")),txt:p.join(" · ")}:{t:"same",txt:"변동 없음"};}
+function fcShift(k,n){var y=2000+(+k.slice(0,2)), m=+k.slice(2)-1+n; y+=Math.floor(m/12); m=((m%12)+12)%12; return String(y).slice(2)+("0"+(m+1)).slice(-2);}
+function tabFc(){
+  var mode=state.fv||"arr", sh=mode==="ship"?-2:0;
+  var flt=function(r){return state.proj==="all"||r[2]===state.proj;};
+  var R=FC.filter(flt), RO=FCOLD.filter(flt);
+  var ks=[]; R.concat(RO).forEach(function(r){Object.keys(r[7]).forEach(function(k){var kk=fcShift(k,sh); if(ks.indexOf(kk)<0) ks.push(kk);});}); ks.sort();
+  if(ks.length){var a=ks[0], b=ks[ks.length-1]; ks=[]; for(var k=a;;k=fcShift(k,1)){ks.push(k); if(k===b||ks.length>48) break;}}
+  var lab=function(k){return k.slice(0,2)+"."+(+k.slice(2));};
+  var tot={po:{},hi:{},fc:{}}, gq={po:0,hi:0,fc:0}, gn={po:0,hi:0,fc:0}, oldT={}, oq=0;
+  R.forEach(function(r){gq[r[0]]+=r[6]; gn[r[0]]++; Object.keys(r[7]).forEach(function(k){var kk=fcShift(k,sh); tot[r[0]][kk]=(tot[r[0]][kk]||0)+r[7][k];});});
+  RO.forEach(function(r){oq+=r[6]; Object.keys(r[7]).forEach(function(k){var kk=fcShift(k,sh); oldT[kk]=(oldT[kk]||0)+r[7][k];});});
+  var all=gq.po+gq.hi+gq.fc;
+  var yr=function(y){var s=0; ["po","hi","fc"].forEach(function(g){Object.keys(tot[g]).forEach(function(k){if(k.slice(0,2)===y) s+=tot[g][k];});}); return s;};
+  var yrO=function(y){var s=0; Object.keys(oldT).forEach(function(k){if(k.slice(0,2)===y) s+=oldT[k];}); return s;};
+  var yrG=function(y,g){var s=0; Object.keys(tot[g]).forEach(function(k){if(k.slice(0,2)===y) s+=tot[g][k];}); return s;};
+  var mx=0, pk=""; ks.forEach(function(k){var t=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); if(t>mx){mx=t; pk=k;}});
+  var unit=mode==="ship"?"출고":"도착";
+  var dlt=function(n,o){var d=n-o; return '<span class="'+(d>0?"c-good":d<0?"c-bad":"mut")+'">'+(d>0?"+":"")+fm(d)+'</span>';};
+  var rng=function(g){var a=null,b=null; R.forEach(function(r){if(r[0]!==g) return; if(!a||r[4]<a) a=r[4]; if(!b||r[5]>b) b=r[5];}); return a?a.slice(2,7).replace("-",".")+"~"+b.slice(2,7).replace("-","."):"–";};
+  var kp='<div class="kpis">'
+   +'<div class="kpi"><span class="l">전체 수요 (12월 포캐스트)</span><span class="v">'+fm(all)+'<small>면</small></span><span class="s">'+R.length+'개 · 10월 '+fm(oq)+'면 대비 '+dlt(all,oq)+'</span></div>'
+   +'<div class="kpi" style="border-top-color:var(--fc-po)"><span class="l">발주 완료 (NTP)</span><span class="v">'+fm(gq.po)+'<small>면</small></span><span class="s">'+gn.po+'개 · 예비 · 교체 7면 미포함</span></div>'
+   +'<div class="kpi" style="border-top-color:var(--fc-hi)"><span class="l">수주 예정 · High confidence</span><span class="v">'+fm(gq.hi)+'<small>면</small></span><span class="s">'+gn.hi+'개 · '+rng("hi")+' 도착</span></div>'
+   +'<div class="kpi" style="border-top-color:var(--fc-fc)"><span class="l">수주 예정 · Forecast</span><span class="v">'+fm(gq.fc)+'<small>면</small></span><span class="s">'+gn.fc+'개 · '+rng("fc")+' 도착</span></div>'
+   +'<div class="kpi"><span class="l">2027년 '+unit+'</span><span class="v">'+fm(yr("27"))+'<small>면</small></span><span class="s">10월 '+fm(yrO("27"))+' 대비 '+dlt(yr("27"),yrO("27"))+' · 발주 '+yrG("27","po")+'</span></div>'
+   +'<div class="kpi"><span class="l">2028년 '+unit+'</span><span class="v">'+fm(yr("28"))+'<small>면</small></span><span class="s">10월 '+fm(yrO("28"))+' 대비 '+dlt(yr("28"),yrO("28"))+' · 월 최대 '+mx+' ('+(pk?lab(pk):"")+')</span></div>'
+   +'</div>';
+  var segF='<div class="seg" role="group" aria-label="기준">'+[["arr","현장 도착월 (고객 포캐스트)"],["ship","필요 출고월 (도착 − 2개월)"]].map(function(v){return '<button data-fv="'+v[0]+'" aria-pressed="'+(mode===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
+  var omx=0; ks.forEach(function(k){if((oldT[k]||0)>omx) omx=oldT[k];});
+  var top=Math.max(mx,omx,150)*1.15, H=200;
+  var bars='<div style="position:relative"><div class="cap" style="--n:'+ks.length+';height:'+H+'px;gap:3px">'+ks.map(function(k){
+    var p=tot.po[k]||0,h=tot.hi[k]||0,f=tot.fc[k]||0,t=p+h+f,o=oldT[k]||0;
+    var seg=function(v,c){return v?'<i style="height:'+(v/top*100*0.86).toFixed(1)+'%;width:72%;background:'+c+';margin-top:0;border-radius:0"></i>':"";};
+    var om=o?'<b class="fc-old" style="bottom:'+(o/top*100*0.86).toFixed(1)+'%"></b>':"";
+    return '<div class="cb" style="position:relative" title="'+lab(k)+' '+unit+' · 12월 '+t+' (발주 '+p+' · High '+h+' · Forecast '+f+') · 10월 '+o+'">'+(t?'<span style="font-size:10px">'+t+'</span>':"")+seg(f,"var(--fc-fc)")+seg(h,"var(--fc-hi)")+seg(p,"var(--fc-po)")+om+'</div>';}).join("")+'</div>'
+    +'<div style="position:absolute;left:0;right:0;bottom:'+(150/top*100*0.86*H/100).toFixed(1)+'px;border-top:1.5px dashed var(--bad);pointer-events:none"><span style="position:absolute;right:0;top:-16px;font-size:10.5px;font-weight:700;color:var(--bad)">대홍 캐파 150</span></div></div>'
+    +'<div class="capx" style="--n:'+ks.length+';gap:3px;font-size:9.5px">'+ks.map(function(k){return '<div>'+lab(k)+'</div>';}).join("")+'</div>'
+    +'<div class="leg" style="margin-top:8px"><span><em style="background:var(--fc-po)"></em>발주 완료 (NTP)</span><span><em style="background:var(--fc-hi)"></em>수주 예정 · High confidence</span><span><em style="background:var(--fc-fc)"></em>수주 예정 · Forecast</span><span><em style="height:0;border-top:3px solid var(--ink);border-radius:0"></em>10월 포캐스트 월 합계</span><span><em style="border-top:2px dashed var(--bad);height:0;border-radius:0"></em>대홍 월 제작 캐파 150면</span></div>';
+  var chart=panel("l","월별 수요 — 12월 포캐스트 (막대) vs 10월 (검은 선)",segF,bars,12);
+  /* 10월 대비 변경 요약 */
+  var cg={up:[],down:[],new:[],late:[],early:[],chg:[],same:[]};
+  R.forEach(function(r){var d=fcDiff(r); cg[d.t].push([r,d]);});
+  var nmOf=function(r){return r[2]?PN[r[2]]:(FCNM[r[1]]||r[1]);};
+  var dRows=[];
+  [["up","등급 상향","c-good"],["down","등급 하향","c-bad"],["new","신규","c-good"],["late","일정 지연","c-bad"],["early","일정 당김","c-good"],["chg","수량 변경","mut"]].forEach(function(x){
+    cg[x[0]].forEach(function(e){var o=fcOld(e[0][1]); dRows.push([nmOf(e[0])+'<span class="sub">'+e[0][1]+'</span>','<b class="'+x[2]+'">'+x[1]+'</b>',o?o[4].slice(2,7).replace("-",".")+" · "+o[6]+"면":"—",e[0][4].slice(2,7).replace("-",".")+" · "+e[0][6]+"면",e[0][1]==="Kin2"||e[0][1]==="Kin1"||x[0]!=="new"?e[1].txt:"10월 없음"]);});
+  });
+  var diff=panel("l","10월 → 12월 변경 사항",cg.same.length+"건 변동 없음 (NTP 7건 일정 동일)",
+    tbl(["프로젝트","구분","10월 (시작 · 수량)","12월 (시작 · 수량)","내용"],dRows,{})
+    +note("2027년 수요 "+fm(yrO("27"))+" → "+fm(yr("27"))+"면("+(yr("27")-yrO("27"))+"): Chi2 · Has1 · Spu1이 High confidence에서 Forecast로 내려가며 2028년 3~4월로 밀렸고, Kat2(신규 · 2027-10)와 Kin1 증량(+7)이 일부를 채웠습니다. 2027년 4~10월 수요가 월 8~58면으로 비어 있습니다."),12);
+  /* 확인 필요 */
+  var chk=panel("q","12월 포캐스트 — 온에너지 확인 필요","원본 시트 오류 · 불일치",
+    '<ul class="list">'
+    +'<li><div><b>NTP 일정이 New delivery schedule과 다름</b><span>포캐스트는 AB9 · 10 3/28 · Childress 4/25 종료(10월과 동일), 같은 달 받은 연기 요청서는 AB10 B5 5/10 · Childress 6/14~7/05 — 어느 쪽이 기준인지</span></div></li>'
+    +'<li><div><b>예비 · 교체 7면 누락</b><span>NTP 734면 = 기존 561 + Eagle 57 + GoldenEye 116 · 우리 기준 741면</span></div></li>'
+    +'<li><div><b>프로젝트 이름 오류</b><span>21행 두 번째 ‘Kin2’(2028-02 · 74면) → 다른 프로젝트(Kit2로 표시) · 31~33행 이름이 날짜(2026-03-01~03)로 바뀜 → Mar1~3으로 표시</span></div></li>'
+    +'<li><div><b>2029년분 제외</b><span>Spu2 · Woo2 · Cor1의 42면이 2028년 12월 이후라 월별 합계(2,412면)에 빠짐 · 전체 2,454면</span></div></li>'
+    +'<li><div><b>ACE Capacity 700면/월</b><span>대홍 실제 출고 실적 월 100~104면 · 제작 캐파 150면 — 2028년 5~9월 월 179~245면은 캐파 초과</span></div></li>'
+    +'<li><div><b>Eagle · GoldenEye 단가</b><span>가격표: 본품 $44,637 + 관세 $6,905 + 운임 TBD (현 PO $46,600) → 운임 $1,809 가정 시 $53,351 · 합계 약 +$1.17M · CO 필요</span></div></li>'
+    +'<li><div><b>FEOC 규정 대응 (12/18)</b><span>Fuse · Sensor · Aux breaker 중국산 → 대체 소싱 시 단가 · 일정 영향 · 담당 Sam L / Jay</span></div></li>'
+    +'</ul>',12);
+  /* 표 */
+  var body=[];
+  ["po","hi","fc"].forEach(function(g){
+    var rs=R.filter(function(r){return r[0]===g;}); if(!rs.length) return;
+    body.push({cls:"fc-gh "+FCG[g][2],c:['<b>'+FCG[g][0]+'</b>',"","","",'<b>'+fm(gq[g])+'</b>'].concat(ks.map(function(k){return tot[g][k]?'<b>'+tot[g][k]+'</b>':"";}))});
+    rs.forEach(function(r){
+      var d=fcDiff(r);
+      var nm=nmOf(r)+'<span class="sub">'+r[1]+(r[2]==="GE"?" · 릴리스 대기 12/15":"")+'</span>';
+      var tag={new:["신규","c-good"],up:["등급 ↑","c-good"],down:["등급 ↓","c-bad"],late:["지연","c-bad"],early:["당김","c-good"],chg:["변경","mut"],same:["—","mut"]}[d.t];
+      var m={}; Object.keys(r[7]).forEach(function(k){m[fcShift(k,sh)]=r[7][k];});
+      var yd=function(d){return d.slice(2,4)+"/"+(+d.slice(5,7))+"/"+(+d.slice(8,10));}, dr=yd(r[4])+" ~ "+(r[4].slice(0,4)===r[5].slice(0,4)?md(r[5]):yd(r[5]));
+      body.push({cls:FCG[g][2],c:[nm,'<b class="'+tag[1]+'" title="'+d.txt+'">'+tag[0]+'</b>',r[3]||'<span class="mut">—</span>',nw(dr),fm(r[6])].concat(ks.map(function(k){return m[k]?'<span class="fc-c">'+m[k]+'</span>':'<span class="mut">·</span>';}))});
+    });
+  });
+  var cum=0;
+  body.push({cls:"tot",c:["합계 (12월)","","","",fm(all)].concat(ks.map(function(k){var t=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); return t?t:"";}))});
+  body.push({cls:"emph",c:["10월 포캐스트","","","",fm(oq)].concat(ks.map(function(k){return oldT[k]?oldT[k]:"";}))});
+  body.push({cls:"emph",c:["차이 (12월 − 10월)","","","",dlt(all,oq)].concat(ks.map(function(k){var t=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0), o=oldT[k]||0; return t-o?dlt(t,o):"";}))});
+  body.push({cls:"emph",c:["누계 (12월)","","","",""].concat(ks.map(function(k){cum+=(tot.po[k]||0)+(tot.hi[k]||0)+(tot.fc[k]||0); return fm(cum);}))});
+  var table=panel("l","프로젝트별 월 수요 ("+(mode==="ship"?"필요 출고월":"현장 도착월")+", 면)","On Energy Dec26 ACE Update (12/08) · 색 = 발주 상태 · 10월 대비 표시",
+    '<div class="fc-tbl">'+tbl(["프로젝트","10월 대비","도착지","납품 기간","수량"].concat(ks.map(lab)),body,{num:[4].concat(ks.map(function(_,i){return i+5;}))})+'</div>'
+    +note("포캐스트 수량은 고객 현장 도착(On-Site Delivery) 기준입니다. ‘필요 출고월’은 운송 60일을 감안해 2개월 앞당긴 값이며, 대홍 제작은 그보다 약 1개월 더 앞서야 합니다. ‘10월 대비’에 마우스를 올리면 변경 내용이 보입니다. 원본의 이름 오류는 Kit2 · Mar1~3으로 보정해 표시했습니다."),12);
+  return kp+'<div class="grid">'+chart+diff+chk+table+'</div>';
+}
+
+var BODY={fc:tabFc,pj:tabPj,rev:tabRev,ov:tabOv,sch:tabSch,ms:tabMs,cost:tabCost,prod:tabProd,logi:tabLogi,risk:tabRisk};
+function chrome(){
+  var cnt=ITEMS.filter(function(i){return pv(i)&&i.s==="risk";}).length;
+  var G=grpOf(state.tab);
+  $("tabs").innerHTML=TGRP.map(function(g){return '<button class="tab" role="tab" id="tab-'+g[0]+'" data-grp="'+g[0]+'" aria-selected="'+(G===g)+'">'+g[1]+(g[0]==="risk"&&cnt?'<span class="cnt" title="위험 상태 항목">'+cnt+'</span>':"")+'</button>';}).join("");
+  var sb=$("subtabs"); if(sb){sb.hidden=G[2].length<2; sb.innerHTML=G[2].length<2?"":G[2].map(function(k){return '<button data-tab="'+k+'" aria-pressed="'+(state.tab===k)+'">'+SUBN[k]+'</button>';}).join("");}
+  $("views").innerHTML=state.tab==="fc"?"":state.tab==="pj"?trSeg():state.tab==="rev"?REVV.map(function(v){return '<button data-rv="'+v[0]+'" aria-pressed="'+(state.rv===v[0])+'">'+v[1]+'</button>';}).join(""):VIEWS.map(function(v){return '<button data-view="'+v[0]+'" aria-pressed="'+(state.view===v[0])+'">'+v[1]+'</button>';}).join("");
+  $("pjs").innerHTML=PJ.map(function(p){return '<button class="pj" data-pj="'+p[0]+'" aria-pressed="'+(state.proj===p[0])+'">'+p[1]+'</button>';}).join("");
+}
+function bnFmt(){
+  var bn=document.querySelector(".banner"); if(!bn) return; var src=bn.querySelector(".lead").nextElementSibling; if(!src||src.id==="bnDd") return;
+  var parts=src.innerHTML.split(/\.\s+(?=<b>|[가-힣A-Z0-9])/).map(function(t){return t.replace(/\.\s*$/,"").trim();}).filter(Boolean);
+  var box=$("bnList"); if(!box){box=document.createElement("div");box.id="bnList";box.className="bn-list";src.parentNode.insertBefore(box,src.nextSibling);}
+  src.hidden=true;
+  var top=parts.slice(0,4),rest=parts.slice(4);
+  box.innerHTML='<ul>'+top.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul>'+(rest.length?'<details><summary>나머지 '+rest.length+'건 더 보기</summary><ul>'+rest.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul></details>':"");
+  var dd=$("bnDd"); var chips=dd.textContent.split(" · ").map(function(t){var m=t.match(/^(.*)\s(D-DAY|D-\d+|\+\d+일)$/); if(!m) return '<span class="bn-chip">'+t+'</span>'; var n=m[2]==="D-DAY"?0:(m[2][0]==="+"?-1:+m[2].slice(2)); return '<span class="bn-chip'+(n<=3?" hot":"")+'"><b>'+m[2]+'</b>'+m[1]+'</span>';});
+  dd.innerHTML=chips.join("");
+}
+function render(){
+  chrome();
+  var h=(state.tab==="rev"||state.tab==="pj"||state.tab==="fc"||state.view==="area")?BODY[state.tab]():(state.view==="own"?ownerView(state.tab):dateView(state.tab));
+  var m=$("main"); m.setAttribute("role","tabpanel"); m.setAttribute("aria-labelledby","tab-"+state.tab);
+  m.innerHTML=h;
+  $("today").textContent=fmt(T);
+  var n=dd("2026-10-26");
+  var _dd=$("bnDd"); _dd.textContent="KTR 480h 재시험 "+ddTxt("2026-12-17")+" · On Energy FAT "+ddTxt("2026-12-22")+" · FEOC 대응 "+ddTxt("2026-12-18")+" · 3항차 출고 "+ddTxt("2026-12-21");
+  bnFmt();
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.grp){var g=TGRP.filter(function(x){return x[0]===b.dataset.grp;})[0]; var last=(state.last||{})[g[0]]; state.tab=last&&g[2].indexOf(last)>-1?last:g[2][0]; try{history.replaceState(null,"","#"+state.tab);}catch(_){} render(); window.scrollTo({top:0});}
+  else if(b.dataset.tab){state.tab=b.dataset.tab; state.last=state.last||{}; state.last[grpOf(state.tab)[0]]=state.tab; try{history.replaceState(null,"","#"+state.tab);}catch(_){} render(); window.scrollTo({top:0});}
+  else if(b.dataset.view){state.view=b.dataset.view; render();}
+  else if(b.dataset.fv){state.fv=b.dataset.fv; render();}
+  else if(b.dataset.pr){state.pr=b.dataset.pr; render();}
+  else if(b.dataset.ru){state.ru=b.dataset.ru; render();}
+  else if(b.dataset.rv){state.rv=b.dataset.rv; render();}
+  else if(b.dataset.rt){state.rt=b.dataset.rt; render();}
+  else if(b.dataset.pj){state.proj=b.dataset.pj; render();}
+  else if(b.dataset.tr){state.tr=b.dataset.tr; render();}
+  else if(b.dataset.slip){state.slip=+b.dataset.slip; render();}
+});
+document.addEventListener("input",function(e){
+  if(e.target&&e.target.id==="cdate"){state.cd=e.target.value; var r=$("cres"); if(r) r.innerHTML=calcRes();}
+});
+(function init(){
+  var h=(location.hash||"").replace("#","");
+  if(BODY[h]&&h!=="ov") state.tab=h;
+  render();
+})();
+})();
+</script>
+
+</body></html>
