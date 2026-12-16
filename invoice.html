@@ -140,6 +140,7 @@ tr.paid-today td:first-child{box-shadow:inset 4px 0 0 #e0a100}
 var ASOF="2026-11-12";
 /* 고객 커뮤니케이션 메모 (Ibeth Caviedes, On Energy) */
 var INVCOMM=[
+ ["2026-12-15","Eagle · GoldenEye SOP 인보이스 발행: Eagle 503-2114-11 SOP 25% $664,050 + GoldenEye 503-2117-10 SOP 30% $1,621,680 = $2,286,730 · Issue 12/15 · Due 1/14 · 기존 단가 $46,600 기준 (단가 CO 확정 시 차액 별도 청구) · 기존 계획(GE 1/02 · EG 6/05)보다 앞당겨 청구","발행 완료"],
  ["2026-12-14","Spare Unit 5건 인보이스 발행 (AB9 · AB10 · Childress 1 · Warrenton 1 · Coffee 1, 각 1면): Deposit 5% + SOP 25% = $80,998.20 · Issue 12/14 · Due 1/13 · Coffee 교체 2면은 별도(미청구)","발행 완료"],
  ["2026-12-11","LOC · NREA DC Cabinet Milestone 6·7 $354,919.22 입금 (기한 11/30 대비 11일 지연) → LOC 계약 $1,014,054.90 전액 입금 완료","입금 완료"],
  ["2026-12-04","Coffee 2(11면) PO 미발행 확인 → INVOICE TRACKER에서 제외 (원본 엑셀 Coffee2 행 삭제 필요)","확인"],
@@ -219,11 +220,11 @@ var INVMS=[
  ["503-2113-10", "3rd Milestone", "7 면 · 2항차", 0.6, 7, 230420.4, "2026-11-30", "2026-12-30", "", "Invoice 503-2113-11 · 신규 단가 $54,862 × 7 × 60% (기존 기준 $195,720 · +$34,700.40)"],
  ["503-2113-10", "4th Milestone", "Delivery Completion", 0.1, 0, 38403.4, "", "", "", ""],
  ["503-2114-10", "1st Milestone", "Deposit Payment (PO Acceptance for \"Submittals list\" by Supplier) ", 0.05, 0, 132810, "2026-09-21", "2026-10-21", "2026-10-16", ""],
- ["503-2114-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 664050, "", "", "", ""],
+ ["503-2114-10", "2nd Milestone", "Start of Production Payment", 0.25, 0, 664050, "2026-12-15", "2027-01-14", "", "Invoice 503-2114-11 · 기존 단가 $46,600 기준 (단가 CO 미확정)"],
  ["503-2114-10", "3rd Milestone", "Ready for Delivery (Successful Completion of FAT)", 0.6, 0, 1593720, "", "", "", ""],
  ["503-2114-10", "4th Milestone", "Delivery Completion", 0.1, 0, 265620, "", "", "", ""],
  ["503-2117-10", "1st Milestone", "0% of the total purchase order value shall be due upon PO issuance", 0, 0, 0, "", "", "", ""],
- ["503-2117-10", "2nd Milestone", "30% of the total purchase order value shall be due twent-eight (28) weeks before the first", 0.3, 0, 1621680, "", "", "", ""],
+ ["503-2117-10", "2nd Milestone", "30% of the total purchase order value shall be due twent-eight (28) weeks before the first", 0.3, 0, 1621680, "2026-12-15", "2027-01-14", "", "Invoice 503-2117-10 · 1st 0% → 첫 청구 · 기존 단가 $46,600 기준 (단가 CO 미확정)"],
  ["503-2117-10", "3rd Milestone", "60% ready for delivery - on successful FAT completion", 0.6, 0, 3243360, "", "", "", ""],
  ["503-2117-10", "4th Milestone", "10% delivery completion - on DDP delivery; net 120", 0.1, 0, 540560, "", "", "", ""],
  ["503-2056", "1st Milestone", "Scope & Concept Alignment", 0.1, 0, 235000, "2026-10-21", "2026-11-20", "", ""],
@@ -279,7 +280,9 @@ var INVLOG=[
  ["2026-12-14", "Abilene 10 Spare", "1st·2nd", "Deposit 5% + SOP 25%", 16264.5, "청구", "2027-01-13", "", "503-2032-SP01-01"],
  ["2026-12-14", "Childress 1 Spare", "1st·2nd", "Deposit 5% + SOP 25%", 16005.3, "청구", "2027-01-13", "", "503-2021-SP01-01"],
  ["2026-12-14", "Warrenton 1 Spare", "1st·2nd", "Deposit 5% + SOP 25%", 16005.3, "청구", "2027-01-13", "", "503-2033-SP01-01"],
- ["2026-12-14", "Coffee 1 Spare", "1st·2nd", "Deposit 5% + SOP 25%", 16458.6, "청구", "2027-01-13", "", "503-2113-SP01-01"]
+ ["2026-12-14", "Coffee 1 Spare", "1st·2nd", "Deposit 5% + SOP 25%", 16458.6, "청구", "2027-01-13", "", "503-2113-SP01-01"],
+ ["2026-12-15", "Eagle", "2nd", "SOP 25% · 57면", 664050, "청구", "2027-01-14", "", "503-2114-11"],
+ ["2026-12-15", "GoldenEye", "2nd", "SOP 30% · 116면", 1621680, "청구", "2027-01-14", "", "503-2117-10"]
 ];
 var INV2=[
  ["Abilene 9", "503-1912-10", 40, 46600, 54215, "CO #003"],
@@ -335,7 +338,7 @@ function render(){
   var kp='<div class="kpis">'
    +'<div class="kpi"><span class="l">DC Cabinet 계약 ('+dc.length+' PO)</span><span class="v">'+usdM(tot).replace("M","")+'<small>M</small></span><span class="s">'+sum(dc,function(p){return p[4];})+'면 · 변경 PO 기준 · Spare 5면 포함 · Eagle · GoldenEye 현행</span></div>'
    +'<div class="kpi"><span class="l">입금 완료</span><span class="v">'+usdM(paid).replace("M","")+'<small>M</small></span><span class="s">'+Math.round(paid/tot*100)+'% · Deposit · SOP</span></div>'
-   +'<div class="kpi"><span class="l">청구 · 입금 대기</span><span class="v">'+usdM(billed).replace("M","")+'<small>M</small></span><span class="s">'+(billed?"1항차 FAT 기한 12/13 · 11/30 청구 11건 기한 12/30 · Spare 5건 기한 1/13":"없음")+'</span></div>'
+   +'<div class="kpi"><span class="l">청구 · 입금 대기</span><span class="v">'+usdM(billed).replace("M","")+'<small>M</small></span><span class="s">'+(billed?"1항차 FAT 기한 12/13 · 11/30 청구 11건 기한 12/30 · Spare 5건 기한 1/13 · Eagle · GoldenEye SOP 기한 1/14":"없음")+'</span></div>'
    +'<div class="kpi k-off"><span class="l">청구 예정</span><span class="v">'+usdM(plan).replace("M","")+'<small>M</small></span><span class="s">청구일 지정분</span></div>'
    +'<div class="kpi k-off"><span class="l">미청구 잔액</span><span class="v">'+usdM(tot-paid-billed-plan).replace("M","")+'<small>M</small></span><span class="s">FAT · DDP · Eagle · GoldenEye</span></div>'
    +'<div class="kpi"><span class="l">단가 변경(CO) 증액</span><span class="v">+'+usdM(coTot).replace("M","")+'<small>M</small></span><span class="s">기청구분 차액 '+usdM(coDiff)+' 별도 인보이스 (11/30 발행 · 기한 12/30)</span></div>'

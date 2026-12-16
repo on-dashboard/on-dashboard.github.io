@@ -433,8 +433,8 @@ var ITEMS=[
  {t:["ms","cost"],a:"ms",o:"On Energy",d:"2026-10-22",x:"Abilene 10 입금 완료 $2,376,600 → 9/21 청구분 6건 $7,975,590 전액 입금",s:"done",p:["A10"]},
  {t:["ms","cost"],a:"ms",o:"On Energy",d:"2026-12-13",x:"1항차 FAT 60% 입금 기한 (Abilene 9 · 10 각 $1,398,000, 11/12 청구 Net 30)",s:"open",p:["A9","A10"],k:1},
  {t:["ms","cost"],a:"ms",o:"ACE",d:"2026-11-12",x:"1항차 FAT 60% $2,796,000 청구 완료 (11/12) · Invoice 503-1912-11 (Abilene 9) · 503-2032-11 (Abilene 10) · 각 50면 × 현행 단가 $46,600",s:"done",k:1},
- {t:["ms"],a:"ms",o:"ACE",d:"2027-01-02",x:"GoldenEye SOP 30% $1,621,680 청구",s:"open",p:["GE"]},
- {t:["ms"],a:"ms",o:"ACE",d:"2027-06-05",x:"Eagle SOP 25% $664,050 청구",s:"open",p:["EG"]},
+ {t:["ms"],a:"ms",o:"ACE",d:"2026-12-15",x:"GoldenEye SOP 30% $1,621,680 청구 완료 (Invoice 503-2117-10 · 기한 1/14 · 기존 단가 기준)",s:"done",p:["GE"]},
+ {t:["ms"],a:"ms",o:"ACE",d:"2026-12-15",x:"Eagle SOP 25% $664,050 청구 완료 (Invoice 503-2114-11 · 기한 1/14 · 기존 단가 기준)",s:"done",p:["EG"]},
  {t:["ms"],a:"ms",o:"대홍",d:"2026-09-03",x:"1항차 생산 착수 (SOP 기준일)",s:"done",p:["A9","A10"]},
  {t:["ms","prod"],a:"ms",o:"대홍",d:"2026-10-10",x:"1항차 판금 완료 (계획 10/02, 8일 지연)",s:"done",p:["A9","A10"]},
  {t:["ms","prod"],a:"ms",o:"대홍",d:"2026-10-09",x:"1항차 완성품조립 종료 계획 · 전장조립 100% 완료 (10/30 일보)",s:"done",p:["A9","A10"]},
@@ -744,7 +744,7 @@ function tabMs(){
     +'<div class="leg">'+seg.map(function(s){return '<span><em style="background:var(--'+s[1]+')"></em>'+s[2]+' <b>'+usd(s[3])+'</b> ('+(s[0]/TOT*100).toFixed(1)+'%)</span>';}).join("")+'</div>';
   var flow='<div class="flow" style="--n:4">'
     +'<div class="fl h"><div class="a">Deposit 5% · PO 수락 시</div><div class="b">'+usd(1439940)+'</div><div class="c">청구 9/21 · 입금 완료(6건)</div></div>'
-    +'<div class="fl h"><div class="a">SOP 25% · 첫 Delivery 28주 전</div><div class="b">'+usd(7199700)+'</div><div class="c">청구 '+usd(6535650)+' · Eagle '+usd(664050)+' 2027-06-05</div></div>'
+    +'<div class="fl h"><div class="a">SOP 25% · 첫 Delivery 28주 전</div><div class="b">'+usd(7199700)+'</div><div class="c">청구 '+usd(6535650)+' · Eagle '+usd(664050)+' 청구 12/15</div></div>'
     +'<div class="fl"><div class="a">Ready for Delivery 60% · FAT 완료</div><div class="b">'+usd(fat)+'</div><div class="c">항차별 FAT 6회 (10/26 ~ 2027-03-15)</div></div>'
     +'<div class="fl"><div class="a">Delivery Completion 10% · DDP 인도</div><div class="b">'+usd(ddp)+'</div><div class="c">승인 인보이스 후 +120~150일</div></div></div>';
   var pay=panel("ms","결제 마일스톤 진행","6개 PO 합계 "+usd(TOT)+" · 지급은 인보이스 승인 +30일",bar+flow,12);
@@ -752,13 +752,13 @@ function tabMs(){
   var mrows=INV.filter(function(r){return state.proj==="all"||state.proj===r.k;}).map(function(r){
     var rem=REM.filter(function(x){return x.k===r.k;})[0];
     var dep=r.paid?stDot("good",usd(r.dep))+'<span class="sub">입금 '+md(r.paid)+'</span>':stDot("mid",usd(r.dep))+'<span class="sub">청구 · 10/22 입금 예정</span>';
-    var sop=r.sopLater?stDot("off",usd(r.sopLater))+'<span class="sub">2027-06-05 예정</span>':(r.paid?stDot("good",usd(r.sop))+'<span class="sub">입금 '+md(r.paid)+'</span>':stDot("mid",usd(r.sop))+'<span class="sub">청구 · 10/22 입금 예정</span>');
+    var sop=r.sopLater?stDot("mid",usd(r.sopLater))+'<span class="sub">청구 12/15 · 기한 1/14</span>':(r.paid?stDot("good",usd(r.sop))+'<span class="sub">입금 '+md(r.paid)+'</span>':stDot("mid",usd(r.sop))+'<span class="sub">청구 · 10/22 입금 예정</span>');
     var c=[r.n+'<span class="sub">'+r.po+'</span>',usd(r.amt),dep,sop,stDot("off",usd(rem.fat))+'<span class="sub">항차별 FAT</span>',stDot("off",usd(rem.ddp))+'<span class="sub">DDP 인도 후</span>'];
     if(r.paid&&D(r.paid)===T){c[c.length-1]+='<span class="today-pill">오늘 입금</span>'; return {cls:"paid-today",c:c};}
     return r.paid?c:{cls:"emph",c:c};
   });
   if(state.proj==="all") mrows.push({cls:"tot",c:["6개 PO 합계",usd(TOT),usd(1439940),usd(7199700),usd(fat),usd(ddp)]});
-  if(state.proj==="all"||state.proj==="GE") mrows.push(["GoldenEye"+'<span class="sub">PO-000327 · 릴리스 대기</span>',usd(5405600),'<span class="mut">— (PO 시 0%)</span>',stDot("off",usd(1621680))+'<span class="sub">SOP 30% · 2027-01-02</span>',stDot("off",usd(3243360))+'<span class="sub">FAT 2027-03-26</span>',stDot("off",usd(540560))+'<span class="sub">DDP 인도 후</span>']);
+  if(state.proj==="all"||state.proj==="GE") mrows.push(["GoldenEye"+'<span class="sub">PO-000327 · 릴리스 대기</span>',usd(5405600),'<span class="mut">— (PO 시 0%)</span>',stDot("mid",usd(1621680))+'<span class="sub">SOP 30% · 청구 12/15 · 기한 1/14</span>',stDot("off",usd(3243360))+'<span class="sub">FAT 2027-03-26</span>',stDot("off",usd(540560))+'<span class="sub">DDP 인도 후</span>']);
   var mat=panel("ms","프로젝트별 마일스톤","● 입금  ● 청구  ○ 예정"+(state.proj==="all"?"":" · "+PN[state.proj]),mrows.length?tbl(["프로젝트 · PO","PO 금액","Deposit 5%","SOP 25%","FAT 60%","DDP 10%"],mrows,{num:[1,2,3,4,5]}):'<div class="empty">해당 프로젝트의 결제 일정이 없습니다.</div>',12);
 
   function cell(d){var n=dd(d);return n<0?stDot("good",md(d)):md(d);}
@@ -799,7 +799,7 @@ function tabCost(){
   var ex=panel("cost","금액이 아직 정해지지 않은 항목","7건",tbl(["항목","담당","시점","상태"],EXP,{}),5);
   var rr=REM.filter(function(r){return state.proj==="all"||state.proj===r.k;}).map(function(r){return [r.n,usd(r.fat),usd(r.ddp),usd(r.fat+r.ddp),"항차별 FAT 완료 시"];});
   if(state.proj==="all") rr.push({cls:"tot",c:["소계",usd(17279280),usd(2879880),usd(20159160),""]});
-  if(state.proj==="all"||state.proj==="GE") rr.push({cls:"emph",c:["GoldenEye (릴리스 대기)",usd(3243360),usd(540560),usd(3783920),"SOP 30% "+usd(1621680)+" (2027-01-02) 별도 · FAT 2027-03-26"]});
+  if(state.proj==="all"||state.proj==="GE") rr.push({cls:"emph",c:["GoldenEye (릴리스 대기)",usd(3243360),usd(540560),usd(3783920),"SOP 30% "+usd(1621680)+" (12/15 청구 · 기한 1/14) 별도 · FAT 2027-03-26"]});
   var rem=panel("cost","앞으로 청구할 금액","FAT 60% · DDP 10%",rr.length?tbl(["프로젝트","FAT 60%","DDP 10%","합계","청구 조건"],rr,{num:[1,2,3]}):'<div class="empty">해당 없음</div>',7);
   return '<div class="grid">'+re+inv+ex+rem+'</div>'
     +'<div class="foot" style="margin-top:10px"><span>GoldenEye는 PO 116면(29대 × 4배치) 기준 $5,405,600 · 트래커의 113면은 정정본으로 전달됨</span></div>';
@@ -911,7 +911,7 @@ function tabLogi(){
   var po=panel("l","신규 PO 3건","접수 완료 · 확정 561면 + 173면 = 734면",tbl(["프로젝트","PO","수량","단계","납품 구간","인도지","FAT","결제 · 취소 조건"],[
     ["Coffee","PO-000319","7","2항차 편입 (생산 26-10~11)","2027-01-19 ~ 02-12","Douglas, GA","2026-11-18","표준 MSA · Deposit·SOP 청구 완료"],
     ["GoldenEye","PO-000327","116 (29×4)",stDot("mid","릴리스 대기 12/15"),"2027-06-09 ~ 2028-04-16","TBD-Texas","2027-03-26","SOP 30% · 릴리스 전 취소수수료 0%"],
-    ["Eagle","PO-000213","57 (11·23·23)","PO 접수","2027-11-12 ~ 2028-03-01","Lewisville 2","2027-03-26 (오기 가능성)","Deposit 청구 · SOP 25% 2027-06-05"],
+    ["Eagle","PO-000213","57 (11·23·23)","PO 접수","2027-11-12 ~ 2028-03-01","Lewisville 2","2027-03-26 (오기 가능성)","Deposit 입금 · SOP 25% 청구 12/15"],
     {cls:"tot",c:["합계","","180","","","","",""]}],{num:[2]}),12);
   var SEQ=[["2027-05-11","GoldenEye B1",29,"2027-06-09","2027-07-17"],["2027-08-10","GoldenEye B2",29,"2027-08-31","2027-10-16"],["2027-10-12","Eagle B1",11,"2027-11-12","2027-12-18"],["2027-11-10","GoldenEye B3",29,"2027-12-09","2028-01-16"],["2027-11-18","Eagle B2",23,"2027-12-19","2028-01-24"],["2027-12-17","Eagle B3",23,"2028-01-25","2028-03-01"],["2028-02-09","GoldenEye B4",29,"2028-03-08","2028-04-16"]];
   var seq=panel("l","GoldenEye · Eagle 대홍전기 출고 순서","출고 = Delivery Date − 60일 − 여유 7일 · 주말이면 직전 금요일 · Eagle B3는 연말 휴무 회피로 12/17 · 출항 = 출고 다음 주 수요일",tbl(["대홍전기 출고","배치","수량","납품 개시","Delivery Date","출항","도착 예상","여유"],SEQ.map(function(r){var t0=D(r[0])+state.slip*864e5,f=sail(t0),ea=arrOf(t0,state.tr);return r.concat([mdw(f),mdw(ea),marg(days(ea,D(r[4])))]);}).filter(function(r){return state.proj==="all"||(state.proj==="GE"&&r[1].indexOf("Golden")===0)||(state.proj==="EG"&&r[1].indexOf("Eagle")===0);}).concat(state.proj==="all"?[{cls:"tot",c:["합계","",173,"","","","",""]}]:[]),{num:[2]}),7);
