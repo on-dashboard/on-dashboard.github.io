@@ -12,10 +12,13 @@ https://on-dashboard.github.io/ 는 이 저장소(`on-dashboard/on-dashboard.git
 | `invoice.html` | **INVOICE TRACKER.** `<script>` 맨 위 `INVPO` · `INVMS` · `INVLOG` · `INVCO` · `INVCOMM` 배열이 데이터입니다. 새 Invoice Tracker 엑셀을 받으면 이 배열만 갱신합니다. | 예 (데이터 배열) |
 | `cashflow.html` | **CASH FLOW.** `<script>` 맨 위 `CFSET`(기준일·환율)과 `CF`(원장: 수금·지급 이벤트) 배열이 데이터입니다. 새 Cash Flow Tracker를 받으면 원장 시트로 `CF`를 다시 만듭니다. 월별 합계·KPI는 자동 계산. | 예 (데이터 배열) |
 | `editors.json`, `fonts/` | 편집 권한, 글꼴 | 아니요 |
+| `invoice-edit.json` | INVOICE TRACKER 웹 편집 비밀번호(암호화된 토큰). invoice.html 편집 버튼이 사용 | 아니요 |
 
 사용자의 PC에는 자동 업로드가 설치돼 있어, Claude가 만든 대시보드 HTML을 **다운로드하면 그대로 `dashboard.html`로 올라갑니다.** 따라서 평소처럼 완성된 단일 HTML 파일을 만들어 주면 됩니다.
 
 ## 꼭 지킬 것
+
+0. `invoice.html`도 웹에서 비밀번호로 편집됩니다(커밋 메시지 `웹 수정 · INVOICE TRACKER · …`). 데이터 배열(`INVPO` `INVMS` `INVLOG` `INVCO` `INVCOMM`)은 **JSON 형식(큰따옴표, 끝 쉼표 없음)**을 지켜야 웹 저장이 됩니다. 고치기 전에 반드시 최신본을 받으세요.
 
 1. **작업을 시작하기 전에 최신본을 기준으로 삼으세요.** 웹에서 다른 사람이 고친 내용이 들어 있을 수 있습니다.
    최신본: https://raw.githubusercontent.com/on-dashboard/on-dashboard.github.io/main/dashboard.html
