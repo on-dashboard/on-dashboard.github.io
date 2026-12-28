@@ -366,7 +366,7 @@ function render(){
   var vs=["대홍전기","DS기술","대한ETS"];
   var vr=vs.map(function(v){var a=CF.filter(function(x){return x[0]==="지급"&&x[1]===v&&(x[9]||S.inc);}), u=function(f){return a.filter(f).reduce(function(t,x){return t+x[6];},0);};
     var tot=u(function(){return 1;}), d=u(function(x){return x[8]==="완료";}), nx=a.filter(function(x){return x[8]!=="완료"&&ok(x[7]);}).sort(function(a,b){return D(a[7])-D(b[7]);})[0];
-    return [v,eok(tot),eok(d),eok(tot-d),'<div class="bar"><i style="width:'+(d/tot*100).toFixed(0)+'%"></i></div><span class="sub">'+Math.round(d/tot*100)+'%</span>',nx?(D(nx[7])<T?'<b class="c-bad">'+md(nx[7])+' 경과</b>':md(nx[7]))+'<span class="sub">'+eok(nx[6])+'억 · '+nx[3]+'</span>':"—"];});
+    return [v,eok(tot),eok(d),eok(tot-d),'<div class="bar"><i style="width:'+(d/tot*100).toFixed(0)+'%"></i></div><span class="sub">'+Math.round(d/tot*100)+'%</span>',nx?(D(nx[7])<T?'<b class="c-bad">'+md(nx[7])+' 경과</b>':md(nx[7]))+(function(){var g=a.filter(function(x){return x[8]!=="완료"&&x[7]===nx[7];}),t=g.reduce(function(t,x){return t+x[6];},0),q=g.reduce(function(t,x){return t+x[4];},0),h=nx[3].match(/^\d항차/);return '<span class="sub"><b>'+eok(t)+'억</b> · '+(g.length>1&&h?h[0]+" 잔금 90%"+(q?" · "+q+"면":""):nx[3])+'</span>';})():"—"];});
   var vp=panel("협력사 지급 (억원)","대홍전기 4,006만원/면 · 계약금 10% + 출고월 말일 +60일 잔금 90%",tbl(["상대방","총 발주","지급 완료","지급 예정","지급률","다음 지급"],vr,[1,2,3]),5);
   /* 다가오는 · 지연 */
   var up=R.filter(function(x){return x[8]!=="완료"&&ok(x[7])&&D(x[7])<=T+60*864e5;}).sort(function(a,b){return D(a[7])-D(b[7]);});
