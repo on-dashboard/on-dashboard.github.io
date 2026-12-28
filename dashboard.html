@@ -981,10 +981,10 @@ function tabLogi(){
   /* monthly load */
   var load={};
   SH.forEach(function(s){var a=D(s.prod[0]),b=D(s.prod[1]),n=days(a,b)+1,per=s.q/n;for(var k=0;k<n;k++){var d=new Date(a+k*864e5),key=d.getUTCFullYear()+"-"+((d.getUTCMonth()+1)<10?"0":"")+(d.getUTCMonth()+1);load[key]=(load[key]||0)+per;}});
-  var keys=Object.keys(load).sort(), CAP=150, top=CAP*1.2;
-  var bars='<div class="cap" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div class="cb" title="'+k+' 제작 '+v+'면"><span>'+v+'</span><i style="height:'+(v/top*100*0.82).toFixed(1)+'%"></i></div>';}).join("")+'<div class="cl" style="bottom:'+(CAP/top*100*0.82).toFixed(1)+'%"><span>캐파 150</span></div></div>'
-    +'<div class="capx" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div>'+k.replace("2026-","26.").replace("2027-","27.").replace(/\.0/,".")+'월<br>잔여 '+Math.max(0,CAP-v)+'</div>';}).join("")+'</div>';
-  var cap=panel("l","월별 제작 물량과 캐파 150면","잔여 = 150 − 확정 부하",bars+note("26년 11~12월이 가장 빡빡합니다. 이 구간에 hold 물량을 얹으면 확정 수주의 버퍼가 줄어듭니다."),5);
+  var keys=Object.keys(load).sort(), top=Math.max.apply(null,keys.map(function(k){return load[k];}).concat([1]))*1.2;
+  var bars='<div class="cap" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div class="cb" title="'+k+' 제작 '+v+'면"><span>'+v+'</span><i style="height:'+(v/top*100*0.82).toFixed(1)+'%"></i></div>';}).join("")+'</div>'
+    +'<div class="capx" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div>'+k.replace("2026-","26.").replace("2027-","27.").replace(/\.0/,".")+'월</div>';}).join("")+'</div>';
+  var cap=panel("l","월별 제작 물량","확정 물량 · 면",bars,5);
   return '<div class="grid">'+voyPanel()+etaPanel()+comp+lead+dst+addr+po+seq+cap+'</div>';
 }
 
@@ -1081,8 +1081,8 @@ function tabRisk(){
     ["취소수수료 요율",stDot("off","MSA 16.5 확인 필요")]],{}),5);
   var par='<details style="margin-top:14px"><summary>후속 파라미터 초안 <small>Mike 회신 전 정렬용 · release 기준 리드타임과 캐파 예약</small></summary><div class="dbody">'
     +'<div class="flow" style="--n:5"><div class="fl h"><div class="a">Firm release</div><div class="b">기산점</div></div><div class="fl"><div class="a">자재 수급 3개월</div><div class="b">release +3개월</div><div class="c">제작 착수 (SOP)</div></div><div class="fl"><div class="a">제작 1개월</div><div class="b">release +4개월</div><div class="c">출고</div></div><div class="fl"><div class="a">운송 up to 60일</div><div class="b">release +6개월</div><div class="c">납품 개시</div></div><div class="fl"><div class="a">release deadline</div><div class="b">개시 −180일</div><div class="c">GoldenEye B1 → 2026-12-10</div></div></div>'
-    +'<ol class="steps"><li><div><b>월 제작 캐파 150면을 문서에 명시</b><span>예약 한도 협의의 기준선</span></div></li><li><div><b>hold 물량의 월별 예약 한도</b><span>해당 월 잔여 캐파의 일정 비율(예: 50%)까지</span></div></li><li><div><b>예약 유효기간 = release deadline</b><span>미이행 시 자동 해제, 재예약은 그 시점 잔여 캐파 기준</span></div></li><li><div><b>표준 리드타임 내 납기 요청은 case-by-case</b><span>자재 발주 승인서 또는 부분 선수금을 조건으로</span></div></li></ol>'
-    +tbl(["월","26-09","26-10","26-11","26-12","27-01","27-02","27-03","27-04~"],[["확정 부하",76,97,120,122,99,36,4,0],["잔여 (150 기준)",74,53,30,28,51,114,146,150]],{num:[1,2,3,4,5,6,7,8]})+'</div></details>';
+    +'<ol class="steps"><li><div><b>hold 물량의 월별 예약 한도</b><span>해당 월 잔여 캐파의 일정 비율(예: 50%)까지</span></div></li><li><div><b>예약 유효기간 = release deadline</b><span>미이행 시 자동 해제, 재예약은 그 시점 잔여 캐파 기준</span></div></li><li><div><b>표준 리드타임 내 납기 요청은 case-by-case</b><span>자재 발주 승인서 또는 부분 선수금을 조건으로</span></div></li></ol>'
+    +tbl(["월","26-09","26-10","26-11","26-12","27-01","27-02","27-03","27-04~"],[["확정 부하",76,97,120,122,99,36,4,0]],{num:[1,2,3,4,5,6,7,8]})+'</div></details>';
   var ref='<details style="margin-top:10px"><summary>참고 자료 <small>FUSE · 사내 일보 교차 확인 · 계산 기준</small></summary><div class="dbody">'
     +note("<b>FUSE (ACE 사급)</b> 실보유 404EA (08-14 입고 16 → 08-20 불출 12 → 08-27 입고 400). 추가 입고 필요 96EA = 단락시험 보충 12 + Coffee 84. Eaton 5,436 + Schneider 1,212 소요에 더해지며 Eaton은 5항차 누적 여유 0입니다. 10/30 Schneider DC Fuse 168개가 첫 입고됐습니다 (수입검사 입회).")
     +note("<b>사내 생산일보 교차 확인 (9/08)</b> DC Cabinet은 대홍 외주 생산이라 ACE 함안·칠서 일보에는 없습니다. 환경안전팀 ‘페인트 이슈사항 보고서’(9/09)는 도장 요구 ①·⑩ 회신 자료의 출발점일 수 있고, ABB Audit 결과는 ABB 480V 차단기 공급 조건과 연결될 수 있습니다.")
@@ -1424,15 +1424,15 @@ function tabFc(){
    +'</div>';
   var segF='<div class="seg" role="group" aria-label="기준">'+[["arr","현장 도착월 (고객 포캐스트)"],["ship","필요 출고월 (도착 − 2개월)"]].map(function(v){return '<button data-fv="'+v[0]+'" aria-pressed="'+(mode===v[0])+'">'+v[1]+'</button>';}).join("")+'</div>';
   var omx=0; ks.forEach(function(k){if((oldT[k]||0)>omx) omx=oldT[k];});
-  var top=Math.max(mx,omx,150)*1.15, H=200;
+  var top=Math.max(mx,omx,1)*1.15, H=200;
   var bars='<div style="position:relative"><div class="cap" style="--n:'+ks.length+';height:'+H+'px;gap:3px">'+ks.map(function(k){
     var p=tot.po[k]||0,h=tot.hi[k]||0,f=tot.fc[k]||0,t=p+h+f,o=oldT[k]||0;
     var seg=function(v,c){return v?'<i style="height:'+(v/top*100*0.86).toFixed(1)+'%;width:72%;background:'+c+';margin-top:0;border-radius:0"></i>':"";};
     var om=o?'<b class="fc-old" style="bottom:'+(o/top*100*0.86).toFixed(1)+'%"></b>':"";
     return '<div class="cb" style="position:relative" title="'+lab(k)+' '+unit+' · 12월 '+t+' (발주 '+p+' · High '+h+' · Forecast '+f+') · 10월 '+o+'">'+(t?'<span style="font-size:10px">'+t+'</span>':"")+seg(f,"var(--fc-fc)")+seg(h,"var(--fc-hi)")+seg(p,"var(--fc-po)")+om+'</div>';}).join("")+'</div>'
-    +'<div style="position:absolute;left:0;right:0;bottom:'+(150/top*100*0.86*H/100).toFixed(1)+'px;border-top:1.5px dashed var(--bad);pointer-events:none"><span style="position:absolute;right:0;top:-16px;font-size:10.5px;font-weight:700;color:var(--bad)">대홍 캐파 150</span></div></div>'
+    +'</div>'
     +'<div class="capx" style="--n:'+ks.length+';gap:3px;font-size:9.5px">'+ks.map(function(k){return '<div>'+lab(k)+'</div>';}).join("")+'</div>'
-    +'<div class="leg" style="margin-top:8px"><span><em style="background:var(--fc-po)"></em>발주 완료 (NTP)</span><span><em style="background:var(--fc-hi)"></em>수주 예정 · High confidence</span><span><em style="background:var(--fc-fc)"></em>수주 예정 · Forecast</span><span><em style="height:0;border-top:3px solid var(--ink);border-radius:0"></em>10월 포캐스트 월 합계</span><span><em style="border-top:2px dashed var(--bad);height:0;border-radius:0"></em>대홍 월 제작 캐파 150면</span></div>';
+    +'<div class="leg" style="margin-top:8px"><span><em style="background:var(--fc-po)"></em>발주 완료 (NTP)</span><span><em style="background:var(--fc-hi)"></em>수주 예정 · High confidence</span><span><em style="background:var(--fc-fc)"></em>수주 예정 · Forecast</span><span><em style="height:0;border-top:3px solid var(--ink);border-radius:0"></em>10월 포캐스트 월 합계</span></div>';
   var chart=panel("l","월별 수요 — 12월 포캐스트 (막대) vs 10월 (검은 선)",segF,bars,12);
   /* 10월 대비 변경 요약 */
   var cg={up:[],down:[],new:[],late:[],early:[],chg:[],same:[]};
@@ -1452,7 +1452,7 @@ function tabFc(){
     +'<li><div><b>예비 · 교체 7면 누락</b><span>NTP 734면 = 기존 561 + Eagle 57 + GoldenEye 116 · 우리 기준 741면</span></div></li>'
     +'<li><div><b>프로젝트 이름 오류</b><span>21행 두 번째 ‘Kin2’(2028-02 · 74면) → 다른 프로젝트(Kit2로 표시) · 31~33행 이름이 날짜(2026-03-01~03)로 바뀜 → Mar1~3으로 표시</span></div></li>'
     +'<li><div><b>2029년분 제외</b><span>Spu2 · Woo2 · Cor1의 42면이 2028년 12월 이후라 월별 합계(2,412면)에 빠짐 · 전체 2,454면</span></div></li>'
-    +'<li><div><b>ACE Capacity 700면/월</b><span>대홍 실제 출고 실적 월 100~104면 · 제작 캐파 150면 — 2028년 5~9월 월 179~245면은 캐파 초과</span></div></li>'
+    +'<li><div><b>ACE Capacity 700면/월</b><span>대홍 실제 출고 실적 월 100~104면 · 2028년 5~9월 수요는 월 179~245면</span></div></li>'
     +'<li><div><b>Eagle · GoldenEye 단가</b><span>가격표: 본품 $44,637 + 관세 $6,905 + 운임 TBD (현 PO $46,600) → 운임 $1,809 가정 시 $53,351 · 합계 약 +$1.17M · CO 필요</span></div></li>'
     +'<li><div><b>FEOC 규정 대응 (12/18)</b><span>Fuse · Sensor · Aux breaker 중국산 → 대체 소싱 시 단가 · 일정 영향 · 담당 Sam L / Jay</span></div></li>'
     +'</ul>',12);
