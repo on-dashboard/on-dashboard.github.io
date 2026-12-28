@@ -6,7 +6,7 @@ https://on-dashboard.github.io/ 는 이 저장소(`on-dashboard/on-dashboard.git
 
 | 파일 | 역할 | Claude가 수정? |
 |---|---|---|
-| `index.html` | **첫 화면** (https://on-dashboard.github.io/). 납기·PO 보드 · INVOICE TRACKER · CASH FLOW 카드. 카드 숫자는 직접 적은 값이라 각 페이지를 갱신할 때 함께 맞춥니다. 예전 `#edit=` 편집자 링크는 `board.html`로 넘깁니다. | 예 (카드 숫자) |
+| `index.html` | **첫 화면 · 종합 현황** (2026-12-28 개편). 왼쪽 메뉴로 `dashboard.html`(탭별) · `invoice.html` · `cashflow.html`을 안에서 엽니다. 회수 · 순현금 · 이슈 숫자는 각 보드의 `INVPO` `INVMS` `INVLOG` · `CF` · `ISS`를 자동으로 읽습니다. 직접 고칠 값은 아래 "종합 현황 갱신" 참고. `#edit=` 링크는 `board.html`로 넘깁니다. | 예 (`OV` · `V` · `S`) |
 | `board.html` | 웹 편집 껍데기 (2026-11-12에 `index.html`에서 이름 변경). `dashboard.html`을 불러와 보여 주고, 편집 버튼·편집자 관리·저장을 담당합니다. | 아니요 |
 | `dashboard.html` | **납기·PO 보드 본체.** Claude가 만드는 단일 HTML 그대로입니다. | **예** |
 | `invoice.html` | **INVOICE TRACKER.** `<script>` 맨 위 `INVPO` · `INVMS` · `INVLOG` · `INVCO` · `INVCOMM` 배열이 데이터입니다. 새 Invoice Tracker 엑셀을 받으면 이 배열만 갱신합니다. | 예 (데이터 배열) |
@@ -48,8 +48,10 @@ https://on-dashboard.github.io/ 는 이 저장소(`on-dashboard/on-dashboard.git
 - **새 일보**: 일보 패널(제목·주차·숫자 카드·표), PR 진척 %, 관련 KPI, 완료된 ITEMS의 `s`를 `done`, 배너, `asof`의 일보 날짜.
 - **입금 확인**: `INV[].paid`에 날짜, 입금 KPI 카드, 관련 ITEMS를 `done`.
 - **일정 변경**: `SH[]`의 날짜와 표시용 문자열(`win`, `fat`), 관련 ITEMS.
+- **종합 현황 갱신 (`index.html`)**: 자료를 반영할 때마다 `OV`의 `asof`(기준일) · `shipped`(누적 출고) · `ship`(항차 진행) · `sales`(월별 매출 인식) · `todo`(주요 일정) · `upd`(최근 업데이트, 5건 유지)를 고칩니다. 선박 일정은 `V`(출항 · 경유 · 도착 일시, 실린 배치 · 수량), 미국 도착지는 `S`입니다. 배열 이름이나 형식을 바꾸면 자동 연결이 끊기니 주의하세요. 공개 사이트이므로 도착지는 도시 · 우편번호까지만 적습니다.
+- **문구 기준**: 질문형 · 구어체 금지("돈은 얼마나 받았나요?" ✕ → "현 기준 회수 금액" ○). 명사형 · 개조식으로 짧게, 단 처음 보는 사람도 이해할 쉬운 단어를 씁니다. 색은 에이스 청록(#319f9c) · 진회색(#404040), 빨강은 긴급에만. 글꼴은 Spoqa Han Sans Neo.
 - **액션 보드 (`ACT`)**: 자료를 반영할 때마다 함께 갱신. `now`(현재) `fix`(해결) `st`(risk 위험·prog 진행·wait 회신 대기·plan 예정) `d`(기한) `steps`([할 일, 완료 1/0, 담당, 날짜, 제안이면 1]). 끝난 카드는 빼고 새 목표를 추가.
-- **이슈 탭 (`ISS` · `IDONE` · `IPIPE` · `IGLO`)**: 아무것도 모르는 사람도 이해할 수 있게 쉬운 말로 씁니다. `ISS`는 `what` 무슨 일 · `why` 왜 중요 · `how` 어떻게 해결 · `st`(0 발견 1 원인 파악 2 해결 중 3 고객 확인 4 끝) · `lv`(3 급함 2 주의 1 관리). 해결되면 `ISS`에서 빼고 `IDONE` 맨 앞에 추가. 항차가 이동하면 `IPIPE`, 새 용어를 쓰면 `IGLO`도 갱신. 실무 원본은 계속 ITEMS에 남깁니다.
+- **이슈 탭 (`ISS` · `IDONE` · `IPIPE` · `IGLO`)**: 처음 보는 사람도 이해할 쉬운 단어로, 개조식으로 씁니다. `ISS`는 `what` 현황 · `why` 영향 · `how` 대응 방안 · `st`(0 발견 1 원인 파악 2 해결 중 3 고객 확인 4 완료) · `lv`(3 긴급 2 주의 1 관리). 해결되면 `ISS`에서 빼고 `IDONE` 맨 앞에 추가. 항차가 이동하면 `IPIPE`, 새 용어를 쓰면 `IGLO`도 갱신. 실무 원본은 계속 ITEMS에 남깁니다.
 - **새 이슈**: ITEMS에 추가 (중요하면 `k:1`, 위험이면 `s:"risk"`).
 
 
