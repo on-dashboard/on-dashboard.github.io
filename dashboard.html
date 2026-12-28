@@ -331,6 +331,95 @@ td:first-child .sub{color:var(--ink-3)!important}
 table{font-size:13px}
 .go-btn{display:inline-block;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;border-radius:3px;padding:8px 16px;font-size:13px}
 @media (prefers-color-scheme:dark){.bn-chip.hot{background:#2a1717;border-color:#5a2a2a}}
+
+/* ===== 액션 보드 ===== */
+.banner.slim .bn-list{order:3;grid-column:2}
+.banner.slim .lead{grid-row:auto;align-self:center;padding:0}
+.banner.slim .dd{grid-column:2}
+.app.on-act div:has(>#views){display:none}
+.ac-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+.ac-f{display:flex;gap:8px;flex-wrap:wrap}
+.ac-f button{font:inherit;font-size:13px;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);background:var(--panel);color:var(--ink-2);border-radius:6px;padding:7px 14px;cursor:pointer}
+.ac-f button b{font-size:17px;color:var(--ink);font-variant-numeric:tabular-nums}
+.ac-f .f-risk b{color:var(--bad)}
+.ac-f button[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);color:var(--ink);font-weight:700}
+.ac-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.ac-col>header{display:flex;align-items:baseline;gap:8px;padding:0 2px 10px}
+.ac-col>header b{font-size:17px}
+.ac-col>header .n{font-size:14px;font-weight:700;color:var(--teal-text)}
+.ac-col>header .h{font-size:12.5px;color:var(--ink-3);margin-left:auto}
+.ac{background:var(--panel);border:1px solid var(--panel-line);border-radius:8px;padding:14px 16px 12px;margin-bottom:12px}
+.ac.s-risk{border-top:3px solid var(--bad)}
+.ac-t{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.ac-o{margin-left:auto;color:var(--ink-2);font-weight:700}
+.ac-st{font-size:12px;font-weight:700;border-radius:4px;padding:2px 8px;white-space:nowrap}
+.ac-st.s-risk{background:#fde3e3;color:#a50000}.ac-st.s-prog{background:#d9f1f0;color:#175f5d}.ac-st.s-wait{background:#fdebd2;color:#8a4f00}.ac-st.s-plan{background:var(--tot);color:var(--ink-2)}
+.ac-d{font-size:12.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+.ac-d.hot,.ac-d.late{color:var(--bad)}
+.ac h4{margin:8px 0 8px;font-size:16.5px;line-height:1.35;letter-spacing:-.01em}
+.ac dl{display:grid;grid-template-columns:34px 1fr;gap:4px 8px;margin:0 0 10px;font-size:13px;line-height:1.45}
+.ac dt{color:var(--ink-3);font-weight:700}.ac dd{margin:0;color:var(--ink-2)}
+.ac dt.fx{color:var(--teal-text)}.ac dd.fx{color:var(--ink);font-weight:700}
+.ac-s{list-style:none;margin:0;padding:9px 0 0;border-top:1px solid var(--rule);display:grid;gap:7px;font-size:13px}
+.ac-s li{display:grid;grid-template-columns:16px 1fr auto;gap:8px;align-items:center;line-height:1.35}
+.ac-s i{width:14px;height:14px;border:1.5px solid var(--ink-3);border-radius:50%;box-sizing:border-box}
+.ac-s li.ok i{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 2.5px var(--panel)}
+.ac-s li.ok span{color:var(--ink-3)}
+.ac-s small{font-size:12px;color:var(--ink-2);white-space:nowrap}
+.ac-s em{font-style:normal;font-size:11px;color:var(--ink-3);border:1px solid var(--rule);border-radius:3px;padding:0 4px;margin-left:6px;white-space:nowrap}
+.ac details{margin-top:10px}.ac details .ac-s{margin-top:8px}
+.ac details,.ac summary{border:0;background:none;padding:0}
+.ac summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:500;color:var(--teal-text)}
+.ac summary::-webkit-details-marker,.ac summary::before{display:none!important;content:none!important}
+.ac-ft{margin-top:10px}
+.ac-pg{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ac-pg i{width:64px;height:6px;border-radius:3px;background:var(--track);overflow:hidden}.ac-pg i b{display:block;height:100%;background:var(--teal)}
+.ac-tw{overflow-x:auto}
+table.ac-tb{font-size:13.5px;min-width:980px}
+table.ac-tb td{padding:10px 10px;vertical-align:middle}
+table.ac-tb tr.gr td{background:var(--tot)!important;font-weight:700;font-size:14px;box-shadow:none}
+table.ac-tb td.nw{white-space:nowrap}
+@media (max-width:1000px){.ac-cols{grid-template-columns:1fr}}
+@media (prefers-color-scheme:dark){.ac-st.s-risk{background:#4a1f1f;color:#ffb3b3}.ac-st.s-prog{background:#1d4644;color:#a5ecea}.ac-st.s-wait{background:#4a3413;color:#ffd79a}}
+
+/* ===== 이슈 (처음 보는 사람용) ===== */
+.is-box{background:var(--panel);border:1px solid var(--panel-line);border-radius:8px;padding:18px 20px;margin-bottom:22px}
+.is-box h3,.is-h{margin:0 0 14px;font-size:18px;letter-spacing:-.01em}
+.is-h em{font-style:normal;color:var(--teal-text)}
+.is-pipe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+.pp{position:relative}
+.pp+.pp::before{content:"→";position:absolute;left:-20px;top:8px;font-size:17px;color:var(--ink-3)}
+.pp-h{background:var(--teal);color:#fff;border-radius:6px;padding:9px 12px;margin-bottom:8px}
+.pp-h b{display:block;font-size:15px}.pp-h span{font-size:12.5px;opacity:.92}
+.pp-i{border:1px solid var(--rule);border-radius:6px;padding:8px 12px;margin-bottom:6px;font-size:14px}
+.pp-i .q{font-weight:700;color:var(--teal-text)}.pp-i small{display:block;font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.is-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.is{background:var(--panel);border:1px solid var(--panel-line);border-radius:8px;padding:18px 20px 14px;display:flex;flex-direction:column}
+.is.lv3{border-top:3px solid var(--bad)}
+.is-t{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.is-t .ac-st{margin-top:2px}
+.is-t h4{margin:0;font-size:17.5px;line-height:1.4;letter-spacing:-.01em}
+.is-b{display:grid;gap:11px;margin-bottom:16px}
+.is-b h5{margin:0 0 2px;font-size:13px;font-weight:700;color:var(--ink-3)}
+.is-b p{margin:0;font-size:14.5px;line-height:1.6;color:var(--ink)}
+.is-b .fx h5{color:var(--teal-text)}
+.is-s{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin:auto 0 12px;padding:0;font-size:12.5px;color:var(--ink-3);text-align:center}
+.is-s li{position:relative;padding-top:20px}
+.is-s li::before{content:"";position:absolute;top:6px;left:-50%;width:100%;height:2px;background:var(--rule)}
+.is-s li:first-child::before{display:none}
+.is-s i{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:1;width:14px;height:14px;border-radius:50%;background:var(--panel);border:2px solid var(--rule);box-sizing:border-box}
+.is-s .ok i{background:var(--teal);border-color:var(--teal)}.is-s .ok::before,.is-s .on::before{background:var(--teal)}
+.is-s .on{color:var(--ink);font-weight:700}.is-s .on i{border:4px solid var(--teal)}
+.is-f{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:10px;font-size:13px;color:var(--ink-2)}
+.is-f b{color:var(--ink);margin-left:4px}
+.is-2{display:grid;grid-template-columns:1fr 1.7fr;gap:16px;align-items:start}
+.is-d{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.5}
+.is-d li{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid var(--rule)}.is-d li:last-child{border:0}
+.is-d b{color:var(--teal-text)}
+.is-gl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 22px;font-size:13.5px;line-height:1.5}
+.is-gl dt{font-weight:700}.is-gl dd{margin:0;color:var(--ink-2)}
+.is-raw{margin-top:4px}
+@media (max-width:1000px){.is-g,.is-2,.is-gl{grid-template-columns:1fr}.is-pipe{grid-template-columns:1fr;gap:14px}.pp+.pp::before{display:none}}
 </style>
 
 <div class="app">
@@ -388,7 +477,7 @@ var ABBR={"Abilene #9":"A9","Abilene #10":"A10","Childress #1":"C1","Warrenton #
 var TABS=[["rev","매출"],["ov","개요"],["pj","프로젝트"],["fc","포캐스트"],["sch","일정"],["ms","마일스톤"],["cost","비용"],["prod","생산·품질"],["logi","물류·PO"],["risk","이슈"]];
 var REVV=[["ship","대홍전기 출고 기준"],["arr","MPS 도착 기준 (매출 인식)"]];
 var VIEWS=[["area","영역별"],["own","담당별"],["date","일정별"]];
-var TGRP=[["rev","매출 · 포캐스트",["rev","fc"]],["sch","일정 · 마일스톤",["sch","ms"]],["pj","프로젝트",["pj"]],["prod","생산 · 품질",["prod"]],["logi","PO · 물류 · 비용",["logi","cost"]],["risk","이슈",["risk"]]];
+var TGRP=[["act","액션 보드",["act"]],["rev","매출 · 포캐스트",["rev","fc"]],["sch","일정 · 마일스톤",["sch","ms"]],["pj","프로젝트",["pj"]],["prod","생산 · 품질",["prod"]],["logi","PO · 물류 · 비용",["logi","cost"]],["risk","이슈",["risk"]]];
 var SUBN={rev:"매출 인식 계획",fc:"포캐스트 (10월 → 12월)",sch:"일정",ms:"마일스톤",logi:"PO · 물류",cost:"비용"};
 function grpOf(t){for(var i=0;i<TGRP.length;i++) if(TGRP[i][2].indexOf(t)>-1) return TGRP[i]; return TGRP[0];}
 var OWN=["ACE","대홍","On Energy"], OK={"ACE":"a","대홍":"d","On Energy":"c"};
@@ -585,7 +674,7 @@ var DAILY=[
  ["5항차","2027-02-15","Warrenton 1 16",16,16],["","2027-02-16","Warrenton 1 8 · Childress 1 16",24,40],["","2027-02-17","Childress 1 16",16,56],["","2027-02-18","Childress 1 24",24,80],["","2027-02-19","Childress 1 16 · C1 · W1 예비 2",18,98],
  ["6항차","2027-03-18","Warrenton 1 16",16,16],["","2027-03-19","Warrenton 1 24",24,40]
 ];
-var state={pr:"new",tab:"rev",ru:"qty",rt:"ship",rv:"arr",view:"area",proj:"all",tr:"ship",slip:0,cd:"2026-11-23"};
+var state={pr:"new",tab:"act",ru:"qty",rt:"ship",rv:"arr",view:"area",proj:"all",tr:"ship",slip:0,cd:"2026-11-23"};
 
 /* ---------- small builders ---------- */
 function pv(it){return state.proj==="all"||!it.p||!it.p.length||it.p.indexOf(state.proj)>-1;}
@@ -1481,13 +1570,109 @@ function tabFc(){
   return kp+'<div class="grid">'+chart+diff+chk+table+'</div>';
 }
 
-var BODY={fc:tabFc,pj:tabPj,rev:tabRev,ov:tabOv,sch:tabSch,ms:tabMs,cost:tabCost,prod:tabProd,logi:tabLogi,risk:tabRisk};
+
+/* =================== 액션 보드 ===================
+   g 목적 · t 목표 · now 현재 상황 · fix 해결방안 · st risk|prog|wait|plan · o 담당 · d 기한 · p 프로젝트
+   steps [할 일, 완료(1/0), 담당, 날짜, 제안(1)] — 제안 = 기록에 없던 추천 조치 */
+var ACTG=[["due","납기 지키기","약속한 날짜에 인도"],["q","품질 확보","기준 충족 · 고객 승인"],["biz","계약 · 수금","단가 확정 · 제때 청구"]];
+var ACTS={risk:["위험",0],prog:["진행",1],wait:["회신 대기",2],plan:["예정",3]};
+var ACT=[
+ {g:"due",t:"1항차, 1/3까지 고객에게 전달",now:"컨테이너 13대 중 4대는 아직 날짜 미정",fix:"4대를 12/30 입고에 맞춰 항구에서 빼내기",st:"risk",o:"물류팀",d:"2027-01-03",p:["A9","A10"],steps:[
+  ["미국 Houston 항구 도착",1,"물류팀","2026-12-23"],["4대 항구 반출일 확인",0,"물류팀","",1],["현지 입고 4대",0,"물류팀","2026-12-28"],["현지 입고 4대",0,"물류팀","2026-12-29"],["현지 입고 5대",0,"물류팀","2026-12-30"],["인수증(POD) 확보",0,"물류팀","",1]]},
+ {g:"due",t:"3항차 잔여 60면 출고",now:"104면 중 44면 출고 · 점검창 설치 중",fix:"설치 · 검사 끝난 순서로 28면 → 32면 출고",st:"prog",o:"대홍",d:"2026-12-29",p:["A9","A10","C1"],steps:[
+  ["점검창(IR Window) 입고",1,"대홍","2026-12-24"],["점검창 설치 · 검사 · 사진",0,"대홍",""],["수출 포장 완료",0,"대홍","2026-12-28"],["28면 출고",0,"대홍","2026-12-28"],["32면 출고",0,"대홍","2026-12-29"]]},
+ {g:"due",t:"2항차, 1/31까지 고객에게 전달",now:"배 도착 1/7 → 1/13로 지연 · 여유 2~11일",fix:"미국 내 트럭 · 입고 시간을 미리 예약",st:"risk",o:"물류팀",d:"2027-01-31",p:["A9","A10","C1","CF"],steps:[
+  ["부산 출항",1,"물류팀","2026-12-04"],["선사 지연 통지서 확보",0,"물류팀",""],["On Energy에 지연 안내",0,"ACE",""],["현지 입고 시간 예약",0,"물류팀","",1],["Houston 항구 도착",0,"물류팀","2027-01-13"]]},
+ {g:"due",t:"4항차 1/18 첫 출고",now:"구리판 41% · 배선 53% — 끝났어야 할 공정",fix:"대홍에게 만회 계획을 받아 매주 점검",st:"risk",o:"대홍",d:"2027-01-18",p:["A9","A10","W1"],steps:[
+  ["만회 계획 접수",0,"대홍","",1],["구리판 · 배선 · 철판 공정 완료",0,"대홍",""],["고객 출하 전 검사",0,"On Energy","2027-01-15"],["첫 출고",0,"대홍","2027-01-18"]]},
+ {g:"due",t:"4~6항차 변경 일정 확정",now:"대홍 변경안 제안(12/18) · 고객 협의 중",fix:"고객 합의 후 생산 일정표 개정",st:"wait",o:"ACE",d:"",p:["A9","A10","C1","W1"],steps:[
+  ["대홍 변경안 접수",1,"대홍","2026-12-18"],["고객 협의 결과 회신",0,"On Energy",""],["생산 일정표 개정",0,"대홍",""],["현금흐름 영향 재계산",0,"ACE","",1]]},
+ {g:"q",t:"지진 보강대 용접 두께 3mm 맞추기",now:"기준 3mm를 아직 못 맞춤",fix:"더 강한 용접기(3000W)로 시험 중",st:"risk",o:"대홍",d:"2027-01-21",p:["W1"],steps:[
+  ["ACE-대홍 대책 미팅",1,"ACE","2026-12-24"],["3000W 용접 시험 결과",0,"대홍",""],["불가 시 대안 확정",0,"ACE","",1],["Warrenton 양산 적용",0,"대홍",""]]},
+ {g:"q",t:"용접 · 도장 불량 지적 마무리",now:"개선 보고서 수정본 제출 · 고객 답변 대기",fix:"3항차 전체 점검 사진으로 개선 증명",st:"wait",o:"대홍",d:"",p:[],steps:[
+  ["개선 보고서(8D) 1 · 2차 제출",1,"대홍","2026-12-16"],["개선 보고서 수정본 제출",1,"대홍","2026-12-24"],["3항차 전체 점검 사진 보고서",0,"대홍",""],["대홍 개선 계획 · 기한 회신",0,"대홍","",1],["고객 승인",0,"On Energy",""]]},
+ {g:"q",t:"페인트 내구성 시험 통과",now:"1차 시험 불합격 → 다시 시험 중",fix:"재시험 결과를 고객에게 정식 제출",st:"risk",o:"ACE",d:"2027-01-25",p:[],steps:[
+  ["480시간 결과 초안",1,"ACE","2026-12-17"],["480시간 정식 보고서",0,"ACE",""],["720시간 결과",0,"ACE","2026-12-28"],["1,440시간 결과",0,"ACE","2027-01-25"]]},
+ {g:"q",t:"Warrenton 인증 명판 다시 만들기",now:"옛 디자인으로 만들어져 쓸 수 없음",fix:"변경 디자인 확정 → 첫 출고 전 부착",st:"wait",o:"전기개발팀",d:"2027-01-21",p:["W1"],steps:[
+  ["명판 변경 결정",1,"On Energy","2026-12-18"],["변경 디자인 확정",0,"전기개발팀",""],["재제작 · 입고",0,"대홍",""],["제품 부착",0,"대홍",""]]},
+ {g:"q",t:"신제품(V2.1) 발열 시험",now:"시험실 준비 중 · 시험용 퓨즈 구매 중",fix:"시험용 제품 2면을 1/29까지 완성",st:"plan",o:"대홍",d:"2027-02-19",p:[],steps:[
+  ["시험용 퓨즈 구매",0,"ACE",""],["시험실 준비",0,"대홍","2027-01-22"],["시험용 제품 2면 제작",0,"대홍","2027-01-29"],["발열 시험",0,"대홍","2027-02-15"]]},
+ {g:"biz",t:"1월 초 $3.91M 청구하기",now:"3항차 60% $3.37M · 1항차 마지막 10% $0.54M",fix:"고객이 접수를 다시 여는 1/4에 바로 제출",st:"plan",o:"ACE",d:"2027-01-04",p:["A9","A10","C1"],steps:[
+  ["3항차 출고 완료",0,"대홍","2026-12-29"],["1항차 인수증(POD) 확보",0,"물류팀","2026-12-30"],["청구서 5건 작성",0,"ACE","",1],["제출",0,"ACE","2027-01-04"]]},
+ {g:"biz",t:"청구한 $2.37M 받기",now:"청구서 7건 · 늦은 건 없음",fix:"기한 1주 전 고객에 지급 일정 확인",st:"prog",o:"ACE",d:"2027-01-14",p:["EG","GE"],steps:[
+  ["청구서 7건 발행",1,"ACE","2026-12-15"],["지급 일정 확인 요청",0,"ACE","",1],["예비품 5건 $80,998",0,"On Energy","2027-01-13"],["Eagle · GoldenEye $2,285,730",0,"On Energy","2027-01-14"]]},
+ {g:"biz",t:"Eagle · GoldenEye 가격 인상 계약",now:"아직 옛 가격 $46,600 (새 가격 약 $53,351)",fix:"변경 계약 후 차액 약 $1.17M 청구",st:"risk",o:"ACE",d:"",p:["EG","GE"],steps:[
+  ["2차 대금을 옛 가격으로 청구",1,"ACE","2026-12-15"],["GoldenEye 생산 확정 여부 확인",0,"On Energy",""],["운임 확정 · 변경 계약 체결",0,"ACE",""],["2차 대금 차액 청구",0,"ACE",""]]},
+ {g:"biz",t:"중국산 부품 바꾸기",now:"퓨즈 · 센서 · 보조 차단기 대상",fix:"대체품 가격 · 납기 비교 후 고객에게 답변",st:"risk",o:"ACE",d:"2026-12-18",p:[],steps:[
+  ["대상 부품 확인",1,"On Energy",""],["대체품 소싱 검토",0,"ACE","2026-12-18"],["단가 · 일정 영향 산출",0,"ACE","",1],["고객 회신",0,"ACE","",1]]},
+ {g:"biz",t:"남은 받침대 58개 비용 정하기",now:"설계 변경으로 쓸 곳이 없어짐",fix:"비용 계산 후 누가 낼지 고객과 협의",st:"wait",o:"ACE",d:"",p:["W1"],steps:[
+  ["재고 정리 · 공유",1,"대홍","2026-12-09"],["재고 비용 산출",0,"대홍","",1],["누가 낼지 협의",0,"ACE",""]]}
+];
+function actD(d){if(!d) return ""; var n=dd(d); return '<span class="ac-d'+(n<0?" late":n<=3?" hot":"")+'">'+(n===0?"D-DAY":n>0?"D-"+n:(-n)+"일 경과")+'</span>';}
+function actMd(d){return (+d.slice(5,7))+"/"+(+d.slice(8));}
+function actPill(k){return '<span class="ac-st s-'+k+'">'+ACTS[k][0]+'</span>';}
+function actStep(x){return '<li class="'+(x[1]?"ok":"")+'"><i></i><span>'+x[0]+(x[4]&&!x[1]?'<em>제안</em>':"")+'</span><small>'+x[2]+(x[3]?' · '+actMd(x[3]):"")+'</small></li>';}
+function tabAct(){
+  var F=state.af||"all", V=state.av||"board";
+  var base=ACT.filter(pv), hit=function(a,f){return f==="all"||(f==="week"?(a.d&&dd(a.d)<=7):a.st===f);};
+  var L=base.filter(function(a){return hit(a,F);}).sort(function(a,b){return (ACTS[a.st][1]-ACTS[b.st][1])||((a.d||"9999")<(b.d||"9999")?-1:1);});
+  var cnt=function(f){return base.filter(function(a){return hit(a,f);}).length;};
+  var bar='<div class="ac-bar"><div class="ac-f">'+[["all","전체"],["risk","위험"],["week","7일 안 마감"],["wait","회신 대기"],["prog","진행"],["plan","예정"]].map(function(x){return '<button data-af="'+x[0]+'" aria-pressed="'+(F===x[0])+'" class="f-'+x[0]+'"><b>'+cnt(x[0])+'</b>'+x[1]+'</button>';}).join("")+'</div>'
+    +'<div class="seg" role="group" aria-label="보기">'+[["board","보드"],["table","표"]].map(function(x){return '<button data-av="'+x[0]+'" aria-pressed="'+(V===x[0])+'">'+x[1]+'</button>';}).join("")+'</div></div>';
+  var prog=function(a){var n=a.steps.length,k=a.steps.filter(function(x){return x[1];}).length;return '<span class="ac-pg" title="완료 '+k+' / '+n+'"><i><b style="width:'+Math.round(k/n*100)+'%"></b></i>'+k+'/'+n+'</span>';};
+  var body;
+  if(V==="board") body='<div class="ac-cols">'+ACTG.map(function(g){var A=L.filter(function(a){return a.g===g[0];});
+    return '<section class="ac-col"><header><b>'+g[1]+'</b><span class="n">'+A.length+'</span><span class="h">'+g[2]+'</span></header>'+(A.map(function(a){
+      var todo=a.steps.filter(function(x){return !x[1];}), done=a.steps.filter(function(x){return x[1];}), more=todo.slice(3).concat(done);
+      return '<article class="ac s-'+a.st+'"><div class="ac-t">'+actPill(a.st)+actD(a.d)+'<span class="ac-o">'+a.o+'</span></div><h4>'+a.t+'</h4>'
+        +'<dl><dt>현재</dt><dd>'+a.now+'</dd><dt class="fx">해결</dt><dd class="fx">'+a.fix+'</dd></dl>'
+        +'<ul class="ac-s">'+todo.slice(0,3).map(actStep).join("")+'</ul>'
+        +(more.length?'<details><summary>'+prog(a)+'<span>나머지 '+more.length+'개 보기</span></summary><ul class="ac-s">'+more.map(actStep).join("")+'</ul></details>':'<div class="ac-ft">'+prog(a)+'</div>')+'</article>';}).join("")||'<div class="empty">해당 항목 없음</div>')+'</section>';}).join("")+'</div>';
+  else body='<div class="panel ac-tw"><table class="ac-tb"><thead><tr><th>목표</th><th>상태</th><th>담당</th><th>기한</th><th>해결방안</th><th>다음 할 일</th><th>진행</th></tr></thead>'+ACTG.map(function(g){var A=L.filter(function(a){return a.g===g[0];}); if(!A.length) return "";
+    return '<tbody><tr class="gr"><td colspan="7">'+g[1]+' ('+A.length+')</td></tr>'+A.map(function(a){var nx=a.steps.filter(function(x){return !x[1];})[0];
+      return '<tr><td><b>'+a.t+'</b><span class="sub">'+a.now+'</span></td><td>'+actPill(a.st)+'</td><td>'+a.o+'</td><td class="nw">'+(a.d?actMd(a.d)+' '+actD(a.d):'<span class="mut">미정</span>')+'</td><td>'+a.fix+'</td><td>'+(nx?nx[0]+'<span class="sub">'+nx[2]+(nx[3]?' · '+actMd(nx[3]):"")+(nx[4]?' · 제안':"")+'</span>':"—")+'</td><td>'+prog(a)+'</td></tr>';}).join("")+'</tbody>';}).join("")+'</table></div>';
+  return bar+body;
+}
+
+/* =================== 이슈 (처음 보는 사람용) ===================
+   q 제목 · what 무슨 일 · why 왜 중요 · how 어떻게 해결 · who 누가 · when 언제 결론 · st 0 발견 1 원인 파악 2 해결 중 3 고객 확인 4 끝 · lv 3 급함 2 주의 1 관리 */
+var ISTG=["발견","원인 파악","해결 중","고객 확인","끝"];
+var ISS=[
+ {q:"2항차 배가 늦게 도착합니다",lv:3,st:2,who:"물류팀",when:"1/13 배 도착",p:["A9","A10","C1","CF"],what:"104면을 실은 배가 1/7이 아니라 1/13에 미국 항구에 도착합니다. 더 늦어질 수도 있습니다.",why:"1/31까지 고객에게 전달하기로 약속했습니다. 여유가 2~11일뿐이고, 넘기면 1월 매출 $5.63M도 2월로 밀립니다.",how:"배 위치를 계속 확인하고, 고객에게 지연을 미리 알립니다. 도착 후 트럭과 입고 시간도 미리 잡습니다."},
+ {q:"1항차 컨테이너 4대의 날짜가 안 정해졌습니다",lv:3,st:2,who:"물류팀",when:"12/30 입고 마감",p:["A9","A10"],what:"미국에 도착한 13대 중 9대는 준비됐고, 4대는 아직 언제 옮길지 정해지지 않았습니다.",why:"올해 안에 고객에게 도착해야 올해 매출로 잡힙니다. 4대면 약 $1.6M(추정)입니다. 약속한 날짜는 1/3입니다.",how:"4대를 언제 항구에서 뺄 수 있는지 확인해 12/30 입고에 맞춥니다."},
+ {q:"4항차 제작이 계획보다 늦습니다",lv:3,st:1,who:"대홍전기",when:"1/18 첫 출고",p:["A9","A10","W1"],what:"12/18~19에 끝났어야 할 구리판과 배선 작업이 절반쯤 진행됐습니다(41%, 53%).",why:"첫 출고가 1/18입니다. 여기서 늦으면 배와 고객 인도까지 차례로 밀립니다.",how:"대홍전기에 만회 계획을 요청하고 매주 진행률을 확인합니다."},
+ {q:"지진 보강대의 용접 두께를 못 맞추고 있습니다",lv:3,st:2,who:"대홍전기",when:"1/21 출고 전",p:["W1"],what:"지진에 견디도록 덧대는 철판의 용접 두께가 3mm여야 하는데 아직 맞추지 못했습니다. 12/11 점검 때 외함 용접은 약 1mm였습니다.",why:"지진 보강이 들어가는 Warrenton 제품에 적용해야 하고, 첫 출고가 1/21~22입니다.",how:"더 강한 용접기로 3mm가 나오는지 시험하고 있습니다."},
+ {q:"페인트 내구성 시험을 다시 하고 있습니다",lv:3,st:2,who:"ACE · 외부 시험기관",when:"1/25 최종 결과",p:[],what:"녹과 벗겨짐에 얼마나 견디는지 보는 시험에서 1차 불합격이 나왔습니다. 시험 방법에도 문제가 제기돼 다시 하고 있습니다.",why:"고객이 요구한 품질을 증명하는 자료입니다.",how:"480 · 720 · 1,440시간 결과를 차례로 받아 정식 보고서로 제출합니다."},
+ {q:"중국산 부품을 바꿔야 할 수 있습니다",lv:3,st:1,who:"ACE",when:"12/18 예정일 지남",p:[],what:"미국 규정(FEOC)에 맞추려고 중국산 퓨즈 · 센서 · 보조 차단기를 다른 제품으로 바꾸는 방안을 검토하고 있습니다.",why:"부품이 바뀌면 가격과 납기도 달라집니다.",how:"대신 쓸 부품을 찾고 가격 · 납기 영향을 정리해 답변합니다."},
+ {q:"Eagle · GoldenEye 가격 인상이 계약되지 않았습니다",lv:2,st:2,who:"ACE",when:"날짜 미정",p:["EG","GE"],what:"다른 프로젝트는 새 가격으로 계약했지만 이 둘은 아직 옛 가격 $46,600입니다.",why:"새 가격으로 바꾸지 못하면 약 $1.17M을 덜 받습니다.",how:"운송비를 확정해 변경 계약을 맺고, 이미 청구한 금액의 차액도 청구합니다."},
+ {q:"고객이 용접 · 페인트 불량을 지적했습니다",lv:2,st:3,who:"대홍전기",when:"고객 답변 대기",p:[],what:"고객 검사원이 용접과 페인트 상태가 기준에 맞지 않는다고 공식 지적했습니다.",why:"고객이 승인해야 이 문제가 끝납니다.",how:"원인과 재발 방지책을 담은 보고서를 냈고(12/24 수정본), 3항차 제품을 전부 점검해 사진으로 증명합니다."},
+ {q:"Warrenton 인증 명판을 다시 만들어야 합니다",lv:2,st:2,who:"전기개발팀",when:"1/21 출고 전",p:["W1"],what:"Warrenton 제품을 구분할 수 있게 명판 디자인을 바꾸기로 했는데(12/18), 옛 디자인으로 이미 만들어져 있습니다.",why:"Warrenton 첫 출고(1/21~22) 전에 새 명판을 붙여야 합니다.",how:"새 디자인을 확정한 뒤 다시 만들어 붙입니다."},
+ {q:"받침대 58개가 쓸 곳이 없어졌습니다",lv:1,st:2,who:"ACE",when:"날짜 미정",p:["W1","C1","CF"],what:"설계가 바뀌면서 미리 만들어 둔 받침대 58개를 쓸 수 없게 됐습니다.",why:"이미 들어간 비용을 누가 낼지 정해지지 않았습니다.",how:"비용을 계산해 고객과 협의합니다."}
+];
+var IDONE=[["12/24","늦어지던 점검창(IR Window) 부품 입고 완료, 남은 3항차에 설치 중"],["12/23","3항차 고객 검사(12/22~23) 완료"],["12/18","기한이 지났던 $2.80M을 포함해 $7.86M 입금"],["12/15","예비품 5면 고객 발주 확정"]];
+/* 제품이 지금 어디 있나: [단계, 설명, [[항차, 면수, 상태]]] */
+var IPIPE=[["만드는 중","대홍전기 공장",[["4항차",122,"1/18 출고 예정"],["5항차",98,"2월 출고 예정"],["6항차",40,"3월 출고 예정"]]],["내보내는 중","검사 · 포장 · 출고",[["3항차",104,"44면 출고 · 60면 12/28~29"]]],["바다 위","부산 → 미국 Houston",[["2항차",104,"1/13 도착 예정"]]],["고객에게 전달","미국 현지 입고",[["1항차",100,"12/28~30 입고 중"]]]];
+var IGLO=[["항차","배에 실어 보내는 순서. 1항차는 첫 번째 배"],["면","제품을 세는 단위. 1면 = 캐비닛 1대"],["DC Cabinet","직류 전기를 나눠 보내고, 문제가 생기면 끊어 주는 큰 전기함"],["대홍전기","제품을 만드는 협력사"],["On Energy","미국 고객사"],["MPS","미국에서 제품을 받는 장소"],["FAT","공장에서 내보내기 전에 하는 최종 검사"],["DDP","미국 현장까지 우리가 배송 · 관세를 책임지는 조건"],["CO","계약 변경서. 가격이나 수량이 바뀔 때 맺음"],["NCR · 8D","고객의 불량 지적서와, 원인 · 재발 방지책을 적은 답변 보고서"],["UL 명판","미국 안전 인증 정보가 적힌 이름표"],["FEOC","미국이 중국 등 특정 국가와 연결된 기업의 부품 사용을 제한하는 규정"],["SOP","생산 시작. 이때 대금 일부를 청구"],["Master Plan","대홍전기의 전체 생산 · 출고 일정표"]];
+function tabIss(){
+  var L=ISS.filter(pv), LV={3:["급함","risk"],2:["주의","wait"],1:["관리","plan"]};
+  var pipe='<section class="is-box"><h3>제품은 지금 어디에 있나요?</h3><div class="is-pipe">'+IPIPE.map(function(x,i){return '<div class="pp"><div class="pp-h"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'+x[2].map(function(y){return '<div class="pp-i"><b>'+y[0]+'</b> <span class="q">'+y[1]+'면</span><small>'+y[2]+'</small></div>';}).join("")+'</div>';}).join("")+'</div></section>';
+  var cards='<section><h3 class="is-h">지금 풀고 있는 문제 <em>'+L.length+'</em></h3><div class="is-g">'+(L.map(function(a){var lv=LV[a.lv];
+    return '<article class="is lv'+a.lv+'"><div class="is-t"><span class="ac-st s-'+lv[1]+'">'+lv[0]+'</span><h4>'+a.q+'</h4></div>'
+      +'<div class="is-b"><div><h5>무슨 일인가요?</h5><p>'+a.what+'</p></div><div><h5>왜 중요한가요?</h5><p>'+a.why+'</p></div><div class="fx"><h5>어떻게 해결하나요?</h5><p>'+a.how+'</p></div></div>'
+      +'<ol class="is-s">'+ISTG.map(function(n,i){return '<li class="'+(i<a.st?"ok":i===a.st?"on":"")+'"'+(i===a.st?' aria-current="step"':"")+'><i></i>'+n+'</li>';}).join("")+'</ol>'
+      +'<div class="is-f"><span>맡은 곳 <b>'+a.who+'</b></span><span>결론 <b>'+a.when+'</b></span></div></article>';}).join("")||'<div class="empty">이 프로젝트에 해당하는 문제가 없습니다.</div>')+'</div></section>';
+  var done='<section class="is-box"><h3>최근에 해결했어요</h3><ul class="is-d">'+IDONE.map(function(x){return '<li><b>'+x[0]+'</b><span>'+x[1]+'</span></li>';}).join("")+'</ul></section>';
+  var glo='<section class="is-box"><h3>자주 나오는 말</h3><dl class="is-gl">'+IGLO.map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+x[1]+'</dd></div>';}).join("")+'</dl></section>';
+  return pipe+cards+'<div class="is-2">'+done+glo+'</div><details class="is-raw"><summary>실무자용 원본 기록 보기</summary><div class="dbody">'+tabRisk()+'</div></details>';
+}
+
+var BODY={act:tabAct,fc:tabFc,pj:tabPj,rev:tabRev,ov:tabOv,sch:tabSch,ms:tabMs,cost:tabCost,prod:tabProd,logi:tabLogi,risk:tabIss};
 function chrome(){
-  var cnt=ITEMS.filter(function(i){return pv(i)&&i.s==="risk";}).length;
+  var cnt=ISS.filter(pv).length;
   var G=grpOf(state.tab);
-  $("tabs").innerHTML=TGRP.map(function(g){return '<button class="tab" role="tab" id="tab-'+g[0]+'" data-grp="'+g[0]+'" aria-selected="'+(G===g)+'">'+g[1]+(g[0]==="risk"&&cnt?'<span class="cnt" title="위험 상태 항목">'+cnt+'</span>':"")+'</button>';}).join("");
+  $("tabs").innerHTML=TGRP.map(function(g){return '<button class="tab" role="tab" id="tab-'+g[0]+'" data-grp="'+g[0]+'" aria-selected="'+(G===g)+'">'+g[1]+(g[0]==="risk"&&cnt?'<span class="cnt" title="풀고 있는 문제">'+cnt+'</span>':"")+'</button>';}).join("");
   var sb=$("subtabs"); if(sb){sb.hidden=G[2].length<2; sb.innerHTML=G[2].length<2?"":G[2].map(function(k){return '<button data-tab="'+k+'" aria-pressed="'+(state.tab===k)+'">'+SUBN[k]+'</button>';}).join("");}
-  $("views").innerHTML=state.tab==="fc"?"":state.tab==="pj"?trSeg():state.tab==="rev"?REVV.map(function(v){return '<button data-rv="'+v[0]+'" aria-pressed="'+(state.rv===v[0])+'">'+v[1]+'</button>';}).join(""):VIEWS.map(function(v){return '<button data-view="'+v[0]+'" aria-pressed="'+(state.view===v[0])+'">'+v[1]+'</button>';}).join("");
+  $("views").innerHTML=state.tab==="fc"||state.tab==="act"||state.tab==="risk"?"":state.tab==="pj"?trSeg():state.tab==="rev"?REVV.map(function(v){return '<button data-rv="'+v[0]+'" aria-pressed="'+(state.rv===v[0])+'">'+v[1]+'</button>';}).join(""):VIEWS.map(function(v){return '<button data-view="'+v[0]+'" aria-pressed="'+(state.view===v[0])+'">'+v[1]+'</button>';}).join("");
   $("pjs").innerHTML=PJ.map(function(p){return '<button class="pj" data-pj="'+p[0]+'" aria-pressed="'+(state.proj===p[0])+'">'+p[1]+'</button>';}).join("");
 }
 function bnFmt(){
@@ -1495,25 +1680,27 @@ function bnFmt(){
   var parts=src.innerHTML.split(/\.\s+(?=<b>|[가-힣A-Z0-9])/).map(function(t){return t.replace(/\.\s*$/,"").trim();}).filter(Boolean);
   var box=$("bnList"); if(!box){box=document.createElement("div");box.id="bnList";box.className="bn-list";src.parentNode.insertBefore(box,src.nextSibling);}
   src.hidden=true;
-  var top=parts.slice(0,4),rest=parts.slice(4);
-  box.innerHTML='<ul>'+top.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul>'+(rest.length?'<details><summary>나머지 '+rest.length+'건 더 보기</summary><ul>'+rest.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul></details>':"");
+  var top=[],rest=parts; bn.classList.add('slim');
+  box.innerHTML=(rest.length?'<details><summary>쟁점 '+rest.length+'건 글로 보기</summary><ul>'+rest.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul></details>':"");
   var dd=$("bnDd"); var chips=dd.textContent.split(" · ").map(function(t){var m=t.match(/^(.*)\s(D-DAY|D-\d+|\+\d+일)$/); if(!m) return '<span class="bn-chip">'+t+'</span>'; var n=m[2]==="D-DAY"?0:(m[2][0]==="+"?-1:+m[2].slice(2)); return '<span class="bn-chip'+(n<=3?" hot":"")+'"><b>'+m[2]+'</b>'+m[1]+'</span>';});
   dd.innerHTML=chips.join("");
 }
 function render(){
   chrome();
-  var h=(state.tab==="rev"||state.tab==="pj"||state.tab==="fc"||state.view==="area")?BODY[state.tab]():(state.view==="own"?ownerView(state.tab):dateView(state.tab));
+  var h=(state.tab==="act"||state.tab==="risk"||state.tab==="rev"||state.tab==="pj"||state.tab==="fc"||state.view==="area")?BODY[state.tab]():(state.view==="own"?ownerView(state.tab):dateView(state.tab));
   var m=$("main"); m.setAttribute("role","tabpanel"); m.setAttribute("aria-labelledby","tab-"+state.tab);
   m.innerHTML=h;
   $("today").textContent=fmt(T);
   var n=dd("2026-10-26");
   var _dd=$("bnDd"); _dd.textContent="1항차 MPS 입고 "+ddTxt("2026-12-28")+" · 3항차 잔여 60면 "+ddTxt("2026-12-28")+" · KTR 720h "+ddTxt("2026-12-28")+" · 1항차 인도 기한 "+ddTxt("2027-01-03");
-  bnFmt();
+  bnFmt(); document.querySelector(".banner").hidden=state.tab==="act"||state.tab==="risk"; document.querySelector(".app").classList.toggle("on-act",state.tab==="act"||state.tab==="risk");
 }
 document.addEventListener("click",function(e){
   var b=e.target.closest("button"); if(!b) return;
   if(b.dataset.grp){var g=TGRP.filter(function(x){return x[0]===b.dataset.grp;})[0]; var last=(state.last||{})[g[0]]; state.tab=last&&g[2].indexOf(last)>-1?last:g[2][0]; try{history.replaceState(null,"","#"+state.tab);}catch(_){} render(); window.scrollTo({top:0});}
   else if(b.dataset.tab){state.tab=b.dataset.tab; state.last=state.last||{}; state.last[grpOf(state.tab)[0]]=state.tab; try{history.replaceState(null,"","#"+state.tab);}catch(_){} render(); window.scrollTo({top:0});}
+  else if(b.dataset.af){state.af=b.dataset.af; render();}
+  else if(b.dataset.av){state.av=b.dataset.av; render();}
   else if(b.dataset.view){state.view=b.dataset.view; render();}
   else if(b.dataset.fv){state.fv=b.dataset.fv; render();}
   else if(b.dataset.pr){state.pr=b.dataset.pr; render();}

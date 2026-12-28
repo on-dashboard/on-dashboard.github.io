@@ -48,6 +48,8 @@ https://on-dashboard.github.io/ 는 이 저장소(`on-dashboard/on-dashboard.git
 - **새 일보**: 일보 패널(제목·주차·숫자 카드·표), PR 진척 %, 관련 KPI, 완료된 ITEMS의 `s`를 `done`, 배너, `asof`의 일보 날짜.
 - **입금 확인**: `INV[].paid`에 날짜, 입금 KPI 카드, 관련 ITEMS를 `done`.
 - **일정 변경**: `SH[]`의 날짜와 표시용 문자열(`win`, `fat`), 관련 ITEMS.
+- **액션 보드 (`ACT`)**: 자료를 반영할 때마다 함께 갱신. `now`(현재) `fix`(해결) `st`(risk 위험·prog 진행·wait 회신 대기·plan 예정) `d`(기한) `steps`([할 일, 완료 1/0, 담당, 날짜, 제안이면 1]). 끝난 카드는 빼고 새 목표를 추가.
+- **이슈 탭 (`ISS` · `IDONE` · `IPIPE` · `IGLO`)**: 아무것도 모르는 사람도 이해할 수 있게 쉬운 말로 씁니다. `ISS`는 `what` 무슨 일 · `why` 왜 중요 · `how` 어떻게 해결 · `st`(0 발견 1 원인 파악 2 해결 중 3 고객 확인 4 끝) · `lv`(3 급함 2 주의 1 관리). 해결되면 `ISS`에서 빼고 `IDONE` 맨 앞에 추가. 항차가 이동하면 `IPIPE`, 새 용어를 쓰면 `IGLO`도 갱신. 실무 원본은 계속 ITEMS에 남깁니다.
 - **새 이슈**: ITEMS에 추가 (중요하면 `k:1`, 위험이면 `s:"risk"`).
 
 
