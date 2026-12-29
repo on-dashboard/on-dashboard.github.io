@@ -570,7 +570,8 @@ function render(){
     var ymd=function(x){return (x.slice(0,4)===String(new Date(T).getUTCFullYear())||D(x)-T<120*864e5?"":x.slice(2,4)+"년 ")+md(x);};
     var amt=function(l,no,r){return (l.v||l.q*p[3])*r;};
     var row=function(no,l,r,d){return '<span class="nx"><b>'+l.q+'면</b> · '+l.n+' '+no+' · '+usd(Math.round(amt(l,no.slice(0,3),r)))+'<span class="sub">'+d+'</span></span>';};
-    if(f3) nl.push(row("3rd FAT 60%",f3,.6,ymd(f3.ship)+" 출고 완료 후 청구"));
+    if(nu&&/^1st/.test(nu[1])){var u12=ms.filter(function(m){return /^(1st|2nd)/.test(m[1])&&!ok(m[6]);}); nl.push('<span class="nx"><b>'+p[4]+'면</b> · 1st·2nd '+Math.round(sum(u12,function(m){return m[3];})*100)+'% · '+usd(sum(u12,function(m){return m[5];}))+'<span class="sub">PO 접수 완료 · 지금 청구 가능</span></span>');}
+    else if(f3) nl.push(row("3rd FAT 60%",f3,.6,ymd(f3.ship)+" 출고 완료 후 청구"));
     if(f4&&(!f3||D(f4.arr)<=T+14*864e5)) nl.push(row("4th DDP 10%",f4,.1,ymd(f4.arr)+" MPS 도착 후 청구"));
     var act=od?'<span class="tag t-over">기한 경과</span>':(nx?'<span class="tag t-bill">입금 대기 · '+md(nx)+'</span>':(nu?(nl.length?"":'<span class="tag t-un">다음 청구 · '+nu[1].replace(" Milestone","")+'</span>'):'<span class="tag t-paid">완료</span>'));
     var co=INVCO.filter(function(c){return c[0]===p[0];})[0];
