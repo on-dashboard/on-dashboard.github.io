@@ -128,7 +128,7 @@ function salesSvg(a){var mx=Math.max.apply(0,a.map(function(p){return p[1];})),s
 function draw(){
   var F=FIN,pc=F.paid/F.total,pw=F.wait/F.total,net=F.inD-F.outD,urg=F.iss.filter(function(i){return i[2]===3;});
   $("asof").textContent=OV.asof+" 기준 · 고객사 On Energy · 공급사 대홍전기";
-  var K=[["t","c1",OV.shipped+"면","누적 출고 수량","발주 "+OV.po+"면 대비 "+Math.round(OV.shipped/OV.po*100)+"%","#logi"],["m","c2",M(F.wait),"입금 대기 금액",F.waitN+"건 · 기한 "+F.due+(F.over?" · 기한 경과 "+F.over+"건":" · 기한 경과 없음"),"#inv"],["c","c3",net.toFixed(1)+"억원","현재 순현금","수금 "+F.inD.toFixed(1)+" − 지급 "+F.outD.toFixed(1),"#cf"],["a","c4",F.issN+"건","진행 중 이슈",urg.length?"긴급 "+urg.length+"건":"이슈 탭 참조","#risk"]];
+  var K=[["t","c1",OV.shipped+"면","누적 출고 수량","대홍 생산계획 "+OV.po+"면 대비 "+Math.round(OV.shipped/OV.po*100)+"%","#logi"],["m","c2",M(F.wait),"입금 대기 금액",F.waitN+"건 · 기한 "+F.due+(F.over?" · 기한 경과 "+F.over+"건":" · 기한 경과 없음"),"#inv"],["c","c3",net.toFixed(1)+"억원","현재 순현금","수금 "+F.inD.toFixed(1)+" − 지급 "+F.outD.toFixed(1),"#cf"],["a","c4",F.issN+"건","진행 중 이슈",urg.length?"긴급 "+urg.length+"건":"이슈 탭 참조","#risk"]];
   $("kpi").innerHTML=K.map(function(k){return '<a class="k '+k[1]+'" href="'+k[5]+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ic[k[0]]+"</svg><b>"+k[2]+"</b><span>"+k[3]+"</span><small>"+k[4]+"</small></a>";}).join("");
   var ST=["제작","출고","해상","인도"];
   $("ship").innerHTML=OV.ship.map(function(s){return "<li><b>"+s[0]+'</b><span class="q">'+s[1]+'면</span><div><div class="sg" role="img" aria-label="'+(s[2]?ST[s[2]-1]+" 단계":"착수 전")+'">'+ST.map(function(n,i){return '<i title="'+n+'" class="'+(i+1<s[2]?"ok":i+1===s[2]?"on":"")+'"></i>';}).join("")+"</div><small>"+s[3]+'</small></div><em class="t t-'+s[5]+'">'+s[4]+"</em></li>";}).join("");
