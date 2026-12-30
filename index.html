@@ -115,7 +115,7 @@ main{padding-right:62px!important}.bd{display:grid;grid-template-columns:repeat(
 .fit .ch{flex:1;min-height:0;margin:0!important;overflow:hidden}.fit .ch svg{width:100%;height:100%}.ch text{font-size:11px!important}.ch .lb{font-size:12px!important}
 .fit .td{flex:1;display:flex;flex-direction:column;min-height:0}.fit .td li{flex:1;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;padding:0;font-size:12.5px;gap:0 6px;line-height:1.25;min-height:0}.fit .td small{grid-column:3;font-size:11px}.fit .td span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.fit #upd small{display:none}
 .fit #vmT{white-space:nowrap}.fit .vm-h>div:first-child{width:0;flex:1}.fit .a-t .cd>p{position:absolute;top:14px;left:112px}.fit .a-t .td{margin-top:4px}.fit .td li{line-height:1.2}
-.fit nav{padding-top:16px!important}
+.fit nav{padding-top:16px!important}.fit nav a{font-size:14px;padding:8px 11px!important}.fit nav h3{font-size:12px}.fit nav button{font-size:13.5px;padding:8px 11px}.fit nav .ic{width:18px;height:18px}.fit #urT{font-size:13.5px;padding:13px 8px}
 /* 여백 확보: 한 화면 배치에서는 보조 설명을 숨기고(상세 · 내역 화면에 있음) 간격을 넓힘 */
 .pj u{text-decoration:none}h2 small{display:none;font-size:12px;font-weight:400;color:var(--t2);margin-left:8px;letter-spacing:0}
 .fit main{gap:13px;padding:14px 54px 16px 20px!important}.fit .ks,.fit .yrs,.fit .bd{gap:13px!important}.fit h2 small{display:inline}
@@ -213,9 +213,9 @@ function salesSvg(a,bx){
   return s+"</svg>";}
 /* 그래프는 칸의 실제 크기로 그립니다. 한 화면 배치가 아니면(모바일) 높이 230 */
 function charts(){[["cash",cashSvg,FIN.cash],["sales",salesSvg,OV.sales]].forEach(function(q){var e=$(q[0]);if(!e.clientWidth)return;e.innerHTML=q[1](q[2],[e.clientWidth,fit?Math.max(90,e.clientHeight):230]);});}
-/* 한 화면 배치: 넓은 화면에서는 전체를 창 높이에 맞추고 글자 크기를 .85~1.45배로 조절 */
+/* 한 화면 배치: 넓은 화면에서는 전체를 창 높이에 맞추고 글자 크기를 .85~1.28배로 조절. 전체 글자 크기는 아래 .88 하나로 조정 */
 var fit=false;
-function fitUp(){fit=innerWidth>=1180;var R=document.documentElement,z=fit?Math.max(.85,Math.min(1.45,(innerWidth-196)/1240,innerHeight/715)):1;R.classList.toggle("fit",fit);R.style.setProperty("--z",z);charts();}
+function fitUp(){fit=innerWidth>=1180;var R=document.documentElement,z=fit?Math.max(.85,Math.min(1.45,(innerWidth-196)/1240,innerHeight/715)*.88):1;R.classList.toggle("fit",fit);R.style.setProperty("--z",z);charts();}
 /* 연도별 현황. 대수는 OV.ship26 · ship27, 금액은 CF, 수주는 INVPO, 2027년 수주 예상은 FC에서 계산합니다. 원화 = 달러 × cashflow.html의 환율 */
 function years(){
   var F=FIN,Y=F.yr;if(!Y){$("y26").innerHTML="<h2>2026년 실적</h2>";$("y27").innerHTML="<h2>2027년 예상</h2>";return;}
