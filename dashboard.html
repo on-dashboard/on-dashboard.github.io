@@ -1110,7 +1110,7 @@ function waitPanel(){
     var sh=SH.filter(function(x){return x.n===n;})[0], w=WAIT[n]; if(!sh||!shHas(sh)) return "";
     var tot=w.rows.reduce(function(t,r){return t+r[2];},0);
     return panel("l",n+" 출고 완료 · 선적 대기",w.src,
-      '<div class="stats"><div class="stat"><div class="l">대홍전기 출고</div><div class="v">'+tot+'<small>/'+sh.q+'면</small></div><div class="s">전량 완료 (12/29)</div></div>'
+      '<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div class="stat"><div class="l">대홍전기 출고</div><div class="v">'+tot+'<small>/'+sh.q+'면</small></div><div class="s">전량 완료 (12/29)</div></div>'
       +'<div class="stat"><div class="l">부산 출항 예상</div><div class="v">'+w.sail+'</div><div class="s">선박 · 출항일 미확정</div></div>'
       +'<div class="stat"><div class="l">MPS 도착 예상</div><div class="v">'+w.arr+'</div><div class="s">출고 + 60일 기준</div></div>'
       +'<div class="stat"><div class="l">기한 '+w.dl+' 대비 여유</div><div class="v c-bad">'+w.mg+'<small>일</small></div><div class="s">출항 지연 시 기한 초과</div></div></div>'
