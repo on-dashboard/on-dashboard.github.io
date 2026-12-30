@@ -991,7 +991,7 @@ function tabProd(){
  ["5항차 판금 · BUS · 핀배선","MP 12/29",0,"12-11~01-22","미착수 · 계획 착수 12/11 · 12/18 · 12/21 경과","bad"],
  ["5 · 6항차 자재입고","MP 12/29",54,"12-15~01-05","12/21과 같음","mid"]
 ];
-  var prog=panel("q","항차별 공정 진척","Master Plan Rev.7 (12/29) · 생산품질일보 (12/29)",tbl(["항차 · 공정","진척","계획","상태"],PR.map(function(r){return [r[0]+(r[1]?'<span class="sub">'+r[1]+'</span>':""),pbar(r[2]),r[3],stDot(r[5],r[4])];}),{}),7,"rs2");
+  var prog=panel("q","항차별 공정 진척","Master Plan Rev.7 (12/29) · 생산품질일보 (12/30)",tbl(["항차 · 공정","진척","계획","상태"],PR.map(function(r){return [r[0]+(r[1]?'<span class="sub">'+r[1]+'</span>':""),pbar(r[2]),r[3],stDot(r[5],r[4])];}),{}),7,"rs2");
   var daily=panel("q","생산품질일보 12/30","53주차 · 대홍 생산계획 568면 (NLR 2면은 대홍 미발주) · 12/30 외함 계획 없음 · 전장조립 10/10 · 53주차 외함 7/9 (78%) · 전장 35/50 (70%)",
     '<div class="stats"><div class="stat"><div class="l">전장조립 누계</div><div class="v">343<small>면</small></div><div class="s">계획 343 · 100% · FAT 누계 308</div></div><div class="stat"><div class="l">외함조립 누계</div><div class="v">395<small>면</small></div><div class="s">계획 387 · 102%</div></div><div class="stat"><div class="l">3항차 출고</div><div class="v">104<small>/104면</small></div><div class="s">전량 완료 · 12/29 32면</div></div></div>'
     +tbl(["12/30 진행","일정","내용"],[
