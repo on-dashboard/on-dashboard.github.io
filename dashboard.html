@@ -1083,7 +1083,7 @@ function tabLogi(){
   var bars='<div class="cap" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div class="cb" title="'+k+' 제작 '+v+'면"><span>'+v+'</span><i style="height:'+(v/top*100*0.82).toFixed(1)+'%"></i></div>';}).join("")+'</div>'
     +'<div class="capx" style="--n:'+keys.length+'">'+keys.map(function(k){var v=Math.round(load[k]);return '<div>'+k.replace("2026-","26.").replace("2027-","27.").replace(/\.0/,".")+'월</div>';}).join("")+'</div>';
   var cap=panel("l","월별 제작 물량","확정 물량 · 면",bars,5);
-  return '<div class="grid">'+voyPanel()+etaPanel()+comp+lead+dst+addr+po+seq+cap+'</div>';
+  return '<div class="grid">'+waitPanel()+voyPanel()+etaPanel()+comp+lead+dst+addr+po+seq+cap+'</div>';
 }
 
 /* ---------- 대홍전기 출고 → 출항 → 도착 예상 ---------- */
@@ -1101,6 +1101,23 @@ var VOY={
  "2항차":{ves:"GSL GRANIA 647E",upd:"2026-12-28",atd:"2026-12-04",atdT:"12/4 12:52",eta:"2027-01-13",etaT:"1/13 07:00",was:"2027-01-07",mid:[["Lazaro Cardenas (멕시코)","12/31 20:00","1/2 04:00"],["Panama Canal","1/7 22:00","1/8 13:00"]],note:"Houston 입항 1/6 → 1/7 → <b>1/13</b>. 멕시코 이후 파나마 일정을 고려하면 <b>추가 지연 가능성이 높습니다</b>. 선사 Delay Notice를 확보하면 고객사에 안내할 예정입니다."}
 };
 function voyR(n){var v=VOY[n]; if(!v) return null; if(v.mps) return [D(v.mps[0]),D(v.mps[1])]; var e=D(v.eta); return [e+7*864e5,e+16*864e5];}
+/* 출고 완료 · 선적 대기 항차. 선박이 정해지면 WAIT에서 빼고 VOY에 추가 */
+var WAIT={"3항차":{src:"생산품질일보 12/29 · Master Plan 12/29",sail:"1/6",arr:"2/27",dl:"2/28",mg:1,
+  rows:[["12/21","Abilene 9 · 4배치",20,"238~257"],["12/22","Abilene 10 · 4배치",24,"258~281"],["12/28","Abilene 9 · 4배치",20,"218~237"],["12/28","Abilene 10 · 4배치",8,"282~289"],["12/29","Abilene 10 · 4배치",8,"290~297"],["12/29","Childress 1 · 2배치",24,"298~321"]],
+  sum:"Abilene 9 40면 · Abilene 10 40면 · Childress 1 24면"}};
+function waitPanel(){
+  return Object.keys(WAIT).map(function(n){
+    var sh=SH.filter(function(x){return x.n===n;})[0], w=WAIT[n]; if(!sh||!shHas(sh)) return "";
+    var tot=w.rows.reduce(function(t,r){return t+r[2];},0);
+    return panel("l",n+" 출고 완료 · 선적 대기",w.src,
+      '<div class="stats"><div class="stat"><div class="l">대홍전기 출고</div><div class="v">'+tot+'<small>/'+sh.q+'면</small></div><div class="s">전량 완료 (12/29)</div></div>'
+      +'<div class="stat"><div class="l">부산 출항 예상</div><div class="v">'+w.sail+'</div><div class="s">선박 · 출항일 미확정</div></div>'
+      +'<div class="stat"><div class="l">MPS 도착 예상</div><div class="v">'+w.arr+'</div><div class="s">출고 + 60일 기준</div></div>'
+      +'<div class="stat"><div class="l">기한 '+w.dl+' 대비 여유</div><div class="v c-bad">'+w.mg+'<small>일</small></div><div class="s">출항 지연 시 기한 초과</div></div></div>'
+      +tbl(["출고일","프로젝트","수량","Panel No.","상태"],w.rows.map(function(r){return ["<b>"+r[0]+"</b>",r[1],"<b>"+r[2]+"면</b>",r[3],stDot("good","출고 완료")];}),{})
+      +note("프로젝트별 합계: <b>"+w.sum+"</b>. 출항일은 출고 다음 주 수요일 기준 예상이며, 선박이 확정되면 1 · 2항차와 같은 운송 현황으로 바꿉니다."),12);
+  }).join("");
+}
 function voyPanel(){
   return Object.keys(VOY).map(function(n){
     var sh=SH.filter(function(x){return x.n===n;})[0]; if(!sh||!shHas(sh)) return "";
