@@ -82,6 +82,7 @@ nav a{border-radius:4px!important;border-left:3px solid transparent!important;fo
 .stk>.cd.out{z-index:4;pointer-events:none;transform-origin:0 50%;animation:peel .6s cubic-bezier(.5,0,.8,.5) forwards}.stk>.cd.in{animation:slin .6s cubic-bezier(.2,.7,.2,1)}
 @keyframes peel{0%{transform:none;opacity:1}60%{opacity:1}100%{transform:perspective(1800px) translateX(-6%) rotateY(-88deg);opacity:0}}@keyframes slin{from{transform:translateX(34px)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){.stk>.cd.out,.stk>.cd.in{animation-duration:1ms}}
+.lk{position:relative;cursor:pointer}.lk:hover{border-color:var(--ac)}.sh li{transition:background .15s}.sh li:hover{background:var(--tint);box-shadow:0 0 0 6px var(--tint);border-radius:2px}
 /* 긴급 이슈: 오른쪽 가장자리 탭과 펼침 창 */
 main{padding-right:62px!important}
 #urT{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:30;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 9px;border:0;border-radius:8px 0 0 8px;background:#c00000;color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;box-shadow:-2px 2px 10px #0003}#urT span{writing-mode:vertical-rl;letter-spacing:.06em}#urT b{min-width:22px;border-radius:11px;background:#fff;color:#c00000;font-size:13.5px;line-height:22px;text-align:center}#urT:hover{padding-right:14px}
@@ -103,7 +104,7 @@ main{padding-right:62px!important}
 <section class="ks" style="display:grid" aria-label="핵심 지표" id="kpi"></section>
 <section class="yrs" aria-label="연도별 현황"><div class="yr" id="y26"></div><div class="yr nx" id="y27"></div><button type="button" id="yrB" aria-expanded="false">프로젝트별 내역 펼치기 ▾</button></section>
 <div class="cr"><div>
-<section class="p"><h2>항차별 진행 현황</h2><p>선적 순서 기준</p><ul class="sh" id="ship"></ul><div class="key"><span><i style="background:var(--ac)"></i>완료 단계</span><span><i style="background:var(--or)"></i>현재 단계</span></div></section>
+<section class="p lk" id="shP" data-go="sch" data-jump="항차별 출고 · FAT · 도착"><h2>항차별 진행 현황</h2><a class="more" href="#sch" aria-label="항차별 진행 현황 상세 페이지">상세 ›</a><p>선적 순서 기준</p><ul class="sh" id="ship"></ul><div class="key"><span><i style="background:var(--ac)"></i>완료 단계</span><span><i style="background:var(--or)"></i>현재 단계</span></div></section>
 </div><div>
 <section class="p cn" id="cn"></section>
 <div class="stk"><section class="p vm cd" data-go="logi"><div class="vm-h"><div><h2>해상 운송 현황</h2><p id="vmT" aria-live="polite"></p></div><div class="vm-b"><button type="button" data-v="1항차">1항차</button><button type="button" data-v="2항차">2항차</button><button type="button" data-v="3항차">3항차</button><button type="button" id="vmR">↻ 재생</button></div></div>
@@ -186,7 +187,7 @@ function draw(){
   var K=[["t","c1",OV.shipped+"면","누적 출고 수량","대홍 생산계획 "+OV.po+"면 대비 "+Math.round(OV.shipped/OV.po*100)+"%","#logi"],["m","c2",M(F.wait),"입금 대기 금액",F.waitN+"건 · 기한 "+F.due+(F.over?" · 기한 경과 "+F.over+"건":" · 경과 없음"),"#inv"],["c","c3",net.toFixed(1)+"억원","현재 순현금","수금 "+F.inD.toFixed(1)+" − 지급 "+F.outD.toFixed(1),"#cf"],["a","c4",F.issN+"건","진행 중 이슈",urg.length?"긴급 "+urg.length+"건":"이슈 탭 참조","#risk"]];
   $("kpi").innerHTML=K.map(function(k){return '<a class="k '+k[1]+'" href="'+k[5]+'"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ic[k[0]]+"</svg><b>"+k[2]+"</b><span>"+k[3]+"</span><small>"+k[4]+"</small></a>";}).join("");
   var ST=["제작","출고","해상","인도"];
-  $("ship").innerHTML=OV.ship.map(function(s){return "<li><b>"+s[0]+'</b><span class="q">'+s[1]+'면</span><div><div class="sg" role="img" aria-label="'+(s[2]?ST[s[2]-1]+" 단계":"착수 전")+'">'+ST.map(function(n,i){return '<i title="'+n+'" class="'+(i+1<s[2]?"ok":i+1===s[2]?"on":"")+'"></i>';}).join("")+"</div><small>"+s[3]+'</small></div><em class="t t-'+s[5]+'">'+s[4]+"</em></li>";}).join("");
+  $("ship").innerHTML=OV.ship.map(function(s){var g=s[2]>=2;return '<li data-go="'+(g?"logi":"prod")+'" data-jump="'+(g?s[0]+" 해상 운송":"항차별 공정 진척")+'"><b><a href="#'+(g?"logi":"prod")+'">'+s[0]+'</a></b><span class="q">'+s[1]+'면</span><div><div class="sg" role="img" aria-label="'+(s[2]?ST[s[2]-1]+" 단계":"착수 전")+'">'+ST.map(function(n,i){return '<i title="'+n+'" class="'+(i+1<s[2]?"ok":i+1===s[2]?"on":"")+'"></i>';}).join("")+"</div><small>"+s[3]+'</small></div><em class="t t-'+s[5]+'">'+s[4]+"</em></li>";}).join("");
   $("colS").textContent="계약 총액 "+M(F.total)+" 대비 회수율";
   var C=Math.PI*80,p='<path d="M20 105A80 80 0 0 1 180 105" class="ga';$("gauge").innerHTML='<svg viewBox="0 0 200 118" role="img" aria-label="회수율 '+Math.round(pc*100)+'%">'+p+'"/>'+p+' v" stroke-dasharray="'+C*pc+' 999"/>'+p+' w" stroke-dasharray="0 '+(C*pc+2)+" "+Math.max(0,C*pw-2)+' 999"/><text x="100" y="98" text-anchor="middle" class="gt">'+Math.round(pc*100)+"%</text></svg>";
   $("col").innerHTML=[["--ac","회수 완료",F.paid],["--or","입금 대기",F.wait],["--mu","미청구",F.total-F.paid-F.wait]].map(function(r){return '<div><dt><i style="background:var('+r[0]+')"></i>'+r[1]+"</dt><dd>"+M(r[2])+"</dd></div>";}).join("");$("wl").innerHTML=F.wl&&F.wl.length?"<h3>입금 대기 내역</h3><dl>"+F.wl.map(function(x){return "<div><dt>"+x[0]+"</dt><dd>"+M(x[1])+"</dd></div>";}).join("")+"</dl>":"";years();
@@ -269,6 +270,8 @@ var jump=null;
 function open_(c){jump=c.dataset.jump||null;location.hash=c.dataset.go;if(jump)seek(jump,0);}
 /* 상세 화면이 뜬 뒤 해당 제목 위치로 내려갑니다 */
 function seek(j,n){if(j!==jump||n>25)return;var el=null;try{var d=$("fr").contentDocument;if(d.readyState==="complete"&&d.location.href.indexOf("m="+location.hash.slice(1))>0)el=[].find.call(d.querySelectorAll("h2,h3"),function(h){return h.textContent.indexOf(j)>=0&&h.offsetParent;});}catch(_){}if(el){jump=null;el.scrollIntoView({block:"start"});}else setTimeout(function(){seek(j,n+1);},150);}
+/* 항차 줄: 출고된 항차는 운송 상세, 제작 중인 항차는 공정 상세. 그 밖의 자리는 일정 */
+$("shP").addEventListener("click",function(e){if(e.ctrlKey||e.metaKey||String(getSelection()))return;e.preventDefault();open_(e.target.closest("li")||this);});
 document.querySelectorAll(".stk").forEach(function(k){
   var c=[].slice.call(k.querySelectorAll(".cd")),f=document.createElement("button"),cur=0,nm=function(x){return x.querySelector("h2").textContent;};
   f.type="button";f.className="flap";k.appendChild(f);
